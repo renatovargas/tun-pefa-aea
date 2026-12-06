@@ -4,7 +4,7 @@ Why    : the documents only describe and display results. They never compute the
          change of wording never requires running the pipeline again. Everything they show
          comes from the tidy tables written here, which are the reference version of the
          results, and every label they print comes from the label tables written here.
-Inputs : data/intermediate/*.parquet (scripts 01 to 23), data/outputs/checks/*.csv,
+Inputs : data/intermediate/*.parquet (scripts 01 to 26), data/outputs/checks/*.csv,
          data/lookups/*.csv
 Outputs: data/outputs/tables/<name>.parquet and .csv  tidy tables with codes, no labels
          data/outputs/labels/<dimension>.csv           code, en, fr, ar for every dimension
@@ -54,6 +54,14 @@ PUBLISHED = {
     "implied_factors_crt": "aea_implied_factors_inventory",
     "implied_factors_pefa": "aea_implied_factors_accounts",
     "aea_indicators": "aea_indicators",
+    # Alternative allocation and energy-first cross-check (scripts 25 and 26).
+    # Répartition alternative et contrôle « énergie d'abord » (scripts 25 et 26).
+    "alt_conversion_matrix": "alt_conversion_matrix",
+    "alt_aea": "alt_emissions",
+    "alt_comparison": "alt_comparison",
+    "alt_source_changes": "alt_source_changes",
+    "alt_code_review": "alt_code_review",
+    "energy_first": "alt_energy_first",
 }
 
 # Lookups published as label tables (code column, then languages).
@@ -61,7 +69,7 @@ PUBLISHED = {
 LABEL_TABLES = {
     "activities": "code", "imf_sections": "code", "balance_flows": "code", "balance_products": "code",
     "pefa_rows": "key", "gases": "code", "aea_bridge": "code", "sut_products": "code", "sut_columns": "code",
-    "crt_categories": "code", "terms": "key",
+    "crt_categories": "code", "terms": "key", "household_purposes": "code",
 }
 
 

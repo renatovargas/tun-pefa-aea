@@ -43,6 +43,8 @@ website:
               text: "Comptes de l'énergie (PEFA)"
             - href: fr/documents/emissions-accounts/index.qmd
               text: "Comptes des émissions (AEA)"
+            - href: fr/documents/alternative-allocation/index.qmd
+              text: "Répartition alternative (GES)"
         - section: "Présentations"
           href: fr/presentations/index.qmd
           contents:
@@ -60,6 +62,8 @@ website:
               text: "Émissions : répartition et résultats"
             - href: fr/presentations/07-indicators-way-forward.qmd
               text: "Indicateurs et perspectives"
+            - href: fr/presentations/08-alternative-allocation.qmd
+              text: "Émissions : répartition alternative"
 
 format:
   html:

@@ -15,5 +15,6 @@ Les présentations suivent les documents dans une progression didactique, du cad
 | [Comptes des émissions : sources et nomenclatures](05-emissions-sources-classifications.qmd) | Comptes et inventaire : gaz, périmètre et fichiers; Des procédés émetteurs aux unités émettrices; La table des règles et les clés partagées avec les comptes de l'énergie |
 | [Comptes des émissions : répartition, résidence et résultats](06-emissions-allocation-results.qmd) | La matrice de conversion et les écarts tunisiens au défaut; Ajustement de résidence avec les données de l'OCDE et tableau de passage; Facteurs d'émission implicites, premiers résultats et diffusion |
 | [Indicateurs, diffusion et perspectives](07-indicators-way-forward.qmd) | Utilisateurs, indicateurs de base et formats de diffusion; L'énergie et les émissions ensemble, et la place des ménages; Un cycle annuel de production, des rôles et des priorités |
+| [Comptes des émissions de GES : une répartition alternative](08-alternative-allocation.qmd) | Facteurs de répartition tirés des TRE et du document d'inventaire national; Les ménages par fonction; Comparaison avec les comptes principaux et contrôle « énergie d'abord » |
 
 : {tbl-colwidths="[35,65]"}

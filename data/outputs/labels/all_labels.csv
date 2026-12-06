@@ -313,3 +313,6 @@ terms,chart_kt_co2,kt CO2 eq,kt éq. CO2,ألف طن مكافئ CO2
 terms,chart_t_per_mtnd,t CO2 eq per million TND,t éq. CO2 par million de TND,طن مكافئ CO2 لكل مليون دينار
 terms,chart_t_per_tj,t CO2 per TJ,t CO2 par TJ,طن CO2 لكل تيراجول
 terms,chart_residents_abroad,Residents abroad (air transport),Résidents à l'étranger (transport aérien),المقيمون في الخارج (النقل الجوي)
+household_purposes,HH04,"Households: housing, heating and cooking","Ménages : logement, chauffage et cuisson",الأسر: السكن والتدفئة والطبخ
+household_purposes,HH07,Households: transport,Ménages : transport,الأسر: النقل
+household_purposes,HH-NS,Households: other,Ménages : autres,الأسر: أخرى

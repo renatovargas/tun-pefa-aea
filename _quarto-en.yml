@@ -44,6 +44,8 @@ website:
               text: "Energy accounts (PEFA)"
             - href: en/documents/emissions-accounts/index.qmd
               text: "Air emissions accounts (AEA)"
+            - href: en/documents/alternative-allocation/index.qmd
+              text: "Alternative allocation (GHG)"
         - section: "Presentations"
           href: en/presentations/index.qmd
           contents:
@@ -61,6 +63,8 @@ website:
               text: "Emissions: allocation and results"
             - href: en/presentations/07-indicators-way-forward.qmd
               text: "Indicators and the way forward"
+            - href: en/presentations/08-alternative-allocation.qmd
+              text: "Emissions: alternative allocation"
 
 format:
   html:

@@ -1,0 +1,4 @@
+code,eurostat,en,fr,ar,to_review
+HH04,HH_HEAT,"Households: housing, heating and cooking","Ménages : logement, chauffage et cuisson","الأسر: السكن والتدفئة والطبخ",yes
+HH07,HH_TRA,Households: transport,Ménages : transport,"الأسر: النقل",yes
+HH-NS,HH_OTH,Households: other,Ménages : autres,"الأسر: أخرى",yes

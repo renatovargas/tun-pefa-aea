@@ -26,12 +26,12 @@ data/outputs/
   labels/          labels of every code in three languages
   checks/          results of the consistency checks of each script
 scripts/
-  run_pipeline.py  orchestrator: stages extract, pefa, aea, report
+  run_pipeline.py  orchestrator: stages extract, pefa, aea, alternative, report
   common.py        shared paths, constants, lookups, checks and Excel output
   imf_tools.py     calls the IMF tools (PEFA Converter, I2A) without Excel, as a reference
   extract/         01 to 03: read the sources
   pefa/            10 to 15: energy accounts
-  aea/             20 to 24: air emissions accounts
+  aea/             20 to 24: air emissions accounts; 25 and 26: alternative allocation and energy-first cross-check
   report/          30: tables and labels for the site; doc_helpers.py and charts.py for the documents
 imf-tools/         the IMF PEFA Converter and I2A tools, with their manuals
 en/ fr/ ar/        the website in three mirrored trees (documents, slides, explorer, downloads)

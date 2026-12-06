@@ -1,0 +1,72 @@
+prefix,driver,products,household,evidence,nid_pages,confidence,rationale_en,rationale_fr
+1.A.1.a,output,35,,eurostat_nid,"46, 48",high,"Public electricity generation by STEG; output of electricity and gas.","Production publique d'électricité par la STEG ; production d'électricité et de gaz."
+1.A.1.b,output,19,,eurostat_nid,"46, 49",high,"Single refinery at Bizerte (STIR); output of refined petroleum products.","Raffinerie unique de Bizerte (STIR) ; production de produits pétroliers raffinés."
+1.A.1.c,output,06,,nid,"46, 49-50",high,"Reported as 1.A.1.c.i, but the NID describes field fuel use, self-generation and gas treatment in oil and gas extraction. The NID takes priority over the Eurostat reading (refining and coke ovens).","Déclaré sous 1.A.1.c.i, mais le NID décrit la consommation des champs, l'autoproduction et le traitement du gaz dans l'extraction de pétrole et de gaz. Le NID prime sur la lecture d'Eurostat (raffinage et cokeries)."
+1.A.2.a,output,24,,eurostat_nid,54-55,high,"Iron and steel (El Fouledh), within the mechanical and electrical industries.","Sidérurgie (El Fouledh), comprise dans les industries mécaniques et électriques."
+1.A.2.b,output,24,,eurostat,,high,"Non-ferrous metals, within the mechanical and electrical industries.","Métaux non ferreux, compris dans les industries mécaniques et électriques."
+1.A.2.c,output,20,,eurostat_nid,54-55,high,Chemical industry.,Industrie chimique.
+1.A.2.d,output,16,,eurostat_nid,54-55,high,"Paper and printing, within the miscellaneous industries.","Papier et imprimerie, compris dans les industries diverses."
+1.A.2.e,output,10,,eurostat_nid,54-55,high,"Food, beverages and tobacco.","Industries alimentaires, boissons et tabac."
+1.A.2.f,output,23,,eurostat_nid,54-55,high,Non-metallic minerals.,Minéraux non métalliques.
+1.A.2.g.i,output,24,,eurostat,,high,Manufacture of machinery.,Fabrication de machines.
+1.A.2.g.ii,output,24,,eurostat,,high,Manufacture of transport equipment.,Fabrication de matériel de transport.
+1.A.2.g.iii,output,07,,eurostat_nid,54-55,high,Mining other than hydrocarbons (1.A.2.i in the NID text).,Industries extractives hors hydrocarbures (1.A.2.i dans le texte du NID).
+1.A.2.g.iv,output,16,,eurostat,,high,"Wood, within the miscellaneous industries.","Bois, compris dans les industries diverses."
+1.A.2.g.v,output,41,,eurostat,,high,Construction.,Construction.
+1.A.2.g.vi,output,13,,eurostat_nid,54-55,high,Textiles and leather (1.A.2.l in the NID text).,Textile et cuir (1.A.2.l dans le texte du NID).
+1.A.2.g.vii,output,41,,eurostat,,medium,"Off-road machinery in industry and construction; construction is the main user.","Engins non routiers de l'industrie et de la construction ; la construction en est le principal utilisateur."
+1.A.2.g.viii,output,07;10;13;16;20;23;24;41,,nid,54-56,medium,"The NID keeps here the petroleum products that cannot be split by branch, so all mining, manufacturing (except refining) and construction share it by output.","Le NID garde ici les produits pétroliers non répartis par branche : les industries extractives, manufacturières (hors raffinage) et la construction se le partagent selon leur production."
+1.A.3.a,output,49,,eurostat_nid,59-60,high,Domestic aviation; international flights are memo items (1.D.1.a).,Aviation intérieure ; les vols internationaux sont des éléments pour mémoire (1.D.1.a).
+1.A.3.b,ic,19,HH07,method,60-61,medium,"Road transport: intermediate consumption of refined petroleum products by every industry, and household consumption of the same products for transport (HH07), share one denominator.","Transport routier : la consommation intermédiaire de produits pétroliers raffinés de toutes les branches et la consommation des ménages des mêmes produits pour le transport (HH07) partagent un même dénominateur."
+1.A.3.b.iii,ic,19,,method,60-61,medium,"Heavy-duty trucks and buses belong mainly to businesses, so households are excluded.","Les poids lourds et les autobus appartiennent surtout aux entreprises : les ménages sont exclus."
+1.A.3.c,output,49,,eurostat_nid,61-62,high,Railways (diesel only).,Chemin de fer (gazole seulement).
+1.A.3.d,output,49,,eurostat_nid,62,high,"Domestic navigation; in Tunisia, all navigation fuel is international bunkers (1.D.1.b).","Navigation intérieure ; en Tunisie, tout le combustible de la navigation va aux soutes internationales (1.D.1.b)."
+1.A.3.e,output,49,,nid,63,high,Compressor stations of gas pipelines (1.A.3.e.i).,Stations de compression des gazoducs (1.A.3.e.i).
+1.A.4.a,output,36;45;55;60;64;77;84;85;86;94,,method,67,medium,"Commercial and institutional combustion, shared by the output of the service industries; households are not added.","Combustion du commerce et des institutions, partagée selon la production des branches de services ; les ménages ne sont pas ajoutés."
+1.A.4.b,household,,HH04,eurostat_nid,"46, 67-68",high,"Residential combustion, by households for heating and cooking (HH04).","Combustion résidentielle, par les ménages pour le chauffage et la cuisson (HH04)."
+1.A.4.c,output,01,,eurostat_nid,68-69,high,"Agriculture, forestry and fishing (stationary, off-road, fishing).","Agriculture, sylviculture et pêche (fixe, non routier, pêche)."
+1.A.5,output,84,,eurostat,,medium,"Other unspecified, mainly military.","Autres non précisés, surtout militaires."
+1.B.1.a,output,07,,eurostat,,high,Coal mining.,Extraction du charbon.
+1.B.1.b,output,01,,nid,72-79,medium,"Charcoal production, by forestry as in the energy accounts.","Production de charbon de bois, par la sylviculture comme dans les comptes PEFA."
+1.B.1.c,output,07,,eurostat,,medium,Other emissions from solid fuels.,Autres émissions des combustibles solides.
+1.B.2.a,output,06,,eurostat_nid,72-79,high,Oil exploration and production (DGH field data).,Exploration et production de pétrole (données de champs de la DGH).
+1.B.2.a.iii,output,49,,nid,72-79,high,Crude oil transport by pipeline.,Transport du pétrole brut par oléoduc.
+1.B.2.a.iv,output,19,,nid,72-79,high,Refining and storage (STIR).,Raffinage et stockage (STIR).
+1.B.2.a.v,output,45,,eurostat,,medium,Distribution of oil products.,Distribution des produits pétroliers.
+1.B.2.b,output,06,,eurostat_nid,72-79,high,Natural gas production and processing (DGH).,Production et traitement du gaz naturel (DGH).
+1.B.2.b.iv,output,49,,nid,72-79,medium,"Transmission and storage, run by the pipeline operator SOTUGAT: transport via pipeline, not the electricity and gas industry.","Transport et stockage, exploités par l'opérateur du gazoduc SOTUGAT : transport par conduites, et non branche électricité et gaz."
+1.B.2.b.v,output,35,,nid,72-79,high,Distribution of natural gas by STEG.,Distribution du gaz naturel par la STEG.
+1.B.2.c,output,06,,eurostat_nid,72-79,high,Venting and flaring in oil and gas fields.,Évacuation et torchage dans les champs de pétrole et de gaz.
+1.B.2.d,output,06,,eurostat,,medium,Other fugitive emissions from energy production.,Autres émissions fugitives de la production d'énergie.
+1.C,output,06,,eurostat,,low,CO2 transport and storage (not occurring).,Transport et stockage du CO2 (n'existe pas).
+2.A,output,23,,eurostat_nid,"83, 85-88",high,"Cement, lime, glass and ceramics.","Ciment, chaux, verre et céramique."
+2.B,output,20,,eurostat_nid,94-95,high,Nitric and sulfuric acid of the single chemical group.,Acides nitrique et sulfurique du groupe chimique unique.
+2.C,output,24,,eurostat_nid,97,high,Iron and steel (El Fouledh).,Sidérurgie (El Fouledh).
+2.D,ic,19,,method,100-101,medium,"Lubricants and paraffin wax are used by every industry that buys petroleum products; households are not added without evidence.","Les lubrifiants et les paraffines sont utilisés par toutes les branches qui achètent des produits pétroliers ; les ménages ne sont pas ajoutés sans preuve."
+2.D.3,ic,20,HH-NS,method,100-102,low,"Solvents: 54 imported chemical products with unknown end uses, shared by intermediate and household consumption of chemical products.","Solvants : 54 produits chimiques importés aux usages inconnus, répartis selon la consommation intermédiaire et la consommation des ménages de produits chimiques."
+2.D.3.b,output,41,,nid,"100, 102",medium,"Road paving with asphalt (data of the energy authority).","Revêtement routier (données de l'autorité de l'énergie)."
+2.D.3.c,output,41,,nid,"100, 102",medium,"Asphalt roofing (CETEC data).","Toitures en asphalte (données du CETEC)."
+2.E,output,24,,eurostat,,medium,Electronics industry.,Industrie électronique.
+2.F,output,16,,eurostat,,low,Other uses of substitutes for ozone-depleting substances.,Autres usages des substituts des substances appauvrissant l'ozone.
+2.F.1.a,ic,35,HH04,nid,"104-107, 109",low,"The inventory reports all HFCs under 2.F.1.a because end uses are unknown. Equipment that runs on electricity holds them, so the electricity bought by industries and households is the proxy.","L'inventaire déclare tous les HFC sous 2.F.1.a faute d'usages connus. Ils sont contenus dans des équipements qui fonctionnent à l'électricité : l'électricité achetée par les branches et les ménages sert d'indicateur."
+2.F.1.b,household,,HH04,eurostat,,medium,Domestic refrigeration.,Réfrigération domestique.
+2.F.1.c,output,10,,eurostat,,medium,"Industrial refrigeration, mainly food industry.","Réfrigération industrielle, surtout agro-alimentaire."
+2.F.1.d,output,49,,eurostat,,medium,Transport refrigeration.,Transport frigorifique.
+2.F.1.e,ic,19,HH07,method,,medium,"Mobile air conditioning, shared like road transport.","Climatisation des véhicules, répartie comme le transport routier."
+2.F.1.f,output,36;45;55;60;64;77;84;85;86;94,,eurostat,,low,"Stationary air conditioning, shared like commercial combustion.","Climatisation fixe, répartie comme la combustion du commerce."
+2.F.2,output,16,,eurostat,,low,Foam blowing agents.,Agents d'expansion des mousses.
+2.F.3,output,84,,eurostat,,low,Fire protection.,Protection contre l'incendie.
+2.F.4,household,,HH-NS,eurostat,,low,Aerosols.,Aérosols.
+2.G.1,output,35,,nid,109-110,high,SF6 in electrical equipment of STEG.,SF6 des équipements électriques de la STEG.
+2.G.2,output,16,,eurostat,,low,Other uses of SF6 and PFCs.,Autres usages du SF6 et des PFC.
+2.G.3,output,86,,eurostat,,medium,"N2O from product uses, mainly medical.","N2O des usages de produits, surtout médicaux."
+2.G.4,output,16,,eurostat,,low,Other product manufacture and use.,Autres fabrications et usages de produits.
+2.H,output,16,,eurostat,,low,Other industrial processes.,Autres procédés industriels.
+2.H.2,output,10,,eurostat,,medium,Food and beverages industry.,Industries alimentaires et boissons.
+3,output,01,,eurostat_nid,111-125,high,"Agriculture (livestock, soils, residue burning, urea).","Agriculture (élevage, sols, brûlage des résidus, urée)."
+4,lulucf,,,eurostat,,high,"Land use, land-use change and forestry, outside the accounts.","Utilisation des terres, changement d'affectation des terres et foresterie, hors des comptes."
+5,output,36,,eurostat_nid,"162, 172-175",high,"Landfills, composting, incineration and municipal wastewater, run by ANGed, ONAS and waste operators.","Décharges, compostage, incinération et eaux usées urbaines, gérés par l'ANGed, l'ONAS et les opérateurs de déchets."
+5.C.2,household,,HH-NS,nid,"162, 173",low,"Open burning of waste, by rural households according to the NID; households are the direct emitters.","Brûlage à l'air libre des déchets, par les ménages ruraux selon le NID ; les ménages sont les émetteurs directs."
+5.D.2,output,10;13;16;19;20,,nid,"173, 178",medium,"Industrial wastewater treated on site (CADRIN register): the industries that the IPCC lists as wastewater emitters share it by output.","Eaux usées industrielles traitées sur site (registre CADRIN) : les branches que le GIEC désigne comme émettrices se les partagent selon leur production."
+6,output,16,,eurostat,,low,Other sources (not occurring).,Autres sources (n'existent pas).
+5.D.3,output,36,,nid,"172, 178",medium,"Other wastewater: sludge storage at treatment plants, a national sub-category kept with water and waste (no olive-mill wastewater is reported under 5.E).","Autres eaux usées : stockage des boues des stations d'épuration, sous-catégorie nationale gardée avec l'eau et les déchets (aucune margine n'est déclarée sous 5.E)."

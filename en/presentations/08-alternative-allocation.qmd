@@ -1,0 +1,24 @@
+---
+title: "Greenhouse gas emissions accounts: an alternative allocation"
+toc: false
+---
+
+::::{.slide-embed}
+<iframe class="slide-deck" src="../slides/08-alternative-allocation/index.html" title="Greenhouse gas emissions accounts: an alternative allocation" loading="lazy"></iframe>
+::::
+
+::::{.slide-links}
+[⛶ Full screen](../slides/08-alternative-allocation/index.html){target="_blank"}
+::::
+
+Click inside the slides and use the arrow keys to move. Press `F` for full screen, `S` for the speaker view and `Esc` for an overview.
+
+## In this presentation
+
+- Allocation factors from the supply and use tables, guided by the national inventory document
+- Households split by purpose: housing, transport and other
+- Results compared with the main accounts, and an energy-first cross-check
+
+## Related document
+
+- [Greenhouse gas emissions accounts: an alternative allocation](../documents/alternative-allocation/index.qmd)

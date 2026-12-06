@@ -1,0 +1,3 @@
+script,check,value,tolerance,unit,passed,description
+26_energy_first_check,factors_found,0.0,0.0,rows,true,Fuels without an inventory factor
+26_energy_first_check,totals_within_10pct,0.01806352001778122,0.1,share,true,"Largest relative gap between energy-first and inventory-first combustion CO2, all activities"
