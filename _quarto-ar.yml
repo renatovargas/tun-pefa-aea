@@ -79,6 +79,8 @@ website:
               text: "حسابات الطاقة (PEFA)"
             - href: ar/documents/emissions-accounts/index.qmd
               text: "حسابات انبعاثات الهواء (AEA)"
+            - href: ar/documents/alternative-allocation/index.qmd
+              text: "التوزيع البديل (غازات الاحتباس الحراري)"
         - section: "العروض"
           href: ar/presentations/index.qmd
           contents:
@@ -96,6 +98,8 @@ website:
               text: "الانبعاثات: التوزيع والنتائج"
             - href: ar/presentations/07-indicators-way-forward.qmd
               text: "المؤشرات والخطوات القادمة"
+            - href: ar/presentations/08-alternative-allocation.qmd
+              text: "الانبعاثات: التوزيع البديل"
 
 format:
   html:

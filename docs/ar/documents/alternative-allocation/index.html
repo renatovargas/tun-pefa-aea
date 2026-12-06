@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ar-TN" xml:lang="ar-TN" dir="rtl"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Renato Vargas">
+<meta name="author" content="Achille Pegoue">
+
+<title>حسابات انبعاثات غازات الاحتباس الحراري في تونس: توزيع بديل – TUN: PEFA AEA</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<link href="../../../ar/presentations/index.html" rel="next">
+<link href="../../../ar/documents/emissions-accounts/index.html" rel="prev">
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-14191f2e3d40c04f72046e66f07b51c1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "لا توجد نتائج",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">TUN: PEFA AEA</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../ar/index.html"> 
+<span class="menu-text">الرئيسية</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../../../ar/documents/index.html" aria-current="page"> 
+<span class="menu-text">الوثائق</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../ar/presentations/index.html"> 
+<span class="menu-text">العروض</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../ar/explorer/index.html"> 
+<span class="menu-text">مستكشف البيانات</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../ar/downloads.html"> 
+<span class="menu-text">التنزيلات</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../ar/about.html"> 
+<span class="menu-text">حول الموقع</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">اللغة</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-">    
+        <li>
+    <a class="dropdown-item" href="../../../#lang-fr">
+ <span class="dropdown-text">Français</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../#lang-en">
+ <span class="dropdown-text">English</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../#lang-ar">
+ <span class="dropdown-text">العربية</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../ar/documents/index.html">الوثائق</a></li><li class="breadcrumb-item"><a href="../../../ar/documents/alternative-allocation/index.html">التوزيع البديل (غازات الاحتباس الحراري)</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../ar/documents/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">الوثائق</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ar/documents/energy-accounts/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">حسابات الطاقة (PEFA)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ar/documents/emissions-accounts/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">حسابات انبعاثات الهواء (AEA)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ar/documents/alternative-allocation/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">التوزيع البديل (غازات الاحتباس الحراري)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../ar/presentations/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">العروض</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ar/presentations/01-framework-and-sources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">الإطار والمصادر</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ar/presentations/02-tools-and-pipeline.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">الأدوات وخط المعالجة</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ar/presentations/03-energy-classifications-allocation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">الطاقة: التصنيفات والتوزيع</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ar/presentations/04-energy-residence-results.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">الطاقة: الإقامة والاختبارات والنتائج</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ar/presentations/05-emissions-sources-classifications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">الانبعاثات: المصادر والتصنيفات</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ar/presentations/06-emissions-allocation-results.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">الانبعاثات: التوزيع والنتائج</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ar/presentations/07-indicators-way-forward.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">المؤشرات والخطوات القادمة</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../ar/presentations/08-alternative-allocation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">الانبعاثات: التوزيع البديل</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">في هذه الصفحة</h2>
+   
+  <ul>
+  <li><a href="#الملخص" id="toc-الملخص" class="nav-link active" data-scroll-target="#الملخص">الملخص</a></li>
+  <li><a href="#مقدمة" id="toc-مقدمة" class="nav-link" data-scroll-target="#مقدمة"><span class="header-section-number">1</span> مقدمة</a></li>
+  <li><a href="#طريقتان-للتوزيع" id="toc-طريقتان-للتوزيع" class="nav-link" data-scroll-target="#طريقتان-للتوزيع"><span class="header-section-number">2</span> طريقتان للتوزيع</a>
+  <ul class="collapse">
+  <li><a href="#الطريقة-الرئيسية" id="toc-الطريقة-الرئيسية" class="nav-link" data-scroll-target="#الطريقة-الرئيسية"><span class="header-section-number">2.1</span> الطريقة الرئيسية</a></li>
+  <li><a href="#الطريقة-البديلة" id="toc-الطريقة-البديلة" class="nav-link" data-scroll-target="#الطريقة-البديلة"><span class="header-section-number">2.2</span> الطريقة البديلة</a></li>
+  <li><a href="#الإنتاج-في-جدول-بفرع-واحد-لكل-منتج" id="toc-الإنتاج-في-جدول-بفرع-واحد-لكل-منتج" class="nav-link" data-scroll-target="#الإنتاج-في-جدول-بفرع-واحد-لكل-منتج"><span class="header-section-number">2.3</span> الإنتاج في جدول بفرع واحد لكل منتج</a></li>
+  <li><a href="#ما-تضيفه-وثيقة-الجرد-الوطني" id="toc-ما-تضيفه-وثيقة-الجرد-الوطني" class="nav-link" data-scroll-target="#ما-تضيفه-وثيقة-الجرد-الوطني"><span class="header-section-number">2.4</span> ما تضيفه وثيقة الجرد الوطني</a></li>
+  <li><a href="#الأسر-حسب-الغرض" id="toc-الأسر-حسب-الغرض" class="nav-link" data-scroll-target="#الأسر-حسب-الغرض"><span class="header-section-number">2.5</span> الأسر حسب الغرض</a></li>
+  </ul></li>
+  <li><a href="#النتائج" id="toc-النتائج" class="nav-link" data-scroll-target="#النتائج"><span class="header-section-number">3</span> النتائج</a>
+  <ul class="collapse">
+  <li><a href="#المجموع-نفسه-وتوزيع-مختلف" id="toc-المجموع-نفسه-وتوزيع-مختلف" class="nav-link" data-scroll-target="#المجموع-نفسه-وتوزيع-مختلف"><span class="header-section-number">3.1</span> المجموع نفسه وتوزيع مختلف</a></li>
+  <li><a href="#الأسر-حسب-الغرض-1" id="toc-الأسر-حسب-الغرض-1" class="nav-link" data-scroll-target="#الأسر-حسب-الغرض-1"><span class="header-section-number">3.2</span> الأسر حسب الغرض</a></li>
+  </ul></li>
+  <li><a href="#اختبار-متقاطع-انطلاقا-من-الطاقة" id="toc-اختبار-متقاطع-انطلاقا-من-الطاقة" class="nav-link" data-scroll-target="#اختبار-متقاطع-انطلاقا-من-الطاقة"><span class="header-section-number">4</span> اختبار متقاطع انطلاقًا من الطاقة</a></li>
+  <li><a href="#التقييم" id="toc-التقييم" class="nav-link" data-scroll-target="#التقييم"><span class="header-section-number">5</span> التقييم</a></li>
+  <li><a href="#annex-scripts" id="toc-annex-scripts" class="nav-link" data-scroll-target="#annex-scripts">الملحق الأول. البرامج وجداول المطابقة</a></li>
+  <li><a href="#annex-rules" id="toc-annex-rules" class="nav-link" data-scroll-target="#annex-rules">الملحق الثاني. قواعد التوزيع البديل</a></li>
+  <li><a href="#المراجع" id="toc-المراجع" class="nav-link" data-scroll-target="#المراجع">المراجع</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/renatovargas/tun-pefa-aea/blob/main/ar/documents/alternative-allocation/index.qmd" class="toc-action"><i class="bi bi-github"></i>عرض المصدر</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="index.pdf"><i class="bi bi-file-pdf"></i>Typst</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../ar/documents/index.html">الوثائق</a></li><li class="breadcrumb-item"><a href="../../../ar/documents/alternative-allocation/index.html">التوزيع البديل (غازات الاحتباس الحراري)</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">حسابات انبعاثات غازات الاحتباس الحراري في تونس: توزيع بديل</h1>
+<p class="subtitle lead">معاملات توزيع مستمدة من جداول الموارد والاستخدامات ومن وثيقة الجرد الوطني، مقارنة بالحسابات الرئيسية، من 2015 إلى 2022</p>
+</div>
+
+
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">المؤلفون</div>
+  <div class="quarto-title-meta-heading">الانتماءات</div>
+  
+    <div class="quarto-title-meta-contents">
+    <p class="author">Renato Vargas </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            خبير استشاري، إدارة الإحصاء بصندوق النقد الدولي
+          </p>
+      </div>
+    <div class="quarto-title-meta-contents">
+    <p class="author">Achille Pegoue </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            خبير اقتصادي أول، إدارة الإحصاء بصندوق النقد الدولي
+          </p>
+      </div>
+  </div>
+
+<div class="quarto-title-meta">
+
+      
+    <div>
+    <div class="quarto-title-meta-heading">تاريخ النشر</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">6 ديسمبر 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="الملخص" class="level1 unnumbered">
+<h1 class="unnumbered">الملخص</h1>
+<p>حسابات انبعاثات الهواء في تونس هي حسابات لانبعاثات غازات الاحتباس الحراري: فهي تغطي ثاني أكسيد الكربون والميثان وأكسيد النيتروز والغازات المفلورة، أي غازات الجرد الوطني، حسب الفروع والأسر. وتعرض هذه الوثيقة توزيعًا بديلًا للانبعاثات نفسها على الأنشطة الاقتصادية. فبدلًا من إسناد معظم فئات الجرد إلى فرع واحد، يحسب هذا التوزيع معامل توزيع لكل فئة انطلاقًا من جداول الموارد والاستخدامات بالقيمة، باختيار المنتجات والمحرّك (الإنتاج أو الاستهلاك الوسيط) وفق جدول مطابقة يوروستات ووثيقة الجرد الوطني (NID)، ويقسّم الأسر حسب الغرض. ولا تتغير الحسابات الرئيسية: يُعَدّ البديل إلى جانبها لقياس أثر الطريقة.</p>
+<p>توزّع الطريقتان المجموع نفسه. ففي 2022، ينقل البديل 2.51 مليون طن من مكافئ ثاني أكسيد الكربون بين الأنشطة، أي 5% من 46.9 مليون طن تصدرها الفروع المقيمة والأسر. وتعطي معظم الفئات النتيجة نفسها بالطريقتين، لأن جداول الموارد والاستخدامات في تونس تقرن فرعًا واحدًا بكل منتج. وتأتي الفروق من 13 فئة، في مقدمتها الاحتراق الصناعي غير المحدد والغازات المفلورة ونقل الغاز الطبيعي. ويتوافق تقدير «الطاقة أولًا» المستمد من حسابات الطاقة مع الطريقة الرئيسية في الاحتراق، ويبيّن أن الإنتاج دليل ضعيف على الوقود الذي تحرقه الخدمات، في حين تدعم وثيقة الجرد الوطني عدة إعادات إسناد لمصادر غير الاحتراق وتقسيم انبعاثات الأسر حسب الغرض.</p>
+</section>
+<section id="مقدمة" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> مقدمة</h1>
+<p>تعدّ الوثيقة المرافقة عن حسابات انبعاثات الهواء الانبعاثات حسب الفروع والأسر انطلاقًا من الجرد الوطني لغازات الاحتباس الحراري. ونطاقها هو نطاق الجرد: ثاني أكسيد الكربون (CO2) والميثان (CH4) وأكسيد النيتروز (N2O) والغازات المفلورة، بمكافئ ثاني أكسيد الكربون وفق إمكانات الاحترار العالمي في تقرير التقييم الخامس للهيئة الحكومية الدولية المعنية بتغير المناخ. ولا تشمل ملوثات الهواء مثل ثاني أكسيد الكبريت وأكاسيد النيتروجين والجسيمات. فهذه الحسابات إذن حسابات لانبعاثات غازات الاحتباس الحراري، مُعدّة في إطار حسابات انبعاثات الهواء لنظام المحاسبة البيئية والاقتصادية <span class="citation" data-cites="seea2014 eurostat2015aea">(<a href="#ref-eurostat2015aea" role="doc-biblioref">Eurostat, 2015b</a>; <a href="#ref-seea2014" role="doc-biblioref">United Nations وآخرون, 2014</a>)</span>.</p>
+<p>وأدق خطوة في هذه الحسابات هي الانتقال من فئات الجرد، المعرّفة بعمليات تقنية، إلى الوحدات الاقتصادية التي تُصدر الانبعاثات. وتقوم الحسابات الرئيسية بهذا الانتقال بجدول قصير من القواعد: تذهب معظم الفئات إلى فرع واحد، ويوزّع مفتاحان من حسابات الطاقة النقلَ البري والاحتراقَ في التجارة. وتعدّ هذه الوثيقة بديلًا وفق إجراء «الجرد أولًا» أكثر صرامة، تحصل فيه كل فئة على معامل محسوب من جداول الموارد والاستخدامات <span class="citation" data-cites="eurostat2015aea oecd2026aea">(<a href="#ref-eurostat2015aea" role="doc-biblioref">Eurostat, 2015b</a>، الفصل 4; <a href="#ref-oecd2026aea" role="doc-biblioref">OECD, 2026</a>)</span>. وتسترشد اختيارات المنتجات والمشغلين الوطنيين بوثيقة الجرد الوطني لتونس <span class="citation" data-cites="tunisia2024nid">(<a href="#ref-tunisia2024nid" role="doc-biblioref">République tunisienne, 2024</a>)</span>. وتبيّن مقارنة النتيجتين أي أجزاء الحسابات يتوقف على طريقة التوزيع وأيها لا يتوقف عليها.</p>
+</section>
+<section id="طريقتان-للتوزيع" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> طريقتان للتوزيع</h1>
+<section id="الطريقة-الرئيسية" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="الطريقة-الرئيسية"><span class="header-section-number">2.1</span> الطريقة الرئيسية</h2>
+<p>تأخذ كل فئة من فئات الجرد سطر <code>crt_to_activities.csv</code> صاحب أطول بادئة مطابقة لرمز CRT. ويعطي السطر إما نشاطًا واحدًا وإما مفتاحًا من حسابات الطاقة. ويوزَّع النقل البري (1.A.3.b) حسب مشتريات الفروع والأسر من المنتجات النفطية المكررة، دون التكرير والكهرباء، لأن مشترياتهما في الغالب مدخلات تحويل. ويوزَّع الاحتراق في التجارة والمؤسسات (1.A.4.a) على فروع الخدمات حسب مشترياتها من الكهرباء والغاز. وتشكّل الأسر نشاطًا واحدًا.</p>
+</section>
+<section id="الطريقة-البديلة" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="الطريقة-البديلة"><span class="header-section-number">2.2</span> الطريقة البديلة</h2>
+<p>يتبع البديل إجراءً مرتبًا لكل فئة <span class="math inline">\(c\)</span> <span class="citation" data-cites="eurostat2015annex1 oecd2026aea">(<a href="#ref-eurostat2015annex1" role="doc-biblioref">Eurostat, 2015a</a>; <a href="#ref-oecd2026aea" role="doc-biblioref">OECD, 2026</a>)</span>:</p>
+<ol type="1">
+<li>يحدد جدول مطابقة يوروستات بين فئات الجرد وأنشطة NACE، ووصف العملية الوطنية في وثيقة الجرد الوطني، <strong>المنتجات الوطنية</strong> التي يمثل إنتاجها أو استخدامها الفئة.</li>
+<li>يُختار <strong>محرّك</strong>: الإنتاج افتراضيًا، والاستهلاك الوسيط حين تتعلق الفئة باستخدام منتج، كما في النقل البري.</li>
+<li>يُستخرج السطر الكامل للمحرّك للمنتجات المختارة في الفروع الأربعة والعشرين. ومع الاستهلاك الوسيط، يضاف الاستهلاك النهائي للأسر من المنتجات نفسها حين تُصدر الأسر الانبعاثات مباشرة، بمقام مشترك.</li>
+<li>معامل كل مستفيد <span class="math inline">\(a\)</span> هو حصته من المجموع:</li>
+</ol>
+<p><span class="math display">\[
+AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c} = 1 .
+\]</span></p>
+<p>توجد القواعد في جدول المطابقة <code>crt_allocation_rules.csv</code>، بسطر لكل بادئة من رموز CRT، مع المحرّك والمنتجات وغرض الأسر وصفحات وثيقة الجرد الوطني التي تسندها ومستوى الثقة والسبب؛ ويعرضها <a href="#annex-rules">الملحق الثاني</a> كلها (<a href="#tbl-rules" class="quarto-xref">الجدول&nbsp;3</a>). ويحسب البرنامج <a href="#script-25">25_alternative_allocation.py</a> المعاملات لكل سنة، ويكتب مصفوفة التحويل البديلة، ويوزّع الجرد بالطبقة الصريحة نفسها لأداة I2A المستعملة في الحسابات الرئيسية، بما في ذلك تعديلات الإقامة ببيانات منظمة التعاون والتنمية في الميدان الاقتصادي. وتعطي الأداة نفسها، بالمصفوفة البديلة، النتيجة ذاتها بفارق لا يتجاوز 7e-12 كيلوطن.</p>
+</section>
+<section id="الإنتاج-في-جدول-بفرع-واحد-لكل-منتج" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="الإنتاج-في-جدول-بفرع-واحد-لكل-منتج"><span class="header-section-number">2.3</span> الإنتاج في جدول بفرع واحد لكل منتج</h2>
+<p>يعطي جدول الموارد في تونس الإنتاج حسب المنتج فقط، ورموز منتجاته الأربعة والعشرون هي رموز الفروع الأربعة والعشرين. فإنتاج كل منتج من كل فرع غير مرصود. ويبنيه البديل في شكل مصفوفة قطرية: لا ينتج كل فرع إلا المنتج الذي يحمل رمزه، بمقدار إنتاجه. ويُحفظ المجموع تمامًا، لكن الإنتاج الثانوي لا يظهر؛ وتخص أكبر الفوارق بين إنتاج الفرع وإنتاج منتجه الخدماتِ السوقية الأخرى والخدماتِ المنزلية، ولا تستعملهما أي قاعدة من قواعد البديل.</p>
+<p>وتترتب على ذلك نتيجة: حين تختار فئة منتجًا واحدًا مع محرّك الإنتاج، يذهب معاملها كله إلى الفرع الذي يحمل الرمز نفسه، تمامًا كما في الطريقة الرئيسية. فلا تختلف الطريقتان إلا حين تختار الفئة عدة منتجات أو تستعمل الاستهلاك الوسيط أو تذهب إلى الأسر.</p>
+</section>
+<section id="ما-تضيفه-وثيقة-الجرد-الوطني" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="ما-تضيفه-وثيقة-الجرد-الوطني"><span class="header-section-number">2.4</span> ما تضيفه وثيقة الجرد الوطني</h2>
+<p>تصف وثيقة الجرد الوطني لكل فئة العمليةَ الوطنية والمشغلين ومصادر البيانات: شركة الكهرباء لمحطات التوليد والشبكة، والمصفاة الوحيدة، وحقول النفط والغاز، ومشغل أنبوب الغاز، وديوان التطهير وسجله للتصريفات الصناعية. وقد وجدت مراجعةٌ للوثيقة في ضوء تصنيف CRT الساري رموزًا وتسميات في النص لا تطابقه، مثل رموز قديمة للهيئة الحكومية الدولية لفروع الصناعة، أو النقل الدولي مكتوبًا كفئات فرعية داخلية. ولا يظهر أي من الرموز الـ10 التي تستدعي التصحيح في جداول CRT التي تستعملها الحسابات (<a href="#tbl-codes" class="quarto-xref">الجدول&nbsp;1</a>)، فلا تحتاج بيانات الجرد إلى أي تصحيح؛ والملاحظات تخص نص الوثيقة وحده.</p>
+<div class="cell" data-execution_count="2">
+<div id="tbl-codes" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="2">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-codes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+الجدول&nbsp;1: رموز نص وثيقة الجرد الوطني وموقعها في تصنيف CRT. يبيّن العمود الأخير هل يظهر رمز النص في جداول CRT التي تستعملها الحسابات.
+</figcaption>
+<div aria-describedby="tbl-codes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display" data-execution_count="2">
+<div id="habhbmcjax" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>
+#habhbmcjax table {
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', 'Fira Sans', 'Droid Sans', Arial, sans-serif;
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+        }
+
+#habhbmcjax thead, #habhbmcjax tbody, #habhbmcjax tfoot, #habhbmcjax tr, #habhbmcjax td, #habhbmcjax th { border-style: none; }
+#habhbmcjax tr { background-color: transparent; }
+#habhbmcjax p { margin: 0; padding: 0; }
+ #habhbmcjax .gt_table { display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 11px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #204B92; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; }
+ #habhbmcjax .gt_caption { padding-top: 4px; padding-bottom: 4px; }
+ #habhbmcjax .gt_title { color: #333333; font-size: 13px; font-weight: initial; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; border-bottom-color: #FFFFFF; border-bottom-width: 0; }
+ #habhbmcjax .gt_subtitle { color: #333333; font-size: 85%; font-weight: initial; padding-top: 3px; padding-bottom: 5px; padding-left: 5px; padding-right: 5px; border-top-color: #FFFFFF; border-top-width: 0; }
+ #habhbmcjax .gt_heading { background-color: #FFFFFF; text-align: center; border-bottom-color: #FFFFFF; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
+ #habhbmcjax .gt_bottom_border { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #habhbmcjax .gt_col_headings { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #204B92; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
+ #habhbmcjax .gt_col_heading { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: bottom; padding-top: 5px; padding-bottom: 6px; padding-left: 5px; padding-right: 5px; overflow-x: hidden; }
+ #habhbmcjax .gt_column_spanner_outer { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; padding-top: 0; padding-bottom: 0; padding-left: 4px; padding-right: 4px; }
+ #habhbmcjax .gt_column_spanner_outer:first-child { padding-left: 0; }
+ #habhbmcjax .gt_column_spanner_outer:last-child { padding-right: 0; }
+ #habhbmcjax .gt_column_spanner { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #204B92; vertical-align: bottom; padding-top: 5px; padding-bottom: 5px; overflow-x: hidden; display: inline-block; width: 100%; }
+ #habhbmcjax .gt_spanner_row { border-bottom-style: hidden; }
+ #habhbmcjax .gt_group_heading { padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; text-align: left; }
+ #habhbmcjax .gt_empty_group_heading { padding: 0.5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; vertical-align: middle; }
+ #habhbmcjax .gt_from_md> :first-child { margin-top: 0; }
+ #habhbmcjax .gt_from_md> :last-child { margin-bottom: 0; }
+ #habhbmcjax .gt_row { padding-top: 3px; padding-bottom: 3px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #e6e6e6; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; }
+ #habhbmcjax .gt_stub { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; }
+ #habhbmcjax .gt_indent_1 { text-indent: 5px; }
+ #habhbmcjax .gt_indent_2 { text-indent: calc(5px * 2); }
+ #habhbmcjax .gt_indent_3 { text-indent: calc(5px * 3); }
+ #habhbmcjax .gt_indent_4 { text-indent: calc(5px * 4); }
+ #habhbmcjax .gt_indent_5 { text-indent: calc(5px * 5); }
+ #habhbmcjax .gt_stub_row_group { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; vertical-align: top; }
+ #habhbmcjax .gt_row_group_first td { border-top-width: 2px; }
+ #habhbmcjax .gt_row_group_first th { border-top-width: 2px; }
+ #habhbmcjax .gt_striped { color: #333333; background-color: #F4F4F4; }
+ #habhbmcjax .gt_table_body { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #habhbmcjax .gt_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
+ #habhbmcjax .gt_first_summary_row { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; }
+ #habhbmcjax .gt_last_summary_row_top { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #habhbmcjax .gt_grand_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
+ #habhbmcjax .gt_first_grand_summary_row_bottom { border-top-style: double; border-top-width: 6px; border-top-color: #D3D3D3; }
+ #habhbmcjax .gt_last_grand_summary_row_top { border-bottom-style: double; border-bottom-width: 6px; border-bottom-color: #D3D3D3; }
+ #habhbmcjax .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #habhbmcjax .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
+ #habhbmcjax .gt_left { text-align: left; }
+ #habhbmcjax .gt_center { text-align: center; }
+ #habhbmcjax .gt_right { text-align: right; font-variant-numeric: tabular-nums; }
+ #habhbmcjax .gt_font_normal { font-weight: normal; }
+ #habhbmcjax .gt_font_bold { font-weight: bold; }
+ #habhbmcjax .gt_font_italic { font-style: italic; }
+ #habhbmcjax .gt_super { font-size: 65%; }
+ #habhbmcjax .gt_footnotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #habhbmcjax .gt_footnote { margin: 0px; font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; }
+ #habhbmcjax .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #habhbmcjax .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
+ #habhbmcjax .gt_footnote_marks { font-size: 75%; vertical-align: 0.4em; position: initial; }
+ #habhbmcjax .gt_asterisk { font-size: 100%; vertical-align: 0; }
+ 
+</style>
+
+<table class="gt_table cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="الرمز-في-الوثيقة" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="color: #666666" scope="col">الرمز في الوثيقة</th>
+<th id="رمز-CRT" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="color: #666666" scope="col">رمز CRT</th>
+<th id="الملاحظة" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="color: #666666" scope="col">الملاحظة</th>
+<th id="الصفحات" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="color: #666666" scope="col">الصفحات</th>
+<th id="التفصيل" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="color: #666666" scope="col">التفصيل</th>
+<th id="في-جداول-CRT" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="color: #666666" scope="col">في جداول CRT</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">1.A.2.i</td>
+<td class="gt_row gt_left" headers="رمز-CRT">1.A.2.g.iii</td>
+<td class="gt_row gt_left" headers="الملاحظة">يُصحَّح</td>
+<td class="gt_row gt_right" headers="الصفحات">54-55</td>
+<td class="gt_row gt_left" headers="التفصيل">Mining: an older 2006 IPCC code.</td>
+<td class="gt_row gt_left" headers="في-جداول-CRT">لا</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">1.A.2.l</td>
+<td class="gt_row gt_left" headers="رمز-CRT">1.A.2.g.vi</td>
+<td class="gt_row gt_left" headers="الملاحظة">يُصحَّح</td>
+<td class="gt_row gt_right" headers="الصفحات">54-55</td>
+<td class="gt_row gt_left" headers="التفصيل">Textiles and leather: an older 2006 IPCC code.</td>
+<td class="gt_row gt_left" headers="في-جداول-CRT">لا</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">1.A.2.m</td>
+<td class="gt_row gt_left" headers="رمز-CRT">1.A.2.g.viii</td>
+<td class="gt_row gt_left" headers="الملاحظة">يُصحَّح</td>
+<td class="gt_row gt_right" headers="الصفحات">54-55</td>
+<td class="gt_row gt_left" headers="التفصيل">Non-specified industry: an older 2006 IPCC code.</td>
+<td class="gt_row gt_left" headers="في-جداول-CRT">لا</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">1.A.3.a.i</td>
+<td class="gt_row gt_left" headers="رمز-CRT">1.D.1.a</td>
+<td class="gt_row gt_left" headers="الملاحظة">يُصحَّح</td>
+<td class="gt_row gt_right" headers="الصفحات">41-42</td>
+<td class="gt_row gt_left" headers="التفصيل">International aviation is a memo item.</td>
+<td class="gt_row gt_left" headers="في-جداول-CRT">لا</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">1.A.3.d.i</td>
+<td class="gt_row gt_left" headers="رمز-CRT">1.D.1.b</td>
+<td class="gt_row gt_left" headers="الملاحظة">يُصحَّح</td>
+<td class="gt_row gt_right" headers="الصفحات">41-42, 62</td>
+<td class="gt_row gt_left" headers="التفصيل">International navigation is a memo item.</td>
+<td class="gt_row gt_left" headers="في-جداول-CRT">لا</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">2.D.4</td>
+<td class="gt_row gt_left" headers="رمز-CRT">2.D.3</td>
+<td class="gt_row gt_left" headers="الملاحظة">يُصحَّح</td>
+<td class="gt_row gt_right" headers="الصفحات">100-102</td>
+<td class="gt_row gt_left" headers="التفصيل">Not a current CRT code; bitumen uses belong to 2.D.3 Other.</td>
+<td class="gt_row gt_left" headers="في-جداول-CRT">لا</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">2.G</td>
+<td class="gt_row gt_left" headers="رمز-CRT">2.G.1</td>
+<td class="gt_row gt_left" headers="الملاحظة">يُصحَّح</td>
+<td class="gt_row gt_right" headers="الصفحات">109</td>
+<td class="gt_row gt_left" headers="التفصيل">SF6 in electrical equipment is the child 2.G.1.</td>
+<td class="gt_row gt_left" headers="في-جداول-CRT">لا</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">3.C.4</td>
+<td class="gt_row gt_left" headers="رمز-CRT">3.D.1.a</td>
+<td class="gt_row gt_left" headers="الملاحظة">يُصحَّح</td>
+<td class="gt_row gt_right" headers="الصفحات">111, 119</td>
+<td class="gt_row gt_left" headers="التفصيل">N2O from urea belongs to inorganic fertilisers; 3.C is rice.</td>
+<td class="gt_row gt_left" headers="في-جداول-CRT">لا</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">4D</td>
+<td class="gt_row gt_left" headers="رمز-CRT">3.D</td>
+<td class="gt_row gt_left" headers="الملاحظة">يُصحَّح</td>
+<td class="gt_row gt_right" headers="الصفحات">123</td>
+<td class="gt_row gt_left" headers="التفصيل">Agricultural soils are 3.D.</td>
+<td class="gt_row gt_left" headers="في-جداول-CRT">لا</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">5.A.B.C.E</td>
+<td class="gt_row gt_left" headers="رمز-CRT">5.A</td>
+<td class="gt_row gt_left" headers="الملاحظة">يُوحَّد</td>
+<td class="gt_row gt_right" headers="الصفحات">20, 23</td>
+<td class="gt_row gt_left" headers="التفصيل">Presentation shorthand for solid waste, never a source key.</td>
+<td class="gt_row gt_left" headers="في-جداول-CRT">لا</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">4C</td>
+<td class="gt_row gt_left" headers="رمز-CRT">5.C</td>
+<td class="gt_row gt_left" headers="الملاحظة">يُصحَّح</td>
+<td class="gt_row gt_right" headers="الصفحات">173</td>
+<td class="gt_row gt_left" headers="التفصيل">Waste incineration and open burning are 5.C.</td>
+<td class="gt_row gt_left" headers="في-جداول-CRT">لا</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">1.A.1.c</td>
+<td class="gt_row gt_left" headers="رمز-CRT">1.A.1.c.ii</td>
+<td class="gt_row gt_left" headers="الملاحظة">يُدقَّق</td>
+<td class="gt_row gt_right" headers="الصفحات">46, 49-50</td>
+<td class="gt_row gt_left" headers="التفصيل">Reported as 1.A.1.c.i (solid fuels) in the CRT tables; the NID describes oil and gas extraction.</td>
+<td class="gt_row gt_left" headers="في-جداول-CRT">لا</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">1.A.3.e</td>
+<td class="gt_row gt_left" headers="رمز-CRT">1.A.3.e.i</td>
+<td class="gt_row gt_left" headers="الملاحظة">يُدقَّق</td>
+<td class="gt_row gt_right" headers="الصفحات">63</td>
+<td class="gt_row gt_left" headers="التفصيل">Gas pipeline compressor stations.</td>
+<td class="gt_row gt_left" headers="في-جداول-CRT">لا</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">2.F.1</td>
+<td class="gt_row gt_left" headers="رمز-CRT">2.F.1.a</td>
+<td class="gt_row gt_left" headers="الملاحظة">يُدقَّق</td>
+<td class="gt_row gt_right" headers="الصفحات">104-107, 109</td>
+<td class="gt_row gt_left" headers="التفصيل">All HFCs are reported under 2.F.1.a because end uses are unknown.</td>
+<td class="gt_row gt_left" headers="في-جداول-CRT">لا</td>
+</tr>
+</tbody>
+</table>
+
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>حين تصف وثيقة الجرد الوطني عملية وطنية بوضوح، تتقدم قراءتها على جدول مطابقة عام في اختيار المنتجات أو المشغلين الوطنيين، وتبقى فئة CRT مفتاح المعامل. وتهم ثلاث حالات في تونس:</p>
+<ul>
+<li><strong>صناعات الطاقة الأخرى.</strong> تصرّح بها جداول CRT كصناعة وقود صلب (1.A.1.c.i)، ويربطها جدول مطابقة يوروستات بالتكرير وأفران الكوك. وتصف الوثيقة استهلاك حقول النفط والغاز ووحدات معالجة الغاز، فتذهب الفئة إلى استخراج النفط والغاز، كما في الحسابات الرئيسية.</li>
+<li><strong>نقل الغاز الطبيعي</strong> (1.B.2.b.iv). تسمّي الوثيقة مشغل أنبوب الغاز، فتذهب الفئة إلى النقل (عبر الأنابيب) بدل فرع الكهرباء والغاز.</li>
+<li><strong>الغازات المفلورة.</strong> يصرّح الجرد بكل مركبات الهيدروفلوروكربون تحت التبريد التجاري (2.F.1.a) لعدم معرفة استخداماتها النهائية. ويعاملها البديل كالتبريد والتكييف عمومًا ويوزعها حسب مشتريات الفروع والأسر من الكهرباء، وهو مؤشر ضعيف الثقة.</li>
+</ul>
+</section>
+<section id="الأسر-حسب-الغرض" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="الأسر-حسب-الغرض"><span class="header-section-number">2.5</span> الأسر حسب الغرض</h2>
+<p>يقسّم استبيان يوروستات انبعاثات الأسر إلى ثلاثة أغراض: التدفئة والسكن، والنقل، وأغراض أخرى <span class="citation" data-cites="eurostat2015aea">(<a href="#ref-eurostat2015aea" role="doc-biblioref">Eurostat, 2015b</a>)</span>. ويسجلها البديل تحت HH04 (السكن والتدفئة والطبخ) وHH07 (النقل) وHH-NS (أغراض أخرى). ويذهب الاحتراق السكني والتبريد المنزلي إلى HH04؛ والنقل البري وتكييف المركبات إلى HH07، ما عدا الشاحنات الثقيلة والحافلات التي تملكها المؤسسات في الغالب؛ وحرق النفايات في الهواء الطلق والمذيبات والهباء الجوي إلى HH-NS.</p>
+</section>
+</section>
+<section id="النتائج" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> النتائج</h1>
+<section id="المجموع-نفسه-وتوزيع-مختلف" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="المجموع-نفسه-وتوزيع-مختلف"><span class="header-section-number">3.1</span> المجموع نفسه وتوزيع مختلف</h2>
+<p>تُسند الطريقتان المجموع نفسه تمامًا إلى الفروع المقيمة والأسر في كل سنة ولكل غاز. وينقل البديل ما بين 5% و6% من المجموع بين الأنشطة من 2015 إلى 2022. وفي 2022، تعود أكبر الزيادات إلى «النقل والتخزين» (700 كيلوطن) و«الصناعات الغذائية» (337 كيلوطن)، وأكبر الانخفاضات إلى «الصناعات المختلفة» (-893 كيلوطن) و«التجارة والإصلاح» (-755 كيلوطن) (<a href="#fig-diff" class="quarto-xref">الشكل&nbsp;1</a>).</p>
+<div id="cell-fig-diff" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div id="fig-diff" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-diff-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-diff-output-1.png" width="1164" height="615" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-diff-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+الشكل&nbsp;1: انبعاثات غازات الاحتباس الحراري حسب النشاط: التوزيع البديل ناقص التوزيع الرئيسي، السنة الأخيرة (كيلوطن مكافئ CO2).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>يعرض <a href="#tbl-sources" class="quarto-xref">الجدول&nbsp;2</a> الفئات التي يتغير توزيعها في 2022، مع الانبعاثات التي تنقلها. وتفسر خمس فئات معظم الفرق:</p>
+<ul>
+<li><strong>الصناعة غير المحددة</strong> (1.A.2.g.viii، 853 كيلوطن منقولة). تُبقي فيها الوثيقة المنتجات النفطية التي لا يمكن تقسيمها حسب الفرع الصناعي. وتسندها الطريقة الرئيسية إلى الصناعات المختلفة، كما يفعل سطر ميزان الطاقة؛ ويوزعها البديل على كل الصناعات الاستخراجية والتحويلية والبناء حسب الإنتاج.</li>
+<li><strong>الغازات المفلورة</strong> (2.F.1.a، 841 كيلوطن). من التجارة إلى كل مستعملي الكهرباء، مع حصة كبيرة للأسر.</li>
+<li><strong>نقل الغاز الطبيعي</strong> (1.B.2.b.iv، 495 كيلوطن). من الكهرباء والغاز إلى النقل.</li>
+<li><strong>الشاحنات الثقيلة والحافلات</strong> (1.A.3.b.iii، 464 كيلوطن). تُستبعد الأسر، فتذهب حصتها إلى الفروع.</li>
+<li><strong>الاحتراق في التجارة والمؤسسات</strong> (1.A.4.a.i، 388 كيلوطن). يوزَّع حسب إنتاج فروع الخدمات بدل مشترياتها من الكهرباء والغاز.</li>
+</ul>
+<div class="cell" data-execution_count="4">
+<div id="tbl-sources" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="4">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sources-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+الجدول&nbsp;2: فئات الجرد التي يختلف توزيعها بين الطريقتين، السنة الأخيرة (كيلوطن مكافئ CO2).
+</figcaption>
+<div aria-describedby="tbl-sources-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display" data-execution_count="4">
+<div id="cgetoeggxa" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>
+#cgetoeggxa table {
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', 'Fira Sans', 'Droid Sans', Arial, sans-serif;
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+        }
+
+#cgetoeggxa thead, #cgetoeggxa tbody, #cgetoeggxa tfoot, #cgetoeggxa tr, #cgetoeggxa td, #cgetoeggxa th { border-style: none; }
+#cgetoeggxa tr { background-color: transparent; }
+#cgetoeggxa p { margin: 0; padding: 0; }
+ #cgetoeggxa .gt_table { display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 11px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #204B92; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; }
+ #cgetoeggxa .gt_caption { padding-top: 4px; padding-bottom: 4px; }
+ #cgetoeggxa .gt_title { color: #333333; font-size: 13px; font-weight: initial; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; border-bottom-color: #FFFFFF; border-bottom-width: 0; }
+ #cgetoeggxa .gt_subtitle { color: #333333; font-size: 85%; font-weight: initial; padding-top: 3px; padding-bottom: 5px; padding-left: 5px; padding-right: 5px; border-top-color: #FFFFFF; border-top-width: 0; }
+ #cgetoeggxa .gt_heading { background-color: #FFFFFF; text-align: center; border-bottom-color: #FFFFFF; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
+ #cgetoeggxa .gt_bottom_border { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #cgetoeggxa .gt_col_headings { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #204B92; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
+ #cgetoeggxa .gt_col_heading { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: bottom; padding-top: 5px; padding-bottom: 6px; padding-left: 5px; padding-right: 5px; overflow-x: hidden; }
+ #cgetoeggxa .gt_column_spanner_outer { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; padding-top: 0; padding-bottom: 0; padding-left: 4px; padding-right: 4px; }
+ #cgetoeggxa .gt_column_spanner_outer:first-child { padding-left: 0; }
+ #cgetoeggxa .gt_column_spanner_outer:last-child { padding-right: 0; }
+ #cgetoeggxa .gt_column_spanner { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #204B92; vertical-align: bottom; padding-top: 5px; padding-bottom: 5px; overflow-x: hidden; display: inline-block; width: 100%; }
+ #cgetoeggxa .gt_spanner_row { border-bottom-style: hidden; }
+ #cgetoeggxa .gt_group_heading { padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; text-align: left; }
+ #cgetoeggxa .gt_empty_group_heading { padding: 0.5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; vertical-align: middle; }
+ #cgetoeggxa .gt_from_md> :first-child { margin-top: 0; }
+ #cgetoeggxa .gt_from_md> :last-child { margin-bottom: 0; }
+ #cgetoeggxa .gt_row { padding-top: 3px; padding-bottom: 3px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #e6e6e6; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; }
+ #cgetoeggxa .gt_stub { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; }
+ #cgetoeggxa .gt_indent_1 { text-indent: 5px; }
+ #cgetoeggxa .gt_indent_2 { text-indent: calc(5px * 2); }
+ #cgetoeggxa .gt_indent_3 { text-indent: calc(5px * 3); }
+ #cgetoeggxa .gt_indent_4 { text-indent: calc(5px * 4); }
+ #cgetoeggxa .gt_indent_5 { text-indent: calc(5px * 5); }
+ #cgetoeggxa .gt_stub_row_group { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; vertical-align: top; }
+ #cgetoeggxa .gt_row_group_first td { border-top-width: 2px; }
+ #cgetoeggxa .gt_row_group_first th { border-top-width: 2px; }
+ #cgetoeggxa .gt_striped { color: #333333; background-color: #F4F4F4; }
+ #cgetoeggxa .gt_table_body { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #cgetoeggxa .gt_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
+ #cgetoeggxa .gt_first_summary_row { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; }
+ #cgetoeggxa .gt_last_summary_row_top { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #cgetoeggxa .gt_grand_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
+ #cgetoeggxa .gt_first_grand_summary_row_bottom { border-top-style: double; border-top-width: 6px; border-top-color: #D3D3D3; }
+ #cgetoeggxa .gt_last_grand_summary_row_top { border-bottom-style: double; border-bottom-width: 6px; border-bottom-color: #D3D3D3; }
+ #cgetoeggxa .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #cgetoeggxa .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
+ #cgetoeggxa .gt_left { text-align: left; }
+ #cgetoeggxa .gt_center { text-align: center; }
+ #cgetoeggxa .gt_right { text-align: right; font-variant-numeric: tabular-nums; }
+ #cgetoeggxa .gt_font_normal { font-weight: normal; }
+ #cgetoeggxa .gt_font_bold { font-weight: bold; }
+ #cgetoeggxa .gt_font_italic { font-style: italic; }
+ #cgetoeggxa .gt_super { font-size: 65%; }
+ #cgetoeggxa .gt_footnotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #cgetoeggxa .gt_footnote { margin: 0px; font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; }
+ #cgetoeggxa .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #cgetoeggxa .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
+ #cgetoeggxa .gt_footnote_marks { font-size: 75%; vertical-align: 0.4em; position: initial; }
+ #cgetoeggxa .gt_asterisk { font-size: 100%; vertical-align: 0; }
+ 
+</style>
+
+<table class="gt_table cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="الفئة" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="color: #666666" scope="col">الفئة</th>
+<th id="الانبعاثات" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="color: #666666" scope="col">الانبعاثات</th>
+<th id="المنقول-بين-الأنشطة" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="color: #666666" scope="col">المنقول بين الأنشطة</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="الفئة">1.A.2.g.viii</td>
+<td class="gt_row gt_right" headers="الانبعاثات">941.8</td>
+<td class="gt_row gt_right" headers="المنقول-بين-الأنشطة">853.2</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="الفئة">2.F.1.a</td>
+<td class="gt_row gt_right" headers="الانبعاثات">862.8</td>
+<td class="gt_row gt_right" headers="المنقول-بين-الأنشطة">840.8</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="الفئة">1.B.2.b.iv</td>
+<td class="gt_row gt_right" headers="الانبعاثات">495.3</td>
+<td class="gt_row gt_right" headers="المنقول-بين-الأنشطة">495.3</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="الفئة">1.A.3.b.iii</td>
+<td class="gt_row gt_right" headers="الانبعاثات">1,349.4</td>
+<td class="gt_row gt_right" headers="المنقول-بين-الأنشطة">464.5</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="الفئة">1.A.4.a.i</td>
+<td class="gt_row gt_right" headers="الانبعاثات">765.3</td>
+<td class="gt_row gt_right" headers="المنقول-بين-الأنشطة">387.5</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="الفئة">5.D.2</td>
+<td class="gt_row gt_right" headers="الانبعاثات">95.4</td>
+<td class="gt_row gt_right" headers="المنقول-بين-الأنشطة">95.4</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="الفئة">2.D.3.a</td>
+<td class="gt_row gt_right" headers="الانبعاثات">82.7</td>
+<td class="gt_row gt_right" headers="المنقول-بين-الأنشطة">69.4</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="الفئة">5.C.2.b.i</td>
+<td class="gt_row gt_right" headers="الانبعاثات">50.6</td>
+<td class="gt_row gt_right" headers="المنقول-بين-الأنشطة">50.6</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="الفئة">1.A.3.b.i</td>
+<td class="gt_row gt_right" headers="الانبعاثات">4,271.8</td>
+<td class="gt_row gt_right" headers="المنقول-بين-الأنشطة">45.8</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="الفئة">2.D.1</td>
+<td class="gt_row gt_right" headers="الانبعاثات">23.9</td>
+<td class="gt_row gt_right" headers="المنقول-بين-الأنشطة">23.6</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="الفئة">1.A.3.b.ii</td>
+<td class="gt_row gt_right" headers="الانبعاثات">1,884.7</td>
+<td class="gt_row gt_right" headers="المنقول-بين-الأنشطة">20.2</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="الفئة">5.C.2.b.ii</td>
+<td class="gt_row gt_right" headers="الانبعاثات">4.1</td>
+<td class="gt_row gt_right" headers="المنقول-بين-الأنشطة">4.1</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="الفئة">1.A.3.b.iv</td>
+<td class="gt_row gt_right" headers="الانبعاثات">8.0</td>
+<td class="gt_row gt_right" headers="المنقول-بين-الأنشطة">0.1</td>
+</tr>
+</tbody>
+</table>
+
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="الأسر-حسب-الغرض-1" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="الأسر-حسب-الغرض-1"><span class="header-section-number">3.2</span> الأسر حسب الغرض</h2>
+<p>في 2022، يسجل البديل 5.21 مليون طن من مكافئ ثاني أكسيد الكربون للأسر: 58% للسكن والتدفئة، و40% للنقل، و2% لأغراض أخرى. والمجموع قريب من مجموع الحسابات الرئيسية: تفقد الأسر الشاحنات الثقيلة وجزءًا من وقود الطرق، وتكسب جزءًا من الغازات المفلورة وحرق النفايات في الهواء الطلق.</p>
+</section>
+</section>
+<section id="اختبار-متقاطع-انطلاقا-من-الطاقة" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> اختبار متقاطع انطلاقًا من الطاقة</h1>
+<p>تُعدّ الحسابات وفق مقاربة «الجرد أولًا». وتتيح حسابات الطاقة الطريق المعاكس: الوقود الأحفوري الذي يحرقه كل نشاط، مضروبًا في معامل انبعاث، يعطي ثاني أكسيد الكربون الناتج عن احتراقه <span class="citation" data-cites="eurostat2015aea">(<a href="#ref-eurostat2015aea" role="doc-biblioref">Eurostat, 2015b</a>، الفصل 4)</span>. ويأخذ البرنامج <a href="#script-26">26_energy_first_check.py</a> لكل نشاط استخدامه النهائي للغاز الطبيعي والمنتجات النفطية في حسابات الطاقة، ولفرع الكهرباء الوقودَ الذي تحوّله محطاته إلى كهرباء. أما الوقود المحوَّل في المصفاة أو المستعمل مادةً أولية كيميائية فلا يُحرق ولا يُحتسب. ويُضرب كل وقود في معامل ثاني أكسيد الكربون الضمني للجرد في السنة نفسها. وعلى مجموع الأنشطة، يبقى مجموع «الطاقة أولًا» في حدود 1.8% من ثاني أكسيد الكربون الناتج عن الاحتراق في الحسابات في كل سنة.</p>
+<div id="cell-fig-energy-first" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display">
+<div id="fig-energy-first" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-energy-first-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-energy-first-output-1.png" width="1179" height="633" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-energy-first-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+الشكل&nbsp;2: ثاني أكسيد الكربون من الاحتراق حسب النشاط، السنة الأخيرة: ما تسنده كل طريقة منسوبًا إلى تقدير «الطاقة أولًا» (1 = توافق). الأنشطة التي تتجاوز 50 كيلوطن.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>يقارن <a href="#fig-energy-first" class="quarto-xref">الشكل&nbsp;2</a>، نشاطًا بنشاط، ثاني أكسيد الكربون الناتج عن الاحتراق الذي تسنده كل طريقة بتقدير «الطاقة أولًا». ففي الطريقة الرئيسية، تبقى النسبة بين 0.97 و0.98 لفروع الخدمات؛ وفي البديل، تتراوح من 0.34 إلى 3.70. ولا يكون الاختبار مستقلًا إلا حيث تتبع حسابات الطاقة أسطر ميزانها الخاصة، كمحطات التوليد وفروع الصناعة والأسر في مساكنها. أما في النقل البري والاحتراق في التجارة والصناعة غير المحددة، فتستعمل حسابات الطاقة المفاتيح نفسها التي تستعملها الحسابات الرئيسية للانبعاثات، فيكون توافق الطريقة الرئيسية هناك حاصلًا بالبناء، ولا يدل إلا على اتساق الحسابين. وهكذا تقارن فروع الخدمات بين مؤشرين للوقود المحروق: مشتريات الكهرباء والغاز، والإنتاج. والإنتاج أبعد كثيرًا عن ميزان الطاقة: فالتعليم والصحة ينتجان كثيرًا ويحرقان قليلًا، في حين يحرق الإيواء والمطاعم كثيرًا قياسًا بإنتاجهما.</p>
+</section>
+<section id="التقييم" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> التقييم</h1>
+<p>ليست أي من الطريقتين خاطئة؛ فهما تجيبان عن سؤال التوزيع ببيانات مختلفة. وتوحي المقارنة بما يلي:</p>
+<ul>
+<li><strong>الاحتراق.</strong> بيانات الطاقة المادية ومشتريات المنتجات الطاقوية مؤشرات أكثر مباشرة للاحتراق من الإنتاج. والطريقة الرئيسية، التي تتبع ميزان الطاقة وتوزع النقل البري والاحتراق في التجارة حسب مشتريات الوقود والطاقة، تحفظ الاتساق بين حسابات الانبعاثات وحسابات الطاقة، وهي أفضل سندًا لهذه الفئات. أما قاعدة البديل التي تُبقي التكرير والكهرباء بين مستعملي المنتجات المكررة في النقل البري فترسل انبعاثات الطرق إلى محطات التوليد والمصفاة، وهو ما لا يسنده ميزان الطاقة.</li>
+<li><strong>مصادر غير الاحتراق.</strong> تقدم وثيقة الجرد الوطني عن المشغلين عناصر صريحة يمكن أن تتبناها القواعد الرئيسية: نقل الغاز الطبيعي من قبل مشغل الأنبوب، وحرق النفايات في الهواء الطلق من قبل الأسر الريفية، والمياه المستعملة الصناعية المعالجة في الموقع من قبل الفروع المسجلة في السجل الوطني.</li>
+<li><strong>الأسر.</strong> لا يكلف التقسيم حسب الغرض شيئًا، ويتبع استبيان يوروستات، ويجعل انبعاثات الأسر أنفع للتحليل. ويمكن إضافته إلى الحسابات الرئيسية.</li>
+<li><strong>الغازات المفلورة.</strong> لا يستند أي من التوزيعين إلى سند متين ما دام الجرد يجهل الاستخدامات النهائية. ومن شأن مسح لمستوردي سوائل التبريد وشركات صيانتها أن يحسّن الجرد والحسابات معًا.</li>
+<li><strong>بيانات تدقق المعاملات.</strong> الإنتاج حسب المنتج والفرع (مصفوفة الإنتاج) من الحسابات القومية، وتقسيم الوقود الصناعي غير المحدد حسب الفرع، وسجل المياه المستعملة الصناعية، ستحل محل أضعف المؤشرات في الطريقتين.</li>
+</ul>
+</section>
+<section id="annex-scripts" class="level1 unnumbered">
+<h1 class="unnumbered">الملحق الأول. البرامج وجداول المطابقة</h1>
+<section id="script-25" class="level2 unnumbered unlisted">
+<h2 class="unnumbered unlisted anchored" data-anchor-id="script-25">25_alternative_allocation.py</h2>
+<p><a href="https://github.com/renatovargas/tun-pefa-aea/blob/main/scripts/aea/25_alternative_allocation.py">عرض على GitHub</a></p>
+<p>يبني هذا البرنامج مصفوفة الإنتاج القطرية من جداول الموارد والاستخدامات، ويطبق قواعد <code>crt_allocation_rules.csv</code> على كل رمز من رموز الأداة، ويحسب معاملات كل سنة مع الأسر حسب الغرض، ويقارن رموز مراجعة وثيقة الجرد الوطني (<code>nid_code_review.csv</code>) بجداول CRT، ويوزع الجرد بالطبقة الصريحة لأداة I2A وبالأداة نفسها، ويقارن النتيجة بالحسابات الرئيسية.</p>
+</section>
+<section id="script-26" class="level2 unnumbered unlisted">
+<h2 class="unnumbered unlisted anchored" data-anchor-id="script-26">26_energy_first_check.py</h2>
+<p><a href="https://github.com/renatovargas/tun-pefa-aea/blob/main/scripts/aea/26_energy_first_check.py">عرض على GitHub</a></p>
+<p>يضرب هذا البرنامج الوقود الأحفوري الذي يحرقه كل نشاط في حسابات الطاقة في معاملات ثاني أكسيد الكربون الضمنية للجرد، ويقارن النتيجة بثاني أكسيد الكربون الناتج عن الاحتراق الذي تسنده كل طريقة.</p>
+</section>
+<section id="جداول-المطابقة" class="level2 unnumbered unlisted">
+<h2 class="unnumbered unlisted anchored" data-anchor-id="جداول-المطابقة">جداول المطابقة</h2>
+<p>يحتوي <code>crt_allocation_rules.csv</code> على قواعد البديل، و<code>household_purposes.csv</code> على أغراض الأسر الثلاثة مع رموزها لدى يوروستات، و<code>nid_code_review.csv</code> على ملاحظات مراجعة رموز وثيقة الجرد الوطني. وتوجد الثلاثة في <code>data/lookups/</code>.</p>
+</section>
+</section>
+<section id="annex-rules" class="level1 unnumbered">
+<h1 class="unnumbered">الملحق الثاني. قواعد التوزيع البديل</h1>
+<div class="cell" data-execution_count="6">
+<div id="tbl-rules" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="6">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-rules-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+الجدول&nbsp;3: قواعد التوزيع البديل (crt_allocation_rules.csv). المحرّك: الإنتاج (output) أو الاستهلاك الوسيط (ic) أو غرض للأسر وحده (household).
+</figcaption>
+<div aria-describedby="tbl-rules-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display" data-execution_count="6">
+<div id="ykpvxgiakp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>
+#ykpvxgiakp table {
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', 'Fira Sans', 'Droid Sans', Arial, sans-serif;
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+        }
+
+#ykpvxgiakp thead, #ykpvxgiakp tbody, #ykpvxgiakp tfoot, #ykpvxgiakp tr, #ykpvxgiakp td, #ykpvxgiakp th { border-style: none; }
+#ykpvxgiakp tr { background-color: transparent; }
+#ykpvxgiakp p { margin: 0; padding: 0; }
+ #ykpvxgiakp .gt_table { display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 11px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #204B92; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; }
+ #ykpvxgiakp .gt_caption { padding-top: 4px; padding-bottom: 4px; }
+ #ykpvxgiakp .gt_title { color: #333333; font-size: 13px; font-weight: initial; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; border-bottom-color: #FFFFFF; border-bottom-width: 0; }
+ #ykpvxgiakp .gt_subtitle { color: #333333; font-size: 85%; font-weight: initial; padding-top: 3px; padding-bottom: 5px; padding-left: 5px; padding-right: 5px; border-top-color: #FFFFFF; border-top-width: 0; }
+ #ykpvxgiakp .gt_heading { background-color: #FFFFFF; text-align: center; border-bottom-color: #FFFFFF; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
+ #ykpvxgiakp .gt_bottom_border { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #ykpvxgiakp .gt_col_headings { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #204B92; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
+ #ykpvxgiakp .gt_col_heading { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: bottom; padding-top: 5px; padding-bottom: 6px; padding-left: 5px; padding-right: 5px; overflow-x: hidden; }
+ #ykpvxgiakp .gt_column_spanner_outer { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; padding-top: 0; padding-bottom: 0; padding-left: 4px; padding-right: 4px; }
+ #ykpvxgiakp .gt_column_spanner_outer:first-child { padding-left: 0; }
+ #ykpvxgiakp .gt_column_spanner_outer:last-child { padding-right: 0; }
+ #ykpvxgiakp .gt_column_spanner { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #204B92; vertical-align: bottom; padding-top: 5px; padding-bottom: 5px; overflow-x: hidden; display: inline-block; width: 100%; }
+ #ykpvxgiakp .gt_spanner_row { border-bottom-style: hidden; }
+ #ykpvxgiakp .gt_group_heading { padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; text-align: left; }
+ #ykpvxgiakp .gt_empty_group_heading { padding: 0.5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; vertical-align: middle; }
+ #ykpvxgiakp .gt_from_md> :first-child { margin-top: 0; }
+ #ykpvxgiakp .gt_from_md> :last-child { margin-bottom: 0; }
+ #ykpvxgiakp .gt_row { padding-top: 3px; padding-bottom: 3px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #e6e6e6; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; }
+ #ykpvxgiakp .gt_stub { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; }
+ #ykpvxgiakp .gt_indent_1 { text-indent: 5px; }
+ #ykpvxgiakp .gt_indent_2 { text-indent: calc(5px * 2); }
+ #ykpvxgiakp .gt_indent_3 { text-indent: calc(5px * 3); }
+ #ykpvxgiakp .gt_indent_4 { text-indent: calc(5px * 4); }
+ #ykpvxgiakp .gt_indent_5 { text-indent: calc(5px * 5); }
+ #ykpvxgiakp .gt_stub_row_group { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; vertical-align: top; }
+ #ykpvxgiakp .gt_row_group_first td { border-top-width: 2px; }
+ #ykpvxgiakp .gt_row_group_first th { border-top-width: 2px; }
+ #ykpvxgiakp .gt_striped { color: #333333; background-color: #F4F4F4; }
+ #ykpvxgiakp .gt_table_body { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #ykpvxgiakp .gt_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
+ #ykpvxgiakp .gt_first_summary_row { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; }
+ #ykpvxgiakp .gt_last_summary_row_top { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #ykpvxgiakp .gt_grand_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
+ #ykpvxgiakp .gt_first_grand_summary_row_bottom { border-top-style: double; border-top-width: 6px; border-top-color: #D3D3D3; }
+ #ykpvxgiakp .gt_last_grand_summary_row_top { border-bottom-style: double; border-bottom-width: 6px; border-bottom-color: #D3D3D3; }
+ #ykpvxgiakp .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #ykpvxgiakp .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
+ #ykpvxgiakp .gt_left { text-align: left; }
+ #ykpvxgiakp .gt_center { text-align: center; }
+ #ykpvxgiakp .gt_right { text-align: right; font-variant-numeric: tabular-nums; }
+ #ykpvxgiakp .gt_font_normal { font-weight: normal; }
+ #ykpvxgiakp .gt_font_bold { font-weight: bold; }
+ #ykpvxgiakp .gt_font_italic { font-style: italic; }
+ #ykpvxgiakp .gt_super { font-size: 65%; }
+ #ykpvxgiakp .gt_footnotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #ykpvxgiakp .gt_footnote { margin: 0px; font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; }
+ #ykpvxgiakp .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #ykpvxgiakp .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
+ #ykpvxgiakp .gt_footnote_marks { font-size: 75%; vertical-align: 0.4em; position: initial; }
+ #ykpvxgiakp .gt_asterisk { font-size: 100%; vertical-align: 0; }
+ 
+</style>
+
+<table class="gt_table cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="بادئة-CRT" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="color: #666666" scope="col">بادئة CRT</th>
+<th id="المحر-ك" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="color: #666666" scope="col">المحرّك</th>
+<th id="المنتجات" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="color: #666666" scope="col">المنتجات</th>
+<th id="الأسر" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="color: #666666" scope="col">الأسر</th>
+<th id="الثقة" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="color: #666666" scope="col">الثقة</th>
+<th id="السبب" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="color: #666666" scope="col">السبب</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.A.1.a</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">35</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Public electricity generation by STEG; output of electricity and gas.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.A.1.b</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">19</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Single refinery at Bizerte (STIR); output of refined petroleum products.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.A.1.c</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">06</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Reported as 1.A.1.c.i, but the NID describes field fuel use, self-generation and gas treatment in oil and gas extraction. The NID takes priority over the Eurostat reading (refining and coke ovens).</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.A.2.a</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">24</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Iron and steel (El Fouledh), within the mechanical and electrical industries.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.A.2.b</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">24</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Non-ferrous metals, within the mechanical and electrical industries.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.A.2.c</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">20</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Chemical industry.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.A.2.d</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">16</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Paper and printing, within the miscellaneous industries.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.A.2.e</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">10</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Food, beverages and tobacco.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.A.2.f</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">23</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Non-metallic minerals.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.A.2.g.i</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">24</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Manufacture of machinery.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.A.2.g.ii</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">24</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Manufacture of transport equipment.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.A.2.g.iii</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">07</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Mining other than hydrocarbons (1.A.2.i in the NID text).</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.A.2.g.iv</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">16</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Wood, within the miscellaneous industries.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.A.2.g.v</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">41</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Construction.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.A.2.g.vi</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">13</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Textiles and leather (1.A.2.l in the NID text).</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.A.2.g.vii</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">41</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">متوسطة</td>
+<td class="gt_row gt_left" headers="السبب">Off-road machinery in industry and construction; construction is the main user.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.A.2.g.viii</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">07; 10; 13; 16; 20; 23; 24; 41</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">متوسطة</td>
+<td class="gt_row gt_left" headers="السبب">The NID keeps here the petroleum products that cannot be split by branch, so all mining, manufacturing (except refining) and construction share it by output.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.A.3.a</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">49</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Domestic aviation; international flights are memo items (1.D.1.a).</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.A.3.b</td>
+<td class="gt_row gt_left" headers="المحر-ك">ic</td>
+<td class="gt_row gt_left" headers="المنتجات">19</td>
+<td class="gt_row gt_left" headers="الأسر">HH07</td>
+<td class="gt_row gt_left" headers="الثقة">متوسطة</td>
+<td class="gt_row gt_left" headers="السبب">Road transport: intermediate consumption of refined petroleum products by every industry, and household consumption of the same products for transport (HH07), share one denominator.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.A.3.b.iii</td>
+<td class="gt_row gt_left" headers="المحر-ك">ic</td>
+<td class="gt_row gt_left" headers="المنتجات">19</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">متوسطة</td>
+<td class="gt_row gt_left" headers="السبب">Heavy-duty trucks and buses belong mainly to businesses, so households are excluded.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.A.3.c</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">49</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Railways (diesel only).</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.A.3.d</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">49</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Domestic navigation; in Tunisia, all navigation fuel is international bunkers (1.D.1.b).</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.A.3.e</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">49</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Compressor stations of gas pipelines (1.A.3.e.i).</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.A.4.a</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">36; 45; 55; 60; 64; 77; 84; 85; 86; 94</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">متوسطة</td>
+<td class="gt_row gt_left" headers="السبب">Commercial and institutional combustion, shared by the output of the service industries; households are not added.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.A.4.b</td>
+<td class="gt_row gt_left" headers="المحر-ك">household</td>
+<td class="gt_row gt_left" headers="المنتجات"></td>
+<td class="gt_row gt_left" headers="الأسر">HH04</td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Residential combustion, by households for heating and cooking (HH04).</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.A.4.c</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">01</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Agriculture, forestry and fishing (stationary, off-road, fishing).</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.A.5</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">84</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">متوسطة</td>
+<td class="gt_row gt_left" headers="السبب">Other unspecified, mainly military.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.B.1.a</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">07</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Coal mining.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.B.1.b</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">01</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">متوسطة</td>
+<td class="gt_row gt_left" headers="السبب">Charcoal production, by forestry as in the energy accounts.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.B.1.c</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">07</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">متوسطة</td>
+<td class="gt_row gt_left" headers="السبب">Other emissions from solid fuels.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.B.2.a</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">06</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Oil exploration and production (DGH field data).</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.B.2.a.iii</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">49</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Crude oil transport by pipeline.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.B.2.a.iv</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">19</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Refining and storage (STIR).</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.B.2.a.v</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">45</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">متوسطة</td>
+<td class="gt_row gt_left" headers="السبب">Distribution of oil products.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.B.2.b</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">06</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Natural gas production and processing (DGH).</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.B.2.b.iv</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">49</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">متوسطة</td>
+<td class="gt_row gt_left" headers="السبب">Transmission and storage, run by the pipeline operator SOTUGAT: transport via pipeline, not the electricity and gas industry.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.B.2.b.v</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">35</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Distribution of natural gas by STEG.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.B.2.c</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">06</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Venting and flaring in oil and gas fields.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.B.2.d</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">06</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">متوسطة</td>
+<td class="gt_row gt_left" headers="السبب">Other fugitive emissions from energy production.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">1.C</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">06</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">ضعيفة</td>
+<td class="gt_row gt_left" headers="السبب">CO2 transport and storage (not occurring).</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">2.A</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">23</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Cement, lime, glass and ceramics.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">2.B</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">20</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Nitric and sulfuric acid of the single chemical group.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">2.C</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">24</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Iron and steel (El Fouledh).</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">2.D</td>
+<td class="gt_row gt_left" headers="المحر-ك">ic</td>
+<td class="gt_row gt_left" headers="المنتجات">19</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">متوسطة</td>
+<td class="gt_row gt_left" headers="السبب">Lubricants and paraffin wax are used by every industry that buys petroleum products; households are not added without evidence.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">2.D.3</td>
+<td class="gt_row gt_left" headers="المحر-ك">ic</td>
+<td class="gt_row gt_left" headers="المنتجات">20</td>
+<td class="gt_row gt_left" headers="الأسر">HH-NS</td>
+<td class="gt_row gt_left" headers="الثقة">ضعيفة</td>
+<td class="gt_row gt_left" headers="السبب">Solvents: 54 imported chemical products with unknown end uses, shared by intermediate and household consumption of chemical products.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">2.D.3.b</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">41</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">متوسطة</td>
+<td class="gt_row gt_left" headers="السبب">Road paving with asphalt (data of the energy authority).</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">2.D.3.c</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">41</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">متوسطة</td>
+<td class="gt_row gt_left" headers="السبب">Asphalt roofing (CETEC data).</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">2.E</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">24</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">متوسطة</td>
+<td class="gt_row gt_left" headers="السبب">Electronics industry.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">2.F</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">16</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">ضعيفة</td>
+<td class="gt_row gt_left" headers="السبب">Other uses of substitutes for ozone-depleting substances.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">2.F.1.a</td>
+<td class="gt_row gt_left" headers="المحر-ك">ic</td>
+<td class="gt_row gt_left" headers="المنتجات">35</td>
+<td class="gt_row gt_left" headers="الأسر">HH04</td>
+<td class="gt_row gt_left" headers="الثقة">ضعيفة</td>
+<td class="gt_row gt_left" headers="السبب">The inventory reports all HFCs under 2.F.1.a because end uses are unknown. Equipment that runs on electricity holds them, so the electricity bought by industries and households is the proxy.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">2.F.1.b</td>
+<td class="gt_row gt_left" headers="المحر-ك">household</td>
+<td class="gt_row gt_left" headers="المنتجات"></td>
+<td class="gt_row gt_left" headers="الأسر">HH04</td>
+<td class="gt_row gt_left" headers="الثقة">متوسطة</td>
+<td class="gt_row gt_left" headers="السبب">Domestic refrigeration.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">2.F.1.c</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">10</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">متوسطة</td>
+<td class="gt_row gt_left" headers="السبب">Industrial refrigeration, mainly food industry.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">2.F.1.d</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">49</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">متوسطة</td>
+<td class="gt_row gt_left" headers="السبب">Transport refrigeration.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">2.F.1.e</td>
+<td class="gt_row gt_left" headers="المحر-ك">ic</td>
+<td class="gt_row gt_left" headers="المنتجات">19</td>
+<td class="gt_row gt_left" headers="الأسر">HH07</td>
+<td class="gt_row gt_left" headers="الثقة">متوسطة</td>
+<td class="gt_row gt_left" headers="السبب">Mobile air conditioning, shared like road transport.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">2.F.1.f</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">36; 45; 55; 60; 64; 77; 84; 85; 86; 94</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">ضعيفة</td>
+<td class="gt_row gt_left" headers="السبب">Stationary air conditioning, shared like commercial combustion.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">2.F.2</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">16</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">ضعيفة</td>
+<td class="gt_row gt_left" headers="السبب">Foam blowing agents.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">2.F.3</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">84</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">ضعيفة</td>
+<td class="gt_row gt_left" headers="السبب">Fire protection.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">2.F.4</td>
+<td class="gt_row gt_left" headers="المحر-ك">household</td>
+<td class="gt_row gt_left" headers="المنتجات"></td>
+<td class="gt_row gt_left" headers="الأسر">HH-NS</td>
+<td class="gt_row gt_left" headers="الثقة">ضعيفة</td>
+<td class="gt_row gt_left" headers="السبب">Aerosols.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">2.G.1</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">35</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">SF6 in electrical equipment of STEG.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">2.G.2</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">16</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">ضعيفة</td>
+<td class="gt_row gt_left" headers="السبب">Other uses of SF6 and PFCs.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">2.G.3</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">86</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">متوسطة</td>
+<td class="gt_row gt_left" headers="السبب">N2O from product uses, mainly medical.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">2.G.4</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">16</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">ضعيفة</td>
+<td class="gt_row gt_left" headers="السبب">Other product manufacture and use.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">2.H</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">16</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">ضعيفة</td>
+<td class="gt_row gt_left" headers="السبب">Other industrial processes.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">2.H.2</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">10</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">متوسطة</td>
+<td class="gt_row gt_left" headers="السبب">Food and beverages industry.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">3</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">01</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Agriculture (livestock, soils, residue burning, urea).</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">4</td>
+<td class="gt_row gt_left" headers="المحر-ك">lulucf</td>
+<td class="gt_row gt_left" headers="المنتجات"></td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Land use, land-use change and forestry, outside the accounts.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">5</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">36</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">عالية</td>
+<td class="gt_row gt_left" headers="السبب">Landfills, composting, incineration and municipal wastewater, run by ANGed, ONAS and waste operators.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">5.C.2</td>
+<td class="gt_row gt_left" headers="المحر-ك">household</td>
+<td class="gt_row gt_left" headers="المنتجات"></td>
+<td class="gt_row gt_left" headers="الأسر">HH-NS</td>
+<td class="gt_row gt_left" headers="الثقة">ضعيفة</td>
+<td class="gt_row gt_left" headers="السبب">Open burning of waste, by rural households according to the NID; households are the direct emitters.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">5.D.2</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">10; 13; 16; 19; 20</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">متوسطة</td>
+<td class="gt_row gt_left" headers="السبب">Industrial wastewater treated on site (CADRIN register): the industries that the IPCC lists as wastewater emitters share it by output.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="بادئة-CRT">6</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">16</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">ضعيفة</td>
+<td class="gt_row gt_left" headers="السبب">Other sources (not occurring).</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="بادئة-CRT">5.D.3</td>
+<td class="gt_row gt_left" headers="المحر-ك">output</td>
+<td class="gt_row gt_left" headers="المنتجات">36</td>
+<td class="gt_row gt_left" headers="الأسر"></td>
+<td class="gt_row gt_left" headers="الثقة">متوسطة</td>
+<td class="gt_row gt_left" headers="السبب">Other wastewater: sludge storage at treatment plants, a national sub-category kept with water and waste (no olive-mill wastewater is reported under 5.E).</td>
+</tr>
+</tbody>
+</table>
+
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="المراجع" class="level1 unnumbered">
+<h1 class="unnumbered">المراجع</h1>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-eurostat2015annex1" class="csl-entry" role="listitem">
+Eurostat. (2015a). <em>Annex <span>I</span>: Correspondence between <span>CRF/NFR</span> and <span>NACE</span> <span>Rev.</span> 2, to the Manual for Air Emissions Accounts</em>. Publications Office of the European Union. <a href="https://ec.europa.eu/eurostat/documents/1798247/6191529/Annex-I-%28Correspondence-between-CRF-NFR-NACE-Rev.-2%29-to-Manual-for-Air-Emissions-Accounts-%282015-edition%29/">https://ec.europa.eu/eurostat/documents/1798247/6191529/Annex-I-%28Correspondence-between-CRF-NFR-NACE-Rev.-2%29-to-Manual-for-Air-Emissions-Accounts-%282015-edition%29/</a>
+</div>
+<div id="ref-eurostat2015aea" class="csl-entry" role="listitem">
+Eurostat. (2015b). <em>Manual for Air Emissions Accounts: 2015 Edition</em>. Publications Office of the European Union.
+</div>
+<div id="ref-oecd2026aea" class="csl-entry" role="listitem">
+OECD. (2026). <em><span>OECD</span> Methodology to Estimate <span>SEEA</span> Air Emission Accounts: An Update</em>. OECD Publishing. <a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/07/oecd-methodology-to-estimate-seea-air-emission-accounts_ba1d2c27/6fc092d8-en.pdf">https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/07/oecd-methodology-to-estimate-seea-air-emission-accounts_ba1d2c27/6fc092d8-en.pdf</a>
+</div>
+<div id="ref-tunisia2024nid" class="csl-entry" role="listitem">
+République tunisienne. (2024). <em>Document d’inventaire national de <span>GES</span>: <span>NID</span> <span>Tunisie</span>, édition 2024</em> [Report submitted to the {UNFCCC}]. République tunisienne.
+</div>
+<div id="ref-seea2014" class="csl-entry" role="listitem">
+United Nations, European Commission, Food and Agriculture Organization of the United Nations, International Monetary Fund, Organisation for Economic Co-operation and Development, &amp; World Bank. (2014). <em>System of Environmental-Economic Accounting 2012: Central Framework</em>. United Nations.
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+// Language menu. The trees en/, fr/ and ar/ are mirrors: the same page exists
+// at the same path in each language. Menu links point to "#lang-xx" and this
+// script replaces them with the matching page in the other language.
+document.addEventListener("DOMContentLoaded", function () {
+  var segment = /\/(fr|en|ar)\/(?!.*\/(fr|en|ar)\/)/;
+  var path = window.location.pathname;
+  document.querySelectorAll('a[href$="#lang-fr"], a[href$="#lang-en"], a[href$="#lang-ar"]').forEach(function (a) {
+    var target = a.getAttribute("href").slice(-2);
+    var dest;
+    if (segment.test(path)) {
+      dest = path.replace(segment, "/" + target + "/");
+    } else {
+      // Root page (language picker): go to the home page of the language
+      dest = path.replace(/[^\/]*$/, "") + target + "/index.html";
+    }
+    a.setAttribute("href", dest);
+  });
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "تم النسخ");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "تم النسخ");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/renatovargas\.github\.io\/tun-pefa-aea\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../../ar/documents/emissions-accounts/index.html" class="pagination-link" aria-label="حسابات انبعاثات الهواء (AEA)">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">حسابات انبعاثات الهواء (AEA)</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../../ar/presentations/index.html" class="pagination-link" aria-label="العروض">
+        <span class="nav-page-text">العروض</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/renatovargas/tun-pefa-aea/blob/main/ar/documents/alternative-allocation/index.qmd" class="toc-action"><i class="bi bi-github"></i>عرض المصدر</a></li></ul></div></div></div></footer></body></html>

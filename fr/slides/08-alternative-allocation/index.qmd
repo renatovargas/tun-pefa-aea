@@ -1,0 +1,176 @@
+---
+title: "Comptes des émissions de gaz à effet de serre : une répartition alternative"
+subtitle: "Facteurs de répartition tirés des tableaux des ressources et des emplois, ménages par fonction et contrôle « énergie d'abord »"
+author:
+  - name: Renato Vargas
+  - name: Achille Pegoue
+lang: fr-FR
+bibliography: ../../../assets/references.bib
+csl: ../../../assets/apa-fr.csl
+execute:
+  echo: false
+  warning: false
+format:
+  revealjs:
+    theme: [simple, ../../../assets/slides.scss]
+    footer: "Comptes de l'énergie et des émissions de la Tunisie"
+    slide-number: true
+    width: 1100
+    height: 700
+    title-slide-attributes:
+      class: theme-title
+      data-state: sans-pied
+---
+
+{{< include ../_setup.qmd >}}
+
+```{python}
+import matplotlib.pyplot as plt
+comparison = read("alt_comparison"); changes = read("alt_source_changes"); alt = read("alt_emissions")
+energy = read("alt_energy_first"); review = read("alt_code_review")
+ghg = comparison.filter(pl.col("gas") == "GHG"); g_last = ghg.filter(pl.col("year") == LAST)
+total_last = g_last["main"].sum(); moved_last = g_last["difference"].abs().sum() / 2
+by_source = (changes.filter(pl.col("year") == LAST).group_by("source")
+             .agg(main=pl.col("main").sum(), moved=pl.col("difference").abs().sum() / 2).sort("moved", descending=True))
+hh = dict(alt.filter(pl.col("year") == LAST, pl.col("gas") == "GHG", pl.col("activity").is_in(["HH04", "HH07", "HH-NS"]))
+          .group_by("activity").agg(pl.col("kt_co2_eq").sum()).iter_rows())
+hh_total = sum(hh.values())
+e_last = energy.filter(pl.col("year") == LAST)
+e_gap = energy.group_by("year").agg(pl.col("energy_first_kt", "main_kt").sum()).with_columns(g=(pl.col("energy_first_kt") / pl.col("main_kt") - 1).abs())["g"].max()
+legacy = review.filter(pl.col("status") == "correct")
+```
+
+## Ce que couvre cette présentation {.theme-content}
+
+1. Pourquoi compiler une répartition alternative.
+2. Des facteurs de répartition tirés des tableaux des ressources et des emplois, guidés par le document d'inventaire national.
+3. Les résultats comparés aux comptes principaux, et un contrôle croisé « énergie d'abord ».
+
+# Pourquoi une alternative ?
+
+## Des comptes des émissions de gaz à effet de serre
+
+- Les comptes couvrent **CO2, CH4, N2O et gaz fluorés** : les gaz de l'inventaire national.
+- Ce sont des comptes des émissions de gaz à effet de serre, compilés dans le cadre SCEE des comptes des émissions atmosphériques [@seea2014; @eurostat2015aea].
+- Les polluants atmosphériques (SO2, NOx, particules) ne sont pas couverts.
+
+## L'étape qui dépend le plus du jugement
+
+- Passer des **procédés** (catégories CRT) aux **unités qui émettent** (branches et ménages).
+- Comptes principaux : une courte table de règles, une branche par catégorie, deux clés des comptes de l'énergie.
+- Alternative : un facteur pour **chaque** catégorie, tiré des tableaux des ressources et des emplois [@oecd2026aea].
+- Les deux sont compilées ; les comptes principaux ne changent pas.
+
+# La méthode alternative
+
+## Quatre étapes par catégorie
+
+1. La correspondance d'Eurostat et le **document d'inventaire national (NID)** désignent les produits nationaux [@eurostat2015annex1; @tunisia2024nid].
+2. Un **inducteur** : la production par défaut, la consommation intermédiaire pour l'utilisation d'un produit.
+3. La ligne complète de l'inducteur pour les 24 branches, plus la consommation des ménages quand ils émettent directement.
+4. La part de chaque bénéficiaire dans le total est son facteur ; les facteurs font un.
+
+## Une branche par produit
+
+- Le tableau des ressources tunisien donne la production **par produit seulement**, avec les mêmes 24 codes que les branches.
+- La production par produit et par branche est construite comme une matrice **diagonale**.
+- Conséquence : une catégorie à un seul produit va à une seule branche, **comme dans les comptes principaux**.
+- Les écarts viennent seulement de plusieurs produits, de la consommation intermédiaire ou des ménages.
+
+## Ce qu'apporte le NID
+
+- Les opérateurs nationaux : la société d'électricité, la raffinerie, les champs de pétrole et de gaz, l'opérateur du gazoduc, l'office de l'assainissement.
+- Les autres industries de l'énergie sont déclarées comme **combustibles solides** (1.A.1.c.i) ; le NID décrit l'**extraction de pétrole et de gaz**.
+- Le transport du gaz va au **transport par conduites**, son opérateur.
+- Aucune des `{python} legacy.height` erreurs de code relevées dans le texte du NID ne figure dans les tableaux CRT utilisés.
+
+## Les ménages par fonction
+
+- **HH04** logement, chauffage et cuisson : combustion résidentielle, réfrigération domestique.
+- **HH07** transport : transport routier, climatisation des véhicules ; pas les poids lourds ni les autobus.
+- **HH-NS** autres : brûlage des déchets, solvants, aérosols.
+- Les trois fonctions du questionnaire d'Eurostat [@eurostat2015aea].
+
+# Résultats
+
+## Même total, `{python} pct(moved_last / total_last)` déplacés
+
+- Les deux méthodes répartissent les mêmes `{python} mt(total_last)` millions de tonnes d'éq. CO2 en `{python} LAST`.
+- L'alternative déplace `{python} mt(moved_last, 2)` millions de tonnes entre activités.
+
+```{python}
+d = g_last.filter(pl.col("difference").abs() > 20).sort("difference")
+fig, ax = plt.subplots(figsize=(9, 3.6))
+ax.barh([activity(a) for a in d["activity"]], d["difference"], color=[ORANGE if v > 0 else BLUE for v in d["difference"]])
+ax.axvline(0, color=INK2, linewidth=0.8); ax.set_xlabel("kt éq. CO2, alternative moins principale"); mirror(ax)
+plt.show()
+```
+
+## D'où viennent les écarts
+
+```{python}
+gt(by_source.head(7).select(pl.col("source").alias("Catégorie"), pl.col("main").alias("Émissions (kt)"),
+                            pl.col("moved").alias("Déplacées (kt)")), decimals=0)
+```
+
+## Les ménages en `{python} LAST`
+
+- Logement et chauffage : `{python} pct(hh["HH04"] / hh_total)`.
+- Transport : `{python} pct(hh["HH07"] / hh_total)`.
+- Autres : `{python} pct(hh.get("HH-NS", 0) / hh_total)`.
+- Total de `{python} mt(hh_total, 2)` millions de tonnes, proche des comptes principaux.
+
+# Un contrôle croisé « énergie d'abord »
+
+## Combustible brûlé fois facteur d'émission
+
+- Les comptes de l'énergie donnent le combustible fossile **brûlé** par chaque activité, centrales comprises.
+- Multiplié par le facteur de CO2 implicite de l'inventaire, par combustible et par année.
+- Total à moins de `{python} pct(e_gap, 1)` du CO2 de combustion des comptes, chaque année.
+
+## Activité par activité, `{python} LAST`
+
+```{python}
+e = e_last.filter(pl.col("energy_first_kt") > 100).with_columns(
+    main=pl.col("main_kt") / pl.col("energy_first_kt"), alternative=pl.col("alternative_kt") / pl.col("energy_first_kt")).sort("energy_first_kt")
+fig, ax = plt.subplots(figsize=(9, 4.2))
+y = range(e.height)
+ax.barh([i + 0.2 for i in y], e["main"], height=0.4, color=BLUE, label="Principale")
+ax.barh([i - 0.2 for i in y], e["alternative"], height=0.4, color=ORANGE, label="Alternative")
+ax.set_yticks(list(y), [activity(a) for a in e["activity"]]); ax.axvline(1, color=INK2, linewidth=0.8)
+ax.set_xlabel("CO2 attribué / CO2 « énergie d'abord »"); ax.legend(loc="lower right"); mirror(ax)
+plt.show()
+```
+
+## Lecture du contrôle
+
+- La production guide mal le combustible brûlé par les **services** : l'enseignement brûle peu pour sa production, la restauration beaucoup.
+- Les données physiques et les achats d'énergie soutiennent la méthode **principale** pour la combustion.
+- Là où les comptes de l'énergie utilisent les mêmes clés (route, commerce), la concordance est acquise par construction.
+
+# Appréciation
+
+## Ce qu'il faut garder de chaque méthode
+
+- **Combustion** : garder les clés fondées sur les achats d'énergie et le bilan énergétique.
+- **Hors combustion** : adopter les opérateurs nommés par le NID (transport du gaz, brûlage des déchets, eaux usées industrielles).
+- **Ménages** : ajouter la ventilation par fonction aux comptes principaux.
+- **Gaz fluorés** : aucune répartition n'est solide sans les usages finals.
+
+## Données utiles
+
+- La production par produit et par branche (matrice de production).
+- Le combustible industriel non précisé, ventilé par branche.
+- Le registre des rejets d'eaux usées industrielles.
+- Les usages finals des fluides frigorigènes : importateurs et sociétés de maintenance.
+
+## Points à discuter
+
+- Quelles réaffectations étayées par le NID faut-il intégrer aux comptes principaux ?
+- Faut-il publier les ménages par fonction dès la prochaine édition ?
+- Quelle institution pourrait fournir les usages finals des gaz fluorés ?
+
+## Références
+
+::: {#refs}
+:::

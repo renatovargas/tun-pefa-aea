@@ -3,10 +3,13 @@
 Stages : extract  scripts 01 to 03. Read the source files in data/sources/.
          pefa     scripts 10 to 15. Energy accounts.
          aea      scripts 20 to 24. Air emissions accounts (needs extract and pefa).
+         alternative scripts 25 and 26. Alternative allocation from the supply and use tables,
+                  and the energy-first cross-check (needs aea).
          report   script 30. Tables and labels for the documents and the data explorer.
 Run    : from the project root, with the stages to run. With no stage named, it runs all of them.
            uv run python scripts/run_pipeline.py
            uv run python scripts/run_pipeline.py pefa aea report
+           uv run python scripts/run_pipeline.py alternative report
          The site is rendered afterwards with `bash scripts/render.sh`; rendering never runs the pipeline.
 
 Each script runs in its own namespace and stops the run if one of its checks fails.
@@ -29,6 +32,7 @@ PIPELINE = {
              "pefa/13_compile_pefa_tables", "pefa/14_check_pefa_and_indicators", "pefa/15_export_pefa"],
     "aea": ["aea/20_prepare_ghg_inventory", "aea/21_build_conversion_matrix", "aea/22_compile_aea_tables",
             "aea/23_bridge_and_indicators", "aea/24_export_aea"],
+    "alternative": ["aea/25_alternative_allocation", "aea/26_energy_first_check"],
     "report": ["report/30_publish_tables"],
 }
 

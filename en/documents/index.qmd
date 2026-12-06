@@ -32,4 +32,16 @@ Greenhouse gas emissions by industry and households. From the national inventory
 :::
 :::
 
+::: {.g-col-12 .g-col-md-6}
+::: {.card .h-100 .shadow-sm}
+::: {.card-body}
+### Greenhouse gas emissions accounts: an alternative allocation
+
+The same greenhouse gas accounts compiled with allocation factors drawn from the supply and use tables and from the national inventory document, with households split by purpose, compared with the main accounts and checked against the energy accounts.
+
+[Read](alternative-allocation/index.qmd){.btn .btn-primary} [PDF](alternative-allocation/index.pdf){.btn .btn-outline-primary}
+:::
+:::
+:::
+
 ::::

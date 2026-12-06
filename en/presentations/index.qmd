@@ -15,5 +15,6 @@ The presentations follow the documents in a didactic sequence, from the framewor
 | [Air emissions accounts: sources and classifications](05-emissions-sources-classifications.qmd) | Accounts and inventory: gases, scope and files; From emitting processes to emitting units; The rule table and the keys shared with the energy accounts |
 | [Air emissions accounts: allocation, residence and results](06-emissions-allocation-results.qmd) | The conversion matrix and where Tunisia departs from the default; Residence adjustment with OECD data and the bridge table; Implied emission factors, first results and dissemination |
 | [Indicators, dissemination and the way forward](07-indicators-way-forward.qmd) | Users, core indicators and dissemination formats; Energy and emissions together, and the place of households; An annual production cycle, roles and priorities |
+| [Greenhouse gas emissions accounts: an alternative allocation](08-alternative-allocation.qmd) | Allocation factors from the supply and use tables and the national inventory document; Households by purpose; Comparison with the main accounts and an energy-first cross-check |
 
 : {tbl-colwidths="[35,65]"}

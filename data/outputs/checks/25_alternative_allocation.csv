@@ -1,0 +1,10 @@
+script,check,value,tolerance,unit,passed,description
+25_alternative_allocation,no_legacy_codes,0.0,0.0,codes,true,Codes that the NID review marks for correction and that appear in the CRT tables
+25_alternative_allocation,output_matrix_total,0.0,1e-6,million TND,true,The diagonal output matrix keeps the output vector of industries
+25_alternative_allocation,all_codes_have_rule,0.0,0.0,codes,true,Tool codes without a rule in crt_allocation_rules.csv
+25_alternative_allocation,positive_denominators,0.0,0.0,codes,true,Category-years whose driver total is not positive
+25_alternative_allocation,no_negative_values,0.0,0.0,cells,true,Negative driver values (none expected)
+25_alternative_allocation,every_code_every_year,0.0,0.0,code-years,true,Tool codes without factors in a year
+25_alternative_allocation,factors_sum_to_one,1.1102230246251565e-16,1e-9,share,true,Factors of each code add up to one
+25_alternative_allocation,explicit_equals_tool,7.275957614183426e-12,1e-9,kt CO2 eq,true,"Largest cell gap between I2A and the explicit layer, alternative matrix"
+25_alternative_allocation,same_total,2.3874235921539366e-12,1e-6,kt CO2 eq,true,Both methods allocate the same total to resident industries and households

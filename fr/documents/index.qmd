@@ -32,4 +32,16 @@ Comment l'énergie entre dans l'économie tunisienne, quelles branches et quels 
 :::
 :::
 
+::: {.g-col-12 .g-col-md-6}
+::: {.card .h-100 .shadow-sm}
+::: {.card-body}
+### Comptes des émissions de GES : une répartition alternative
+
+Les mêmes comptes des gaz à effet de serre compilés avec des facteurs de répartition tirés des tableaux des ressources et des emplois et du document d'inventaire national, avec les ménages ventilés par fonction, comparés aux comptes principaux et contrôlés par les comptes de l'énergie.
+
+[Lire](alternative-allocation/index.qmd){.btn .btn-primary} [PDF](alternative-allocation/index.pdf){.btn .btn-outline-primary}
+:::
+:::
+:::
+
 ::::

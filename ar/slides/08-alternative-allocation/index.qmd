@@ -1,0 +1,178 @@
+---
+title: "حسابات انبعاثات غازات الاحتباس الحراري: توزيع بديل"
+subtitle: "معاملات توزيع من جداول الموارد والاستخدامات، والأسر حسب الغرض، واختبار متقاطع انطلاقًا من الطاقة"
+author:
+  - name: Renato Vargas
+  - name: Achille Pegoue
+lang: ar-TN
+dir: rtl
+bibliography: ../../../assets/references.bib
+csl: ../../../assets/apa-ar.csl
+execute:
+  echo: false
+  warning: false
+format:
+  revealjs:
+    theme: [simple, ../../../assets/slides.scss]
+    footer: "حسابات الطاقة والانبعاثات في تونس"
+    slide-number: true
+    rtl: true
+    width: 1100
+    height: 700
+    title-slide-attributes:
+      class: theme-title
+      data-state: sans-pied
+---
+
+{{< include ../_setup.qmd >}}
+
+```{python}
+import matplotlib.pyplot as plt
+comparison = read("alt_comparison"); changes = read("alt_source_changes"); alt = read("alt_emissions")
+energy = read("alt_energy_first"); review = read("alt_code_review")
+ghg = comparison.filter(pl.col("gas") == "GHG"); g_last = ghg.filter(pl.col("year") == LAST)
+total_last = g_last["main"].sum(); moved_last = g_last["difference"].abs().sum() / 2
+by_source = (changes.filter(pl.col("year") == LAST).group_by("source")
+             .agg(main=pl.col("main").sum(), moved=pl.col("difference").abs().sum() / 2).sort("moved", descending=True))
+hh = dict(alt.filter(pl.col("year") == LAST, pl.col("gas") == "GHG", pl.col("activity").is_in(["HH04", "HH07", "HH-NS"]))
+          .group_by("activity").agg(pl.col("kt_co2_eq").sum()).iter_rows())
+hh_total = sum(hh.values())
+e_last = energy.filter(pl.col("year") == LAST)
+e_gap = energy.group_by("year").agg(pl.col("energy_first_kt", "main_kt").sum()).with_columns(g=(pl.col("energy_first_kt") / pl.col("main_kt") - 1).abs())["g"].max()
+legacy = review.filter(pl.col("status") == "correct")
+```
+
+## ما يغطيه هذا العرض {.theme-content}
+
+1. لماذا نعدّ توزيعًا بديلًا.
+2. معاملات توزيع مستمدة من جداول الموارد والاستخدامات، مسترشدة بوثيقة الجرد الوطني.
+3. النتائج مقارنة بالحسابات الرئيسية، واختبار متقاطع انطلاقًا من الطاقة.
+
+# لماذا بديل؟
+
+## حسابات انبعاثات غازات الاحتباس الحراري
+
+- تغطي الحسابات **CO2 وCH4 وN2O والغازات المفلورة**: غازات الجرد الوطني.
+- فهي حسابات لانبعاثات غازات الاحتباس الحراري، مُعدّة في إطار حسابات انبعاثات الهواء لنظام المحاسبة البيئية والاقتصادية [@seea2014; @eurostat2015aea].
+- لا تشمل ملوثات الهواء (SO2 وNOx والجسيمات).
+
+## الخطوة الأكثر اعتمادًا على التقدير
+
+- الانتقال من **العمليات** (فئات CRT) إلى **الوحدات المُصدِرة** (الفروع والأسر).
+- الحسابات الرئيسية: جدول قواعد قصير، فرع لكل فئة، ومفتاحان من حسابات الطاقة.
+- البديل: معامل **لكل** فئة من جداول الموارد والاستخدامات [@oecd2026aea].
+- تُعدّ الطريقتان معًا؛ ولا تتغير الحسابات الرئيسية.
+
+# الطريقة البديلة
+
+## أربع خطوات لكل فئة
+
+1. يحدد جدول مطابقة يوروستات و**وثيقة الجرد الوطني (NID)** المنتجات الوطنية [@eurostat2015annex1; @tunisia2024nid].
+2. **محرّك**: الإنتاج افتراضيًا، والاستهلاك الوسيط لاستخدام منتج.
+3. السطر الكامل للمحرّك في الفروع الأربعة والعشرين، مع استهلاك الأسر حين تُصدر الانبعاثات مباشرة.
+4. حصة كل مستفيد من المجموع هي معامله؛ ومجموع المعاملات واحد.
+
+## فرع واحد لكل منتج
+
+- يعطي جدول الموارد التونسي الإنتاج **حسب المنتج فقط**، بالرموز الأربعة والعشرين نفسها للفروع.
+- يُبنى الإنتاج حسب المنتج والفرع في شكل مصفوفة **قطرية**.
+- النتيجة: الفئة ذات المنتج الواحد تذهب إلى فرع واحد، **كما في الحسابات الرئيسية**.
+- لا تنشأ الفروق إلا من تعدد المنتجات أو الاستهلاك الوسيط أو الأسر.
+
+## ما تضيفه وثيقة الجرد الوطني
+
+- المشغلون الوطنيون: شركة الكهرباء والمصفاة وحقول النفط والغاز ومشغل أنبوب الغاز وديوان التطهير.
+- يُصرَّح بصناعات الطاقة الأخرى **كوقود صلب** (1.A.1.c.i)؛ وتصف الوثيقة **استخراج النفط والغاز**.
+- يذهب نقل الغاز إلى **النقل عبر الأنابيب**، أي مشغله.
+- لا يظهر أي من أخطاء الرموز الـ`{python} legacy.height` في نص الوثيقة في جداول CRT المستعملة.
+
+## الأسر حسب الغرض
+
+- **HH04** السكن والتدفئة والطبخ: الاحتراق السكني والتبريد المنزلي.
+- **HH07** النقل: النقل البري وتكييف المركبات؛ دون الشاحنات الثقيلة والحافلات.
+- **HH-NS** أغراض أخرى: حرق النفايات والمذيبات والهباء الجوي.
+- الأغراض الثلاثة في استبيان يوروستات [@eurostat2015aea].
+
+# النتائج
+
+## المجموع نفسه، ونقل `{python} pct(moved_last / total_last)`
+
+- توزع الطريقتان `{python} mt(total_last)` مليون طن من مكافئ CO2 نفسها في `{python} LAST`.
+- ينقل البديل `{python} mt(moved_last, 2)` مليون طن بين الأنشطة.
+
+```{python}
+d = g_last.filter(pl.col("difference").abs() > 20).sort("difference")
+fig, ax = plt.subplots(figsize=(9, 3.6))
+ax.barh([activity(a) for a in d["activity"]], d["difference"], color=[ORANGE if v > 0 else BLUE for v in d["difference"]])
+ax.axvline(0, color=INK2, linewidth=0.8); ax.set_xlabel("كيلوطن مكافئ CO2، البديلة ناقص الرئيسية"); mirror(ax)
+plt.show()
+```
+
+## من أين تأتي الفروق
+
+```{python}
+gt(by_source.head(7).select(pl.col("source").alias("الفئة"), pl.col("main").alias("الانبعاثات (كيلوطن)"),
+                            pl.col("moved").alias("المنقول (كيلوطن)")), decimals=0)
+```
+
+## الأسر في `{python} LAST`
+
+- السكن والتدفئة: `{python} pct(hh["HH04"] / hh_total)`.
+- النقل: `{python} pct(hh["HH07"] / hh_total)`.
+- أغراض أخرى: `{python} pct(hh.get("HH-NS", 0) / hh_total)`.
+- المجموع `{python} mt(hh_total, 2)` مليون طن، قريب من الحسابات الرئيسية.
+
+# اختبار متقاطع انطلاقًا من الطاقة
+
+## الوقود المحروق مضروبًا في معامل الانبعاث
+
+- تعطي حسابات الطاقة الوقود الأحفوري **المحروق** في كل نشاط، بما في ذلك محطات التوليد.
+- يُضرب في معامل CO2 الضمني للجرد، حسب الوقود والسنة.
+- المجموع في حدود `{python} pct(e_gap, 1)` من CO2 الاحتراق في الحسابات، كل سنة.
+
+## نشاطًا بنشاط، `{python} LAST`
+
+```{python}
+e = e_last.filter(pl.col("energy_first_kt") > 100).with_columns(
+    main=pl.col("main_kt") / pl.col("energy_first_kt"), alternative=pl.col("alternative_kt") / pl.col("energy_first_kt")).sort("energy_first_kt")
+fig, ax = plt.subplots(figsize=(9, 4.2))
+y = range(e.height)
+ax.barh([i + 0.2 for i in y], e["main"], height=0.4, color=BLUE, label="الرئيسية")
+ax.barh([i - 0.2 for i in y], e["alternative"], height=0.4, color=ORANGE, label="البديلة")
+ax.set_yticks(list(y), [activity(a) for a in e["activity"]]); ax.axvline(1, color=INK2, linewidth=0.8)
+ax.set_xlabel("CO2 المُسنَد / CO2 «الطاقة أولًا»"); ax.legend(loc="upper right"); mirror(ax)
+plt.show()
+```
+
+## قراءة الاختبار
+
+- الإنتاج دليل ضعيف على الوقود الذي تحرقه **الخدمات**: يحرق التعليم قليلًا قياسًا بإنتاجه، والمطاعم كثيرًا.
+- تدعم البيانات المادية ومشتريات الطاقة الطريقة **الرئيسية** في الاحتراق.
+- حيث تستعمل حسابات الطاقة المفاتيح نفسها (الطرق والتجارة)، يكون التوافق حاصلًا بالبناء.
+
+# التقييم
+
+## ما يُحتفظ به من كل طريقة
+
+- **الاحتراق**: الإبقاء على المفاتيح القائمة على مشتريات الطاقة وميزان الطاقة.
+- **غير الاحتراق**: اعتماد المشغلين الذين تسميهم الوثيقة (نقل الغاز، حرق النفايات، المياه المستعملة الصناعية).
+- **الأسر**: إضافة التقسيم حسب الغرض إلى الحسابات الرئيسية.
+- **الغازات المفلورة**: لا يصمد أي توزيع دون الاستخدامات النهائية.
+
+## بيانات مفيدة
+
+- الإنتاج حسب المنتج والفرع (مصفوفة الإنتاج).
+- الوقود الصناعي غير المحدد مقسمًا حسب الفرع.
+- سجل تصريفات المياه المستعملة الصناعية.
+- الاستخدامات النهائية لسوائل التبريد: المستوردون وشركات الصيانة.
+
+## نقاط للنقاش
+
+- أي إعادات إسناد تسندها الوثيقة ينبغي إدماجها في الحسابات الرئيسية؟
+- هل تُنشر الأسر حسب الغرض بدءًا من الإصدار القادم؟
+- أي مؤسسة يمكنها توفير الاستخدامات النهائية للغازات المفلورة؟
+
+## المراجع
+
+::: {#refs}
+:::

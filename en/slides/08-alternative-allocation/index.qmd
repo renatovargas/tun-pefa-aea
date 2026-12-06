@@ -1,0 +1,176 @@
+---
+title: "Greenhouse gas emissions accounts: an alternative allocation"
+subtitle: "Allocation factors from the supply and use tables, households by purpose, and an energy-first cross-check"
+author:
+  - name: Renato Vargas
+  - name: Achille Pegoue
+lang: en-US
+bibliography: ../../../assets/references.bib
+csl: ../../../assets/apa-en.csl
+execute:
+  echo: false
+  warning: false
+format:
+  revealjs:
+    theme: [simple, ../../../assets/slides.scss]
+    footer: "Energy and emissions accounts for Tunisia"
+    slide-number: true
+    width: 1100
+    height: 700
+    title-slide-attributes:
+      class: theme-title
+      data-state: sans-pied
+---
+
+{{< include ../_setup.qmd >}}
+
+```{python}
+import matplotlib.pyplot as plt
+comparison = read("alt_comparison"); changes = read("alt_source_changes"); alt = read("alt_emissions")
+energy = read("alt_energy_first"); review = read("alt_code_review")
+ghg = comparison.filter(pl.col("gas") == "GHG"); g_last = ghg.filter(pl.col("year") == LAST)
+total_last = g_last["main"].sum(); moved_last = g_last["difference"].abs().sum() / 2
+by_source = (changes.filter(pl.col("year") == LAST).group_by("source")
+             .agg(main=pl.col("main").sum(), moved=pl.col("difference").abs().sum() / 2).sort("moved", descending=True))
+hh = dict(alt.filter(pl.col("year") == LAST, pl.col("gas") == "GHG", pl.col("activity").is_in(["HH04", "HH07", "HH-NS"]))
+          .group_by("activity").agg(pl.col("kt_co2_eq").sum()).iter_rows())
+hh_total = sum(hh.values())
+e_last = energy.filter(pl.col("year") == LAST)
+e_gap = energy.group_by("year").agg(pl.col("energy_first_kt", "main_kt").sum()).with_columns(g=(pl.col("energy_first_kt") / pl.col("main_kt") - 1).abs())["g"].max()
+legacy = review.filter(pl.col("status") == "correct")
+```
+
+## What this presentation covers {.theme-content}
+
+1. Why compile an alternative allocation.
+2. Allocation factors from the supply and use tables, guided by the national inventory document.
+3. Results compared with the main accounts, and an energy-first cross-check.
+
+# Why an alternative?
+
+## Greenhouse gas emissions accounts
+
+- The accounts cover **CO2, CH4, N2O and fluorinated gases**: the gases of the national inventory.
+- They are greenhouse gas emissions accounts, compiled in the SEEA framework of air emissions accounts [@seea2014; @eurostat2015aea].
+- Air pollutants (SO2, NOx, particles) are not covered.
+
+## The step that depends most on judgement
+
+- Moving emissions from **processes** (CRT categories) to **emitting units** (industries and households).
+- Main accounts: a short rule table, one industry per category, two keys from the energy accounts.
+- Alternative: a factor for **every** category from the supply and use tables [@oecd2026aea].
+- Both are compiled; the main accounts do not change.
+
+# The alternative method
+
+## Four steps for each category
+
+1. The Eurostat correspondence and the **national inventory document (NID)** identify the national products [@eurostat2015annex1; @tunisia2024nid].
+2. A **driver**: output by default, intermediate consumption for the use of a product.
+3. The complete row of the driver across all 24 industries, plus household consumption when households emit directly.
+4. Each recipient's share of the total is its factor; factors add up to one.
+
+## One industry per product
+
+- The Tunisian supply table gives output **by product only**, with the same 24 codes as the industries.
+- Output by product and industry is built as a **diagonal** matrix.
+- Consequence: a category with one product goes to one industry, **as in the main accounts**.
+- Differences arise only with several products, intermediate consumption or households.
+
+## What the NID adds
+
+- National operators: the electricity company, the refinery, the oil and gas fields, the gas pipeline operator, the wastewater office.
+- Other energy industries are reported as **solid fuels** (1.A.1.c.i); the NID describes **oil and gas extraction**.
+- Gas transmission goes to **pipeline transport**, its operator.
+- None of the `{python} legacy.height` code errors found in the NID text appears in the CRT tables used.
+
+## Households by purpose
+
+- **HH04** housing, heating and cooking: residential combustion, domestic refrigeration.
+- **HH07** transport: road transport, mobile air conditioning; not heavy trucks and buses.
+- **HH-NS** other: open burning of waste, solvents, aerosols.
+- The three purposes of the Eurostat questionnaire [@eurostat2015aea].
+
+# Results
+
+## Same total, `{python} pct(moved_last / total_last)` moved
+
+- Both methods allocate the same `{python} mt(total_last)` million tonnes of CO2 eq in `{python} LAST`.
+- The alternative moves `{python} mt(moved_last, 2)` million tonnes between activities.
+
+```{python}
+d = g_last.filter(pl.col("difference").abs() > 20).sort("difference")
+fig, ax = plt.subplots(figsize=(9, 3.6))
+ax.barh([activity(a) for a in d["activity"]], d["difference"], color=[ORANGE if v > 0 else BLUE for v in d["difference"]])
+ax.axvline(0, color=INK2, linewidth=0.8); ax.set_xlabel("kt CO2 eq, alternative minus main"); mirror(ax)
+plt.show()
+```
+
+## Where the differences come from
+
+```{python}
+gt(by_source.head(7).select(pl.col("source").alias("Category"), pl.col("main").alias("Emissions (kt)"),
+                            pl.col("moved").alias("Moved (kt)")), decimals=0)
+```
+
+## Households in `{python} LAST`
+
+- Housing and heating: `{python} pct(hh["HH04"] / hh_total)`.
+- Transport: `{python} pct(hh["HH07"] / hh_total)`.
+- Other: `{python} pct(hh.get("HH-NS", 0) / hh_total)`.
+- Total `{python} mt(hh_total, 2)` million tonnes, close to the main accounts.
+
+# An energy-first cross-check
+
+## Fuel burnt times emission factor
+
+- The energy accounts give the fossil fuel **burnt** by each activity, power plants included.
+- Times the CO2 factor implied by the inventory, by fuel and year.
+- Total within `{python} pct(e_gap, 1)` of CO2 from combustion in the accounts, every year.
+
+## Activity by activity, `{python} LAST`
+
+```{python}
+e = e_last.filter(pl.col("energy_first_kt") > 100).with_columns(
+    main=pl.col("main_kt") / pl.col("energy_first_kt"), alternative=pl.col("alternative_kt") / pl.col("energy_first_kt")).sort("energy_first_kt")
+fig, ax = plt.subplots(figsize=(9, 4.2))
+y = range(e.height)
+ax.barh([i + 0.2 for i in y], e["main"], height=0.4, color=BLUE, label="Main")
+ax.barh([i - 0.2 for i in y], e["alternative"], height=0.4, color=ORANGE, label="Alternative")
+ax.set_yticks(list(y), [activity(a) for a in e["activity"]]); ax.axvline(1, color=INK2, linewidth=0.8)
+ax.set_xlabel("Allocated CO2 / energy-first CO2"); ax.legend(loc="lower right"); mirror(ax)
+plt.show()
+```
+
+## Reading the check
+
+- Output is a poor guide to fuel burnt in **services**: education burns little for its output, restaurants much.
+- Physical data and energy purchases support the **main** method for combustion.
+- Where the energy accounts use the same keys (road, commerce), agreement is by construction.
+
+# Assessment
+
+## What to keep from each method
+
+- **Combustion**: keep the keys based on energy purchases and the energy balance.
+- **Non-combustion**: adopt the operators named in the NID (gas transmission, open burning, industrial wastewater).
+- **Households**: add the split by purpose to the main accounts.
+- **Fluorinated gases**: neither allocation is solid without end uses.
+
+## Data that would help
+
+- Output by product and industry (make matrix).
+- Unspecified industrial fuel split by branch.
+- Register of industrial wastewater dischargers.
+- End uses of refrigerants: importers and service companies.
+
+## Points to discuss
+
+- Which reassignments supported by the NID should enter the main accounts?
+- Should households be published by purpose from the next edition?
+- Which institution could supply the end uses of fluorinated gases?
+
+## References
+
+::: {#refs}
+:::
