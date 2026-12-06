@@ -154,6 +154,11 @@ def gt(df: pl.DataFrame, decimals: int | dict[str, int] = 0, title: str | None =
     from great_tables import GT, loc, style
 
     sep, dec = (" ", ",") if LANG == "fr" else (",", ".")
+    if LANG == "ar":
+        # Codes such as 1.A.2.g.viii keep their order in right-to-left cells (see assets/ltr-codes.lua).
+        codes = r"\b[0-9][0-9A-Za-z_.\-]*[A-Za-z][0-9A-Za-z_.\-]*"
+        df = df.with_columns(pl.col(c).str.replace_all(codes, "\u200e${0}\u200e")
+                             for c, t in df.schema.items() if t == pl.String)
     table = GT(df, rowname_col=stub, groupname_col=groupname)
     numeric = [c for c, t in df.schema.items() if t.is_numeric() and c not in (stub, groupname)]
     if isinstance(decimals, int):

@@ -6,6 +6,9 @@ project:
 lang: ar-TN
 dir: rtl
 csl: assets/apa-ar.csl
+# Keep codes such as 1.A.2.g.viii in left-to-right order inside Arabic text.
+filters:
+  - assets/ltr-codes.lua
 
 # Quarto has no Arabic UI strings; they are set here.
 language:

@@ -65,7 +65,7 @@ div.csl-indent {
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-14191f2e3d40c04f72046e66f07b51c1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-71d674bce756c9c0cbc8c9931a1a2d17.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "لا توجد نتائج",
@@ -387,7 +387,7 @@ window.Quarto = {
 <h1 data-number="2"><span class="header-section-number">2</span> طريقتان للتوزيع</h1>
 <section id="الطريقة-الرئيسية" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="الطريقة-الرئيسية"><span class="header-section-number">2.1</span> الطريقة الرئيسية</h2>
-<p>تأخذ كل فئة من فئات الجرد سطر <code>crt_to_activities.csv</code> صاحب أطول بادئة مطابقة لرمز CRT. ويعطي السطر إما نشاطًا واحدًا وإما مفتاحًا من حسابات الطاقة. ويوزَّع النقل البري (1.A.3.b) حسب مشتريات الفروع والأسر من المنتجات النفطية المكررة، دون التكرير والكهرباء، لأن مشترياتهما في الغالب مدخلات تحويل. ويوزَّع الاحتراق في التجارة والمؤسسات (1.A.4.a) على فروع الخدمات حسب مشترياتها من الكهرباء والغاز. وتشكّل الأسر نشاطًا واحدًا.</p>
+<p>تأخذ كل فئة من فئات الجرد سطر <code>crt_to_activities.csv</code> صاحب أطول بادئة مطابقة لرمز CRT. ويعطي السطر إما نشاطًا واحدًا وإما مفتاحًا من حسابات الطاقة. ويوزَّع النقل البري (‎1.A.3.b‎) حسب مشتريات الفروع والأسر من المنتجات النفطية المكررة، دون التكرير والكهرباء، لأن مشترياتهما في الغالب مدخلات تحويل. ويوزَّع الاحتراق في التجارة والمؤسسات (‎1.A.4.a‎) على فروع الخدمات حسب مشترياتها من الكهرباء والغاز. وتشكّل الأسر نشاطًا واحدًا.</p>
 </section>
 <section id="الطريقة-البديلة" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="الطريقة-البديلة"><span class="header-section-number">2.2</span> الطريقة البديلة</h2>
@@ -401,7 +401,7 @@ window.Quarto = {
 <p><span class="math display">\[
 AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c} = 1 .
 \]</span></p>
-<p>توجد القواعد في جدول المطابقة <code>crt_allocation_rules.csv</code>، بسطر لكل بادئة من رموز CRT، مع المحرّك والمنتجات وغرض الأسر وصفحات وثيقة الجرد الوطني التي تسندها ومستوى الثقة والسبب؛ ويعرضها <a href="#annex-rules">الملحق الثاني</a> كلها (<a href="#tbl-rules" class="quarto-xref">الجدول&nbsp;3</a>). ويحسب البرنامج <a href="#script-25">25_alternative_allocation.py</a> المعاملات لكل سنة، ويكتب مصفوفة التحويل البديلة، ويوزّع الجرد بالطبقة الصريحة نفسها لأداة I2A المستعملة في الحسابات الرئيسية، بما في ذلك تعديلات الإقامة ببيانات منظمة التعاون والتنمية في الميدان الاقتصادي. وتعطي الأداة نفسها، بالمصفوفة البديلة، النتيجة ذاتها بفارق لا يتجاوز 7e-12 كيلوطن.</p>
+<p>توجد القواعد في جدول المطابقة <code>crt_allocation_rules.csv</code>، بسطر لكل بادئة من رموز CRT، مع المحرّك والمنتجات وغرض الأسر وصفحات وثيقة الجرد الوطني التي تسندها ومستوى الثقة والسبب؛ ويعرضها <a href="#annex-rules">الملحق الثاني</a> كلها (<a href="#tbl-rules" class="quarto-xref">الجدول&nbsp;3</a>). ويحسب البرنامج <a href="#script-25">‎25_alternative_allocation.py‎</a> المعاملات لكل سنة، ويكتب مصفوفة التحويل البديلة، ويوزّع الجرد بالطبقة الصريحة نفسها لأداة I2A المستعملة في الحسابات الرئيسية، بما في ذلك تعديلات الإقامة ببيانات منظمة التعاون والتنمية في الميدان الاقتصادي. وتعطي الأداة نفسها، بالمصفوفة البديلة، النتيجة ذاتها بفارق لا يتجاوز 7e-12 كيلوطن.</p>
 </section>
 <section id="الإنتاج-في-جدول-بفرع-واحد-لكل-منتج" class="level2" data-number="2.3">
 <h2 data-number="2.3" class="anchored" data-anchor-id="الإنتاج-في-جدول-بفرع-واحد-لكل-منتج"><span class="header-section-number">2.3</span> الإنتاج في جدول بفرع واحد لكل منتج</h2>
@@ -419,67 +419,67 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 </figcaption>
 <div aria-describedby="tbl-codes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output cell-output-display" data-execution_count="2">
-<div id="habhbmcjax" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="zfubeottoe" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 <style>
-#habhbmcjax table {
+#zfubeottoe table {
           font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', 'Fira Sans', 'Droid Sans', Arial, sans-serif;
           -webkit-font-smoothing: antialiased;
           -moz-osx-font-smoothing: grayscale;
         }
 
-#habhbmcjax thead, #habhbmcjax tbody, #habhbmcjax tfoot, #habhbmcjax tr, #habhbmcjax td, #habhbmcjax th { border-style: none; }
-#habhbmcjax tr { background-color: transparent; }
-#habhbmcjax p { margin: 0; padding: 0; }
- #habhbmcjax .gt_table { display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 11px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #204B92; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; }
- #habhbmcjax .gt_caption { padding-top: 4px; padding-bottom: 4px; }
- #habhbmcjax .gt_title { color: #333333; font-size: 13px; font-weight: initial; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; border-bottom-color: #FFFFFF; border-bottom-width: 0; }
- #habhbmcjax .gt_subtitle { color: #333333; font-size: 85%; font-weight: initial; padding-top: 3px; padding-bottom: 5px; padding-left: 5px; padding-right: 5px; border-top-color: #FFFFFF; border-top-width: 0; }
- #habhbmcjax .gt_heading { background-color: #FFFFFF; text-align: center; border-bottom-color: #FFFFFF; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
- #habhbmcjax .gt_bottom_border { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
- #habhbmcjax .gt_col_headings { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #204B92; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
- #habhbmcjax .gt_col_heading { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: bottom; padding-top: 5px; padding-bottom: 6px; padding-left: 5px; padding-right: 5px; overflow-x: hidden; }
- #habhbmcjax .gt_column_spanner_outer { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; padding-top: 0; padding-bottom: 0; padding-left: 4px; padding-right: 4px; }
- #habhbmcjax .gt_column_spanner_outer:first-child { padding-left: 0; }
- #habhbmcjax .gt_column_spanner_outer:last-child { padding-right: 0; }
- #habhbmcjax .gt_column_spanner { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #204B92; vertical-align: bottom; padding-top: 5px; padding-bottom: 5px; overflow-x: hidden; display: inline-block; width: 100%; }
- #habhbmcjax .gt_spanner_row { border-bottom-style: hidden; }
- #habhbmcjax .gt_group_heading { padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; text-align: left; }
- #habhbmcjax .gt_empty_group_heading { padding: 0.5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; vertical-align: middle; }
- #habhbmcjax .gt_from_md> :first-child { margin-top: 0; }
- #habhbmcjax .gt_from_md> :last-child { margin-bottom: 0; }
- #habhbmcjax .gt_row { padding-top: 3px; padding-bottom: 3px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #e6e6e6; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; }
- #habhbmcjax .gt_stub { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; }
- #habhbmcjax .gt_indent_1 { text-indent: 5px; }
- #habhbmcjax .gt_indent_2 { text-indent: calc(5px * 2); }
- #habhbmcjax .gt_indent_3 { text-indent: calc(5px * 3); }
- #habhbmcjax .gt_indent_4 { text-indent: calc(5px * 4); }
- #habhbmcjax .gt_indent_5 { text-indent: calc(5px * 5); }
- #habhbmcjax .gt_stub_row_group { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; vertical-align: top; }
- #habhbmcjax .gt_row_group_first td { border-top-width: 2px; }
- #habhbmcjax .gt_row_group_first th { border-top-width: 2px; }
- #habhbmcjax .gt_striped { color: #333333; background-color: #F4F4F4; }
- #habhbmcjax .gt_table_body { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
- #habhbmcjax .gt_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
- #habhbmcjax .gt_first_summary_row { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; }
- #habhbmcjax .gt_last_summary_row_top { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
- #habhbmcjax .gt_grand_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
- #habhbmcjax .gt_first_grand_summary_row_bottom { border-top-style: double; border-top-width: 6px; border-top-color: #D3D3D3; }
- #habhbmcjax .gt_last_grand_summary_row_top { border-bottom-style: double; border-bottom-width: 6px; border-bottom-color: #D3D3D3; }
- #habhbmcjax .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
- #habhbmcjax .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
- #habhbmcjax .gt_left { text-align: left; }
- #habhbmcjax .gt_center { text-align: center; }
- #habhbmcjax .gt_right { text-align: right; font-variant-numeric: tabular-nums; }
- #habhbmcjax .gt_font_normal { font-weight: normal; }
- #habhbmcjax .gt_font_bold { font-weight: bold; }
- #habhbmcjax .gt_font_italic { font-style: italic; }
- #habhbmcjax .gt_super { font-size: 65%; }
- #habhbmcjax .gt_footnotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
- #habhbmcjax .gt_footnote { margin: 0px; font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; }
- #habhbmcjax .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
- #habhbmcjax .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
- #habhbmcjax .gt_footnote_marks { font-size: 75%; vertical-align: 0.4em; position: initial; }
- #habhbmcjax .gt_asterisk { font-size: 100%; vertical-align: 0; }
+#zfubeottoe thead, #zfubeottoe tbody, #zfubeottoe tfoot, #zfubeottoe tr, #zfubeottoe td, #zfubeottoe th { border-style: none; }
+#zfubeottoe tr { background-color: transparent; }
+#zfubeottoe p { margin: 0; padding: 0; }
+ #zfubeottoe .gt_table { display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 11px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #204B92; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; }
+ #zfubeottoe .gt_caption { padding-top: 4px; padding-bottom: 4px; }
+ #zfubeottoe .gt_title { color: #333333; font-size: 13px; font-weight: initial; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; border-bottom-color: #FFFFFF; border-bottom-width: 0; }
+ #zfubeottoe .gt_subtitle { color: #333333; font-size: 85%; font-weight: initial; padding-top: 3px; padding-bottom: 5px; padding-left: 5px; padding-right: 5px; border-top-color: #FFFFFF; border-top-width: 0; }
+ #zfubeottoe .gt_heading { background-color: #FFFFFF; text-align: center; border-bottom-color: #FFFFFF; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
+ #zfubeottoe .gt_bottom_border { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #zfubeottoe .gt_col_headings { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #204B92; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
+ #zfubeottoe .gt_col_heading { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: bottom; padding-top: 5px; padding-bottom: 6px; padding-left: 5px; padding-right: 5px; overflow-x: hidden; }
+ #zfubeottoe .gt_column_spanner_outer { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; padding-top: 0; padding-bottom: 0; padding-left: 4px; padding-right: 4px; }
+ #zfubeottoe .gt_column_spanner_outer:first-child { padding-left: 0; }
+ #zfubeottoe .gt_column_spanner_outer:last-child { padding-right: 0; }
+ #zfubeottoe .gt_column_spanner { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #204B92; vertical-align: bottom; padding-top: 5px; padding-bottom: 5px; overflow-x: hidden; display: inline-block; width: 100%; }
+ #zfubeottoe .gt_spanner_row { border-bottom-style: hidden; }
+ #zfubeottoe .gt_group_heading { padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; text-align: left; }
+ #zfubeottoe .gt_empty_group_heading { padding: 0.5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; vertical-align: middle; }
+ #zfubeottoe .gt_from_md> :first-child { margin-top: 0; }
+ #zfubeottoe .gt_from_md> :last-child { margin-bottom: 0; }
+ #zfubeottoe .gt_row { padding-top: 3px; padding-bottom: 3px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #e6e6e6; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; }
+ #zfubeottoe .gt_stub { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; }
+ #zfubeottoe .gt_indent_1 { text-indent: 5px; }
+ #zfubeottoe .gt_indent_2 { text-indent: calc(5px * 2); }
+ #zfubeottoe .gt_indent_3 { text-indent: calc(5px * 3); }
+ #zfubeottoe .gt_indent_4 { text-indent: calc(5px * 4); }
+ #zfubeottoe .gt_indent_5 { text-indent: calc(5px * 5); }
+ #zfubeottoe .gt_stub_row_group { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; vertical-align: top; }
+ #zfubeottoe .gt_row_group_first td { border-top-width: 2px; }
+ #zfubeottoe .gt_row_group_first th { border-top-width: 2px; }
+ #zfubeottoe .gt_striped { color: #333333; background-color: #F4F4F4; }
+ #zfubeottoe .gt_table_body { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #zfubeottoe .gt_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
+ #zfubeottoe .gt_first_summary_row { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; }
+ #zfubeottoe .gt_last_summary_row_top { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #zfubeottoe .gt_grand_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
+ #zfubeottoe .gt_first_grand_summary_row_bottom { border-top-style: double; border-top-width: 6px; border-top-color: #D3D3D3; }
+ #zfubeottoe .gt_last_grand_summary_row_top { border-bottom-style: double; border-bottom-width: 6px; border-bottom-color: #D3D3D3; }
+ #zfubeottoe .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #zfubeottoe .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
+ #zfubeottoe .gt_left { text-align: left; }
+ #zfubeottoe .gt_center { text-align: center; }
+ #zfubeottoe .gt_right { text-align: right; font-variant-numeric: tabular-nums; }
+ #zfubeottoe .gt_font_normal { font-weight: normal; }
+ #zfubeottoe .gt_font_bold { font-weight: bold; }
+ #zfubeottoe .gt_font_italic { font-style: italic; }
+ #zfubeottoe .gt_super { font-size: 65%; }
+ #zfubeottoe .gt_footnotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #zfubeottoe .gt_footnote { margin: 0px; font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; }
+ #zfubeottoe .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #zfubeottoe .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
+ #zfubeottoe .gt_footnote_marks { font-size: 75%; vertical-align: 0.4em; position: initial; }
+ #zfubeottoe .gt_asterisk { font-size: 100%; vertical-align: 0; }
  
 </style>
 
@@ -496,115 +496,115 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 </thead>
 <tbody class="gt_table_body">
 <tr class="odd">
-<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">1.A.2.i</td>
-<td class="gt_row gt_left" headers="رمز-CRT">1.A.2.g.iii</td>
+<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">‎1.A.2.i‎</td>
+<td class="gt_row gt_left" headers="رمز-CRT">‎1.A.2.g.iii‎</td>
 <td class="gt_row gt_left" headers="الملاحظة">يُصحَّح</td>
 <td class="gt_row gt_right" headers="الصفحات">54-55</td>
 <td class="gt_row gt_left" headers="التفصيل">Mining: an older 2006 IPCC code.</td>
 <td class="gt_row gt_left" headers="في-جداول-CRT">لا</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">1.A.2.l</td>
-<td class="gt_row gt_left" headers="رمز-CRT">1.A.2.g.vi</td>
+<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">‎1.A.2.l‎</td>
+<td class="gt_row gt_left" headers="رمز-CRT">‎1.A.2.g.vi‎</td>
 <td class="gt_row gt_left" headers="الملاحظة">يُصحَّح</td>
 <td class="gt_row gt_right" headers="الصفحات">54-55</td>
 <td class="gt_row gt_left" headers="التفصيل">Textiles and leather: an older 2006 IPCC code.</td>
 <td class="gt_row gt_left" headers="في-جداول-CRT">لا</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">1.A.2.m</td>
-<td class="gt_row gt_left" headers="رمز-CRT">1.A.2.g.viii</td>
+<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">‎1.A.2.m‎</td>
+<td class="gt_row gt_left" headers="رمز-CRT">‎1.A.2.g.viii‎</td>
 <td class="gt_row gt_left" headers="الملاحظة">يُصحَّح</td>
 <td class="gt_row gt_right" headers="الصفحات">54-55</td>
 <td class="gt_row gt_left" headers="التفصيل">Non-specified industry: an older 2006 IPCC code.</td>
 <td class="gt_row gt_left" headers="في-جداول-CRT">لا</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">1.A.3.a.i</td>
-<td class="gt_row gt_left" headers="رمز-CRT">1.D.1.a</td>
+<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">‎1.A.3.a.i‎</td>
+<td class="gt_row gt_left" headers="رمز-CRT">‎1.D.1.a‎</td>
 <td class="gt_row gt_left" headers="الملاحظة">يُصحَّح</td>
 <td class="gt_row gt_right" headers="الصفحات">41-42</td>
 <td class="gt_row gt_left" headers="التفصيل">International aviation is a memo item.</td>
 <td class="gt_row gt_left" headers="في-جداول-CRT">لا</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">1.A.3.d.i</td>
-<td class="gt_row gt_left" headers="رمز-CRT">1.D.1.b</td>
+<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">‎1.A.3.d.i‎</td>
+<td class="gt_row gt_left" headers="رمز-CRT">‎1.D.1.b‎</td>
 <td class="gt_row gt_left" headers="الملاحظة">يُصحَّح</td>
 <td class="gt_row gt_right" headers="الصفحات">41-42, 62</td>
 <td class="gt_row gt_left" headers="التفصيل">International navigation is a memo item.</td>
 <td class="gt_row gt_left" headers="في-جداول-CRT">لا</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">2.D.4</td>
-<td class="gt_row gt_left" headers="رمز-CRT">2.D.3</td>
+<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">‎2.D.4‎</td>
+<td class="gt_row gt_left" headers="رمز-CRT">‎2.D.3‎</td>
 <td class="gt_row gt_left" headers="الملاحظة">يُصحَّح</td>
 <td class="gt_row gt_right" headers="الصفحات">100-102</td>
-<td class="gt_row gt_left" headers="التفصيل">Not a current CRT code; bitumen uses belong to 2.D.3 Other.</td>
+<td class="gt_row gt_left" headers="التفصيل">Not a current CRT code; bitumen uses belong to ‎2.D.3‎ Other.</td>
 <td class="gt_row gt_left" headers="في-جداول-CRT">لا</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">2.G</td>
-<td class="gt_row gt_left" headers="رمز-CRT">2.G.1</td>
+<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">‎2.G‎</td>
+<td class="gt_row gt_left" headers="رمز-CRT">‎2.G.1‎</td>
 <td class="gt_row gt_left" headers="الملاحظة">يُصحَّح</td>
 <td class="gt_row gt_right" headers="الصفحات">109</td>
-<td class="gt_row gt_left" headers="التفصيل">SF6 in electrical equipment is the child 2.G.1.</td>
+<td class="gt_row gt_left" headers="التفصيل">SF6 in electrical equipment is the child ‎2.G.1.‎</td>
 <td class="gt_row gt_left" headers="في-جداول-CRT">لا</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">3.C.4</td>
-<td class="gt_row gt_left" headers="رمز-CRT">3.D.1.a</td>
+<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">‎3.C.4‎</td>
+<td class="gt_row gt_left" headers="رمز-CRT">‎3.D.1.a‎</td>
 <td class="gt_row gt_left" headers="الملاحظة">يُصحَّح</td>
 <td class="gt_row gt_right" headers="الصفحات">111, 119</td>
-<td class="gt_row gt_left" headers="التفصيل">N2O from urea belongs to inorganic fertilisers; 3.C is rice.</td>
+<td class="gt_row gt_left" headers="التفصيل">N2O from urea belongs to inorganic fertilisers; ‎3.C‎ is rice.</td>
 <td class="gt_row gt_left" headers="في-جداول-CRT">لا</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">4D</td>
-<td class="gt_row gt_left" headers="رمز-CRT">3.D</td>
+<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">‎4D‎</td>
+<td class="gt_row gt_left" headers="رمز-CRT">‎3.D‎</td>
 <td class="gt_row gt_left" headers="الملاحظة">يُصحَّح</td>
 <td class="gt_row gt_right" headers="الصفحات">123</td>
-<td class="gt_row gt_left" headers="التفصيل">Agricultural soils are 3.D.</td>
+<td class="gt_row gt_left" headers="التفصيل">Agricultural soils are ‎3.D.‎</td>
 <td class="gt_row gt_left" headers="في-جداول-CRT">لا</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">5.A.B.C.E</td>
-<td class="gt_row gt_left" headers="رمز-CRT">5.A</td>
+<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">‎5.A.B.C.E‎</td>
+<td class="gt_row gt_left" headers="رمز-CRT">‎5.A‎</td>
 <td class="gt_row gt_left" headers="الملاحظة">يُوحَّد</td>
 <td class="gt_row gt_right" headers="الصفحات">20, 23</td>
 <td class="gt_row gt_left" headers="التفصيل">Presentation shorthand for solid waste, never a source key.</td>
 <td class="gt_row gt_left" headers="في-جداول-CRT">لا</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">4C</td>
-<td class="gt_row gt_left" headers="رمز-CRT">5.C</td>
+<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">‎4C‎</td>
+<td class="gt_row gt_left" headers="رمز-CRT">‎5.C‎</td>
 <td class="gt_row gt_left" headers="الملاحظة">يُصحَّح</td>
 <td class="gt_row gt_right" headers="الصفحات">173</td>
-<td class="gt_row gt_left" headers="التفصيل">Waste incineration and open burning are 5.C.</td>
+<td class="gt_row gt_left" headers="التفصيل">Waste incineration and open burning are ‎5.C.‎</td>
 <td class="gt_row gt_left" headers="في-جداول-CRT">لا</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">1.A.1.c</td>
-<td class="gt_row gt_left" headers="رمز-CRT">1.A.1.c.ii</td>
+<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">‎1.A.1.c‎</td>
+<td class="gt_row gt_left" headers="رمز-CRT">‎1.A.1.c.ii‎</td>
 <td class="gt_row gt_left" headers="الملاحظة">يُدقَّق</td>
 <td class="gt_row gt_right" headers="الصفحات">46, 49-50</td>
-<td class="gt_row gt_left" headers="التفصيل">Reported as 1.A.1.c.i (solid fuels) in the CRT tables; the NID describes oil and gas extraction.</td>
+<td class="gt_row gt_left" headers="التفصيل">Reported as ‎1.A.1.c.i‎ (solid fuels) in the CRT tables; the NID describes oil and gas extraction.</td>
 <td class="gt_row gt_left" headers="في-جداول-CRT">لا</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">1.A.3.e</td>
-<td class="gt_row gt_left" headers="رمز-CRT">1.A.3.e.i</td>
+<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">‎1.A.3.e‎</td>
+<td class="gt_row gt_left" headers="رمز-CRT">‎1.A.3.e.i‎</td>
 <td class="gt_row gt_left" headers="الملاحظة">يُدقَّق</td>
 <td class="gt_row gt_right" headers="الصفحات">63</td>
 <td class="gt_row gt_left" headers="التفصيل">Gas pipeline compressor stations.</td>
 <td class="gt_row gt_left" headers="في-جداول-CRT">لا</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">2.F.1</td>
-<td class="gt_row gt_left" headers="رمز-CRT">2.F.1.a</td>
+<td class="gt_row gt_left" headers="الرمز-في-الوثيقة">‎2.F.1‎</td>
+<td class="gt_row gt_left" headers="رمز-CRT">‎2.F.1.a‎</td>
 <td class="gt_row gt_left" headers="الملاحظة">يُدقَّق</td>
 <td class="gt_row gt_right" headers="الصفحات">104-107, 109</td>
-<td class="gt_row gt_left" headers="التفصيل">All HFCs are reported under 2.F.1.a because end uses are unknown.</td>
+<td class="gt_row gt_left" headers="التفصيل">All HFCs are reported under ‎2.F.1.a‎ because end uses are unknown.</td>
 <td class="gt_row gt_left" headers="في-جداول-CRT">لا</td>
 </tr>
 </tbody>
@@ -619,9 +619,9 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 </div>
 <p>حين تصف وثيقة الجرد الوطني عملية وطنية بوضوح، تتقدم قراءتها على جدول مطابقة عام في اختيار المنتجات أو المشغلين الوطنيين، وتبقى فئة CRT مفتاح المعامل. وتهم ثلاث حالات في تونس:</p>
 <ul>
-<li><strong>صناعات الطاقة الأخرى.</strong> تصرّح بها جداول CRT كصناعة وقود صلب (1.A.1.c.i)، ويربطها جدول مطابقة يوروستات بالتكرير وأفران الكوك. وتصف الوثيقة استهلاك حقول النفط والغاز ووحدات معالجة الغاز، فتذهب الفئة إلى استخراج النفط والغاز، كما في الحسابات الرئيسية.</li>
-<li><strong>نقل الغاز الطبيعي</strong> (1.B.2.b.iv). تسمّي الوثيقة مشغل أنبوب الغاز، فتذهب الفئة إلى النقل (عبر الأنابيب) بدل فرع الكهرباء والغاز.</li>
-<li><strong>الغازات المفلورة.</strong> يصرّح الجرد بكل مركبات الهيدروفلوروكربون تحت التبريد التجاري (2.F.1.a) لعدم معرفة استخداماتها النهائية. ويعاملها البديل كالتبريد والتكييف عمومًا ويوزعها حسب مشتريات الفروع والأسر من الكهرباء، وهو مؤشر ضعيف الثقة.</li>
+<li><strong>صناعات الطاقة الأخرى.</strong> تصرّح بها جداول CRT كصناعة وقود صلب (‎1.A.1.c.i‎)، ويربطها جدول مطابقة يوروستات بالتكرير وأفران الكوك. وتصف الوثيقة استهلاك حقول النفط والغاز ووحدات معالجة الغاز، فتذهب الفئة إلى استخراج النفط والغاز، كما في الحسابات الرئيسية.</li>
+<li><strong>نقل الغاز الطبيعي</strong> (‎1.B.2.b.iv‎). تسمّي الوثيقة مشغل أنبوب الغاز، فتذهب الفئة إلى النقل (عبر الأنابيب) بدل فرع الكهرباء والغاز.</li>
+<li><strong>الغازات المفلورة.</strong> يصرّح الجرد بكل مركبات الهيدروفلوروكربون تحت التبريد التجاري (‎2.F.1.a‎) لعدم معرفة استخداماتها النهائية. ويعاملها البديل كالتبريد والتكييف عمومًا ويوزعها حسب مشتريات الفروع والأسر من الكهرباء، وهو مؤشر ضعيف الثقة.</li>
 </ul>
 </section>
 <section id="الأسر-حسب-الغرض" class="level2" data-number="2.5">
@@ -650,11 +650,11 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 </div>
 <p>يعرض <a href="#tbl-sources" class="quarto-xref">الجدول&nbsp;2</a> الفئات التي يتغير توزيعها في 2022، مع الانبعاثات التي تنقلها. وتفسر خمس فئات معظم الفرق:</p>
 <ul>
-<li><strong>الصناعة غير المحددة</strong> (1.A.2.g.viii، 853 كيلوطن منقولة). تُبقي فيها الوثيقة المنتجات النفطية التي لا يمكن تقسيمها حسب الفرع الصناعي. وتسندها الطريقة الرئيسية إلى الصناعات المختلفة، كما يفعل سطر ميزان الطاقة؛ ويوزعها البديل على كل الصناعات الاستخراجية والتحويلية والبناء حسب الإنتاج.</li>
-<li><strong>الغازات المفلورة</strong> (2.F.1.a، 841 كيلوطن). من التجارة إلى كل مستعملي الكهرباء، مع حصة كبيرة للأسر.</li>
-<li><strong>نقل الغاز الطبيعي</strong> (1.B.2.b.iv، 495 كيلوطن). من الكهرباء والغاز إلى النقل.</li>
-<li><strong>الشاحنات الثقيلة والحافلات</strong> (1.A.3.b.iii، 464 كيلوطن). تُستبعد الأسر، فتذهب حصتها إلى الفروع.</li>
-<li><strong>الاحتراق في التجارة والمؤسسات</strong> (1.A.4.a.i، 388 كيلوطن). يوزَّع حسب إنتاج فروع الخدمات بدل مشترياتها من الكهرباء والغاز.</li>
+<li><strong>الصناعة غير المحددة</strong> (‎1.A.2.g.viii‎، 853 كيلوطن منقولة). تُبقي فيها الوثيقة المنتجات النفطية التي لا يمكن تقسيمها حسب الفرع الصناعي. وتسندها الطريقة الرئيسية إلى الصناعات المختلفة، كما يفعل سطر ميزان الطاقة؛ ويوزعها البديل على كل الصناعات الاستخراجية والتحويلية والبناء حسب الإنتاج.</li>
+<li><strong>الغازات المفلورة</strong> (‎2.F.1.a‎، 841 كيلوطن). من التجارة إلى كل مستعملي الكهرباء، مع حصة كبيرة للأسر.</li>
+<li><strong>نقل الغاز الطبيعي</strong> (‎1.B.2.b.iv‎، 495 كيلوطن). من الكهرباء والغاز إلى النقل.</li>
+<li><strong>الشاحنات الثقيلة والحافلات</strong> (‎1.A.3.b.iii‎، 464 كيلوطن). تُستبعد الأسر، فتذهب حصتها إلى الفروع.</li>
+<li><strong>الاحتراق في التجارة والمؤسسات</strong> (‎1.A.4.a.i‎، 388 كيلوطن). يوزَّع حسب إنتاج فروع الخدمات بدل مشترياتها من الكهرباء والغاز.</li>
 </ul>
 <div class="cell" data-execution_count="4">
 <div id="tbl-sources" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="4">
@@ -664,67 +664,67 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 </figcaption>
 <div aria-describedby="tbl-sources-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output cell-output-display" data-execution_count="4">
-<div id="cgetoeggxa" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="xlkhwuszew" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 <style>
-#cgetoeggxa table {
+#xlkhwuszew table {
           font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', 'Fira Sans', 'Droid Sans', Arial, sans-serif;
           -webkit-font-smoothing: antialiased;
           -moz-osx-font-smoothing: grayscale;
         }
 
-#cgetoeggxa thead, #cgetoeggxa tbody, #cgetoeggxa tfoot, #cgetoeggxa tr, #cgetoeggxa td, #cgetoeggxa th { border-style: none; }
-#cgetoeggxa tr { background-color: transparent; }
-#cgetoeggxa p { margin: 0; padding: 0; }
- #cgetoeggxa .gt_table { display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 11px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #204B92; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; }
- #cgetoeggxa .gt_caption { padding-top: 4px; padding-bottom: 4px; }
- #cgetoeggxa .gt_title { color: #333333; font-size: 13px; font-weight: initial; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; border-bottom-color: #FFFFFF; border-bottom-width: 0; }
- #cgetoeggxa .gt_subtitle { color: #333333; font-size: 85%; font-weight: initial; padding-top: 3px; padding-bottom: 5px; padding-left: 5px; padding-right: 5px; border-top-color: #FFFFFF; border-top-width: 0; }
- #cgetoeggxa .gt_heading { background-color: #FFFFFF; text-align: center; border-bottom-color: #FFFFFF; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
- #cgetoeggxa .gt_bottom_border { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
- #cgetoeggxa .gt_col_headings { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #204B92; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
- #cgetoeggxa .gt_col_heading { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: bottom; padding-top: 5px; padding-bottom: 6px; padding-left: 5px; padding-right: 5px; overflow-x: hidden; }
- #cgetoeggxa .gt_column_spanner_outer { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; padding-top: 0; padding-bottom: 0; padding-left: 4px; padding-right: 4px; }
- #cgetoeggxa .gt_column_spanner_outer:first-child { padding-left: 0; }
- #cgetoeggxa .gt_column_spanner_outer:last-child { padding-right: 0; }
- #cgetoeggxa .gt_column_spanner { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #204B92; vertical-align: bottom; padding-top: 5px; padding-bottom: 5px; overflow-x: hidden; display: inline-block; width: 100%; }
- #cgetoeggxa .gt_spanner_row { border-bottom-style: hidden; }
- #cgetoeggxa .gt_group_heading { padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; text-align: left; }
- #cgetoeggxa .gt_empty_group_heading { padding: 0.5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; vertical-align: middle; }
- #cgetoeggxa .gt_from_md> :first-child { margin-top: 0; }
- #cgetoeggxa .gt_from_md> :last-child { margin-bottom: 0; }
- #cgetoeggxa .gt_row { padding-top: 3px; padding-bottom: 3px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #e6e6e6; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; }
- #cgetoeggxa .gt_stub { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; }
- #cgetoeggxa .gt_indent_1 { text-indent: 5px; }
- #cgetoeggxa .gt_indent_2 { text-indent: calc(5px * 2); }
- #cgetoeggxa .gt_indent_3 { text-indent: calc(5px * 3); }
- #cgetoeggxa .gt_indent_4 { text-indent: calc(5px * 4); }
- #cgetoeggxa .gt_indent_5 { text-indent: calc(5px * 5); }
- #cgetoeggxa .gt_stub_row_group { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; vertical-align: top; }
- #cgetoeggxa .gt_row_group_first td { border-top-width: 2px; }
- #cgetoeggxa .gt_row_group_first th { border-top-width: 2px; }
- #cgetoeggxa .gt_striped { color: #333333; background-color: #F4F4F4; }
- #cgetoeggxa .gt_table_body { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
- #cgetoeggxa .gt_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
- #cgetoeggxa .gt_first_summary_row { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; }
- #cgetoeggxa .gt_last_summary_row_top { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
- #cgetoeggxa .gt_grand_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
- #cgetoeggxa .gt_first_grand_summary_row_bottom { border-top-style: double; border-top-width: 6px; border-top-color: #D3D3D3; }
- #cgetoeggxa .gt_last_grand_summary_row_top { border-bottom-style: double; border-bottom-width: 6px; border-bottom-color: #D3D3D3; }
- #cgetoeggxa .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
- #cgetoeggxa .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
- #cgetoeggxa .gt_left { text-align: left; }
- #cgetoeggxa .gt_center { text-align: center; }
- #cgetoeggxa .gt_right { text-align: right; font-variant-numeric: tabular-nums; }
- #cgetoeggxa .gt_font_normal { font-weight: normal; }
- #cgetoeggxa .gt_font_bold { font-weight: bold; }
- #cgetoeggxa .gt_font_italic { font-style: italic; }
- #cgetoeggxa .gt_super { font-size: 65%; }
- #cgetoeggxa .gt_footnotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
- #cgetoeggxa .gt_footnote { margin: 0px; font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; }
- #cgetoeggxa .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
- #cgetoeggxa .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
- #cgetoeggxa .gt_footnote_marks { font-size: 75%; vertical-align: 0.4em; position: initial; }
- #cgetoeggxa .gt_asterisk { font-size: 100%; vertical-align: 0; }
+#xlkhwuszew thead, #xlkhwuszew tbody, #xlkhwuszew tfoot, #xlkhwuszew tr, #xlkhwuszew td, #xlkhwuszew th { border-style: none; }
+#xlkhwuszew tr { background-color: transparent; }
+#xlkhwuszew p { margin: 0; padding: 0; }
+ #xlkhwuszew .gt_table { display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 11px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #204B92; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; }
+ #xlkhwuszew .gt_caption { padding-top: 4px; padding-bottom: 4px; }
+ #xlkhwuszew .gt_title { color: #333333; font-size: 13px; font-weight: initial; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; border-bottom-color: #FFFFFF; border-bottom-width: 0; }
+ #xlkhwuszew .gt_subtitle { color: #333333; font-size: 85%; font-weight: initial; padding-top: 3px; padding-bottom: 5px; padding-left: 5px; padding-right: 5px; border-top-color: #FFFFFF; border-top-width: 0; }
+ #xlkhwuszew .gt_heading { background-color: #FFFFFF; text-align: center; border-bottom-color: #FFFFFF; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
+ #xlkhwuszew .gt_bottom_border { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #xlkhwuszew .gt_col_headings { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #204B92; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
+ #xlkhwuszew .gt_col_heading { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: bottom; padding-top: 5px; padding-bottom: 6px; padding-left: 5px; padding-right: 5px; overflow-x: hidden; }
+ #xlkhwuszew .gt_column_spanner_outer { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; padding-top: 0; padding-bottom: 0; padding-left: 4px; padding-right: 4px; }
+ #xlkhwuszew .gt_column_spanner_outer:first-child { padding-left: 0; }
+ #xlkhwuszew .gt_column_spanner_outer:last-child { padding-right: 0; }
+ #xlkhwuszew .gt_column_spanner { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #204B92; vertical-align: bottom; padding-top: 5px; padding-bottom: 5px; overflow-x: hidden; display: inline-block; width: 100%; }
+ #xlkhwuszew .gt_spanner_row { border-bottom-style: hidden; }
+ #xlkhwuszew .gt_group_heading { padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; text-align: left; }
+ #xlkhwuszew .gt_empty_group_heading { padding: 0.5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; vertical-align: middle; }
+ #xlkhwuszew .gt_from_md> :first-child { margin-top: 0; }
+ #xlkhwuszew .gt_from_md> :last-child { margin-bottom: 0; }
+ #xlkhwuszew .gt_row { padding-top: 3px; padding-bottom: 3px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #e6e6e6; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; }
+ #xlkhwuszew .gt_stub { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; }
+ #xlkhwuszew .gt_indent_1 { text-indent: 5px; }
+ #xlkhwuszew .gt_indent_2 { text-indent: calc(5px * 2); }
+ #xlkhwuszew .gt_indent_3 { text-indent: calc(5px * 3); }
+ #xlkhwuszew .gt_indent_4 { text-indent: calc(5px * 4); }
+ #xlkhwuszew .gt_indent_5 { text-indent: calc(5px * 5); }
+ #xlkhwuszew .gt_stub_row_group { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; vertical-align: top; }
+ #xlkhwuszew .gt_row_group_first td { border-top-width: 2px; }
+ #xlkhwuszew .gt_row_group_first th { border-top-width: 2px; }
+ #xlkhwuszew .gt_striped { color: #333333; background-color: #F4F4F4; }
+ #xlkhwuszew .gt_table_body { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #xlkhwuszew .gt_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
+ #xlkhwuszew .gt_first_summary_row { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; }
+ #xlkhwuszew .gt_last_summary_row_top { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #xlkhwuszew .gt_grand_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
+ #xlkhwuszew .gt_first_grand_summary_row_bottom { border-top-style: double; border-top-width: 6px; border-top-color: #D3D3D3; }
+ #xlkhwuszew .gt_last_grand_summary_row_top { border-bottom-style: double; border-bottom-width: 6px; border-bottom-color: #D3D3D3; }
+ #xlkhwuszew .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #xlkhwuszew .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
+ #xlkhwuszew .gt_left { text-align: left; }
+ #xlkhwuszew .gt_center { text-align: center; }
+ #xlkhwuszew .gt_right { text-align: right; font-variant-numeric: tabular-nums; }
+ #xlkhwuszew .gt_font_normal { font-weight: normal; }
+ #xlkhwuszew .gt_font_bold { font-weight: bold; }
+ #xlkhwuszew .gt_font_italic { font-style: italic; }
+ #xlkhwuszew .gt_super { font-size: 65%; }
+ #xlkhwuszew .gt_footnotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #xlkhwuszew .gt_footnote { margin: 0px; font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; }
+ #xlkhwuszew .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #xlkhwuszew .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
+ #xlkhwuszew .gt_footnote_marks { font-size: 75%; vertical-align: 0.4em; position: initial; }
+ #xlkhwuszew .gt_asterisk { font-size: 100%; vertical-align: 0; }
  
 </style>
 
@@ -738,67 +738,67 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 </thead>
 <tbody class="gt_table_body">
 <tr class="odd">
-<td class="gt_row gt_left" headers="الفئة">1.A.2.g.viii</td>
+<td class="gt_row gt_left" headers="الفئة">‎1.A.2.g.viii‎</td>
 <td class="gt_row gt_right" headers="الانبعاثات">941.8</td>
 <td class="gt_row gt_right" headers="المنقول-بين-الأنشطة">853.2</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="الفئة">2.F.1.a</td>
+<td class="gt_row gt_left" headers="الفئة">‎2.F.1.a‎</td>
 <td class="gt_row gt_right" headers="الانبعاثات">862.8</td>
 <td class="gt_row gt_right" headers="المنقول-بين-الأنشطة">840.8</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="الفئة">1.B.2.b.iv</td>
+<td class="gt_row gt_left" headers="الفئة">‎1.B.2.b.iv‎</td>
 <td class="gt_row gt_right" headers="الانبعاثات">495.3</td>
 <td class="gt_row gt_right" headers="المنقول-بين-الأنشطة">495.3</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="الفئة">1.A.3.b.iii</td>
+<td class="gt_row gt_left" headers="الفئة">‎1.A.3.b.iii‎</td>
 <td class="gt_row gt_right" headers="الانبعاثات">1,349.4</td>
 <td class="gt_row gt_right" headers="المنقول-بين-الأنشطة">464.5</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="الفئة">1.A.4.a.i</td>
+<td class="gt_row gt_left" headers="الفئة">‎1.A.4.a.i‎</td>
 <td class="gt_row gt_right" headers="الانبعاثات">765.3</td>
 <td class="gt_row gt_right" headers="المنقول-بين-الأنشطة">387.5</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="الفئة">5.D.2</td>
+<td class="gt_row gt_left" headers="الفئة">‎5.D.2‎</td>
 <td class="gt_row gt_right" headers="الانبعاثات">95.4</td>
 <td class="gt_row gt_right" headers="المنقول-بين-الأنشطة">95.4</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="الفئة">2.D.3.a</td>
+<td class="gt_row gt_left" headers="الفئة">‎2.D.3.a‎</td>
 <td class="gt_row gt_right" headers="الانبعاثات">82.7</td>
 <td class="gt_row gt_right" headers="المنقول-بين-الأنشطة">69.4</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="الفئة">5.C.2.b.i</td>
+<td class="gt_row gt_left" headers="الفئة">‎5.C.2.b.i‎</td>
 <td class="gt_row gt_right" headers="الانبعاثات">50.6</td>
 <td class="gt_row gt_right" headers="المنقول-بين-الأنشطة">50.6</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="الفئة">1.A.3.b.i</td>
+<td class="gt_row gt_left" headers="الفئة">‎1.A.3.b.i‎</td>
 <td class="gt_row gt_right" headers="الانبعاثات">4,271.8</td>
 <td class="gt_row gt_right" headers="المنقول-بين-الأنشطة">45.8</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="الفئة">2.D.1</td>
+<td class="gt_row gt_left" headers="الفئة">‎2.D.1‎</td>
 <td class="gt_row gt_right" headers="الانبعاثات">23.9</td>
 <td class="gt_row gt_right" headers="المنقول-بين-الأنشطة">23.6</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="الفئة">1.A.3.b.ii</td>
+<td class="gt_row gt_left" headers="الفئة">‎1.A.3.b.ii‎</td>
 <td class="gt_row gt_right" headers="الانبعاثات">1,884.7</td>
 <td class="gt_row gt_right" headers="المنقول-بين-الأنشطة">20.2</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="الفئة">5.C.2.b.ii</td>
+<td class="gt_row gt_left" headers="الفئة">‎5.C.2.b.ii‎</td>
 <td class="gt_row gt_right" headers="الانبعاثات">4.1</td>
 <td class="gt_row gt_right" headers="المنقول-بين-الأنشطة">4.1</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="الفئة">1.A.3.b.iv</td>
+<td class="gt_row gt_left" headers="الفئة">‎1.A.3.b.iv‎</td>
 <td class="gt_row gt_right" headers="الانبعاثات">8.0</td>
 <td class="gt_row gt_right" headers="المنقول-بين-الأنشطة">0.1</td>
 </tr>
@@ -820,7 +820,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 </section>
 <section id="اختبار-متقاطع-انطلاقا-من-الطاقة" class="level1" data-number="4">
 <h1 data-number="4"><span class="header-section-number">4</span> اختبار متقاطع انطلاقًا من الطاقة</h1>
-<p>تُعدّ الحسابات وفق مقاربة «الجرد أولًا». وتتيح حسابات الطاقة الطريق المعاكس: الوقود الأحفوري الذي يحرقه كل نشاط، مضروبًا في معامل انبعاث، يعطي ثاني أكسيد الكربون الناتج عن احتراقه <span class="citation" data-cites="eurostat2015aea">(<a href="#ref-eurostat2015aea" role="doc-biblioref">Eurostat, 2015b</a>، الفصل 4)</span>. ويأخذ البرنامج <a href="#script-26">26_energy_first_check.py</a> لكل نشاط استخدامه النهائي للغاز الطبيعي والمنتجات النفطية في حسابات الطاقة، ولفرع الكهرباء الوقودَ الذي تحوّله محطاته إلى كهرباء. أما الوقود المحوَّل في المصفاة أو المستعمل مادةً أولية كيميائية فلا يُحرق ولا يُحتسب. ويُضرب كل وقود في معامل ثاني أكسيد الكربون الضمني للجرد في السنة نفسها. وعلى مجموع الأنشطة، يبقى مجموع «الطاقة أولًا» في حدود 1.8% من ثاني أكسيد الكربون الناتج عن الاحتراق في الحسابات في كل سنة.</p>
+<p>تُعدّ الحسابات وفق مقاربة «الجرد أولًا». وتتيح حسابات الطاقة الطريق المعاكس: الوقود الأحفوري الذي يحرقه كل نشاط، مضروبًا في معامل انبعاث، يعطي ثاني أكسيد الكربون الناتج عن احتراقه <span class="citation" data-cites="eurostat2015aea">(<a href="#ref-eurostat2015aea" role="doc-biblioref">Eurostat, 2015b</a>، الفصل 4)</span>. ويأخذ البرنامج <a href="#script-26">‎26_energy_first_check.py‎</a> لكل نشاط استخدامه النهائي للغاز الطبيعي والمنتجات النفطية في حسابات الطاقة، ولفرع الكهرباء الوقودَ الذي تحوّله محطاته إلى كهرباء. أما الوقود المحوَّل في المصفاة أو المستعمل مادةً أولية كيميائية فلا يُحرق ولا يُحتسب. ويُضرب كل وقود في معامل ثاني أكسيد الكربون الضمني للجرد في السنة نفسها. وعلى مجموع الأنشطة، يبقى مجموع «الطاقة أولًا» في حدود 1.8% من ثاني أكسيد الكربون الناتج عن الاحتراق في الحسابات في كل سنة.</p>
 <div id="cell-fig-energy-first" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div id="fig-energy-first" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -851,12 +851,12 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <section id="annex-scripts" class="level1 unnumbered">
 <h1 class="unnumbered">الملحق الأول. البرامج وجداول المطابقة</h1>
 <section id="script-25" class="level2 unnumbered unlisted">
-<h2 class="unnumbered unlisted anchored" data-anchor-id="script-25">25_alternative_allocation.py</h2>
+<h2 class="unnumbered unlisted anchored" data-anchor-id="script-25">‎25_alternative_allocation.py‎</h2>
 <p><a href="https://github.com/renatovargas/tun-pefa-aea/blob/main/scripts/aea/25_alternative_allocation.py">عرض على GitHub</a></p>
 <p>يبني هذا البرنامج مصفوفة الإنتاج القطرية من جداول الموارد والاستخدامات، ويطبق قواعد <code>crt_allocation_rules.csv</code> على كل رمز من رموز الأداة، ويحسب معاملات كل سنة مع الأسر حسب الغرض، ويقارن رموز مراجعة وثيقة الجرد الوطني (<code>nid_code_review.csv</code>) بجداول CRT، ويوزع الجرد بالطبقة الصريحة لأداة I2A وبالأداة نفسها، ويقارن النتيجة بالحسابات الرئيسية.</p>
 </section>
 <section id="script-26" class="level2 unnumbered unlisted">
-<h2 class="unnumbered unlisted anchored" data-anchor-id="script-26">26_energy_first_check.py</h2>
+<h2 class="unnumbered unlisted anchored" data-anchor-id="script-26">‎26_energy_first_check.py‎</h2>
 <p><a href="https://github.com/renatovargas/tun-pefa-aea/blob/main/scripts/aea/26_energy_first_check.py">عرض على GitHub</a></p>
 <p>يضرب هذا البرنامج الوقود الأحفوري الذي يحرقه كل نشاط في حسابات الطاقة في معاملات ثاني أكسيد الكربون الضمنية للجرد، ويقارن النتيجة بثاني أكسيد الكربون الناتج عن الاحتراق الذي تسنده كل طريقة.</p>
 </section>
@@ -875,67 +875,67 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 </figcaption>
 <div aria-describedby="tbl-rules-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output cell-output-display" data-execution_count="6">
-<div id="ykpvxgiakp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="vxahjqcvka" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 <style>
-#ykpvxgiakp table {
+#vxahjqcvka table {
           font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', 'Fira Sans', 'Droid Sans', Arial, sans-serif;
           -webkit-font-smoothing: antialiased;
           -moz-osx-font-smoothing: grayscale;
         }
 
-#ykpvxgiakp thead, #ykpvxgiakp tbody, #ykpvxgiakp tfoot, #ykpvxgiakp tr, #ykpvxgiakp td, #ykpvxgiakp th { border-style: none; }
-#ykpvxgiakp tr { background-color: transparent; }
-#ykpvxgiakp p { margin: 0; padding: 0; }
- #ykpvxgiakp .gt_table { display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 11px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #204B92; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; }
- #ykpvxgiakp .gt_caption { padding-top: 4px; padding-bottom: 4px; }
- #ykpvxgiakp .gt_title { color: #333333; font-size: 13px; font-weight: initial; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; border-bottom-color: #FFFFFF; border-bottom-width: 0; }
- #ykpvxgiakp .gt_subtitle { color: #333333; font-size: 85%; font-weight: initial; padding-top: 3px; padding-bottom: 5px; padding-left: 5px; padding-right: 5px; border-top-color: #FFFFFF; border-top-width: 0; }
- #ykpvxgiakp .gt_heading { background-color: #FFFFFF; text-align: center; border-bottom-color: #FFFFFF; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
- #ykpvxgiakp .gt_bottom_border { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
- #ykpvxgiakp .gt_col_headings { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #204B92; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
- #ykpvxgiakp .gt_col_heading { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: bottom; padding-top: 5px; padding-bottom: 6px; padding-left: 5px; padding-right: 5px; overflow-x: hidden; }
- #ykpvxgiakp .gt_column_spanner_outer { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; padding-top: 0; padding-bottom: 0; padding-left: 4px; padding-right: 4px; }
- #ykpvxgiakp .gt_column_spanner_outer:first-child { padding-left: 0; }
- #ykpvxgiakp .gt_column_spanner_outer:last-child { padding-right: 0; }
- #ykpvxgiakp .gt_column_spanner { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #204B92; vertical-align: bottom; padding-top: 5px; padding-bottom: 5px; overflow-x: hidden; display: inline-block; width: 100%; }
- #ykpvxgiakp .gt_spanner_row { border-bottom-style: hidden; }
- #ykpvxgiakp .gt_group_heading { padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; text-align: left; }
- #ykpvxgiakp .gt_empty_group_heading { padding: 0.5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; vertical-align: middle; }
- #ykpvxgiakp .gt_from_md> :first-child { margin-top: 0; }
- #ykpvxgiakp .gt_from_md> :last-child { margin-bottom: 0; }
- #ykpvxgiakp .gt_row { padding-top: 3px; padding-bottom: 3px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #e6e6e6; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; }
- #ykpvxgiakp .gt_stub { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; }
- #ykpvxgiakp .gt_indent_1 { text-indent: 5px; }
- #ykpvxgiakp .gt_indent_2 { text-indent: calc(5px * 2); }
- #ykpvxgiakp .gt_indent_3 { text-indent: calc(5px * 3); }
- #ykpvxgiakp .gt_indent_4 { text-indent: calc(5px * 4); }
- #ykpvxgiakp .gt_indent_5 { text-indent: calc(5px * 5); }
- #ykpvxgiakp .gt_stub_row_group { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; vertical-align: top; }
- #ykpvxgiakp .gt_row_group_first td { border-top-width: 2px; }
- #ykpvxgiakp .gt_row_group_first th { border-top-width: 2px; }
- #ykpvxgiakp .gt_striped { color: #333333; background-color: #F4F4F4; }
- #ykpvxgiakp .gt_table_body { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
- #ykpvxgiakp .gt_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
- #ykpvxgiakp .gt_first_summary_row { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; }
- #ykpvxgiakp .gt_last_summary_row_top { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
- #ykpvxgiakp .gt_grand_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
- #ykpvxgiakp .gt_first_grand_summary_row_bottom { border-top-style: double; border-top-width: 6px; border-top-color: #D3D3D3; }
- #ykpvxgiakp .gt_last_grand_summary_row_top { border-bottom-style: double; border-bottom-width: 6px; border-bottom-color: #D3D3D3; }
- #ykpvxgiakp .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
- #ykpvxgiakp .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
- #ykpvxgiakp .gt_left { text-align: left; }
- #ykpvxgiakp .gt_center { text-align: center; }
- #ykpvxgiakp .gt_right { text-align: right; font-variant-numeric: tabular-nums; }
- #ykpvxgiakp .gt_font_normal { font-weight: normal; }
- #ykpvxgiakp .gt_font_bold { font-weight: bold; }
- #ykpvxgiakp .gt_font_italic { font-style: italic; }
- #ykpvxgiakp .gt_super { font-size: 65%; }
- #ykpvxgiakp .gt_footnotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
- #ykpvxgiakp .gt_footnote { margin: 0px; font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; }
- #ykpvxgiakp .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
- #ykpvxgiakp .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
- #ykpvxgiakp .gt_footnote_marks { font-size: 75%; vertical-align: 0.4em; position: initial; }
- #ykpvxgiakp .gt_asterisk { font-size: 100%; vertical-align: 0; }
+#vxahjqcvka thead, #vxahjqcvka tbody, #vxahjqcvka tfoot, #vxahjqcvka tr, #vxahjqcvka td, #vxahjqcvka th { border-style: none; }
+#vxahjqcvka tr { background-color: transparent; }
+#vxahjqcvka p { margin: 0; padding: 0; }
+ #vxahjqcvka .gt_table { display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 11px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #204B92; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; }
+ #vxahjqcvka .gt_caption { padding-top: 4px; padding-bottom: 4px; }
+ #vxahjqcvka .gt_title { color: #333333; font-size: 13px; font-weight: initial; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; border-bottom-color: #FFFFFF; border-bottom-width: 0; }
+ #vxahjqcvka .gt_subtitle { color: #333333; font-size: 85%; font-weight: initial; padding-top: 3px; padding-bottom: 5px; padding-left: 5px; padding-right: 5px; border-top-color: #FFFFFF; border-top-width: 0; }
+ #vxahjqcvka .gt_heading { background-color: #FFFFFF; text-align: center; border-bottom-color: #FFFFFF; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
+ #vxahjqcvka .gt_bottom_border { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #vxahjqcvka .gt_col_headings { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #204B92; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
+ #vxahjqcvka .gt_col_heading { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: bottom; padding-top: 5px; padding-bottom: 6px; padding-left: 5px; padding-right: 5px; overflow-x: hidden; }
+ #vxahjqcvka .gt_column_spanner_outer { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; padding-top: 0; padding-bottom: 0; padding-left: 4px; padding-right: 4px; }
+ #vxahjqcvka .gt_column_spanner_outer:first-child { padding-left: 0; }
+ #vxahjqcvka .gt_column_spanner_outer:last-child { padding-right: 0; }
+ #vxahjqcvka .gt_column_spanner { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #204B92; vertical-align: bottom; padding-top: 5px; padding-bottom: 5px; overflow-x: hidden; display: inline-block; width: 100%; }
+ #vxahjqcvka .gt_spanner_row { border-bottom-style: hidden; }
+ #vxahjqcvka .gt_group_heading { padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; text-align: left; }
+ #vxahjqcvka .gt_empty_group_heading { padding: 0.5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; vertical-align: middle; }
+ #vxahjqcvka .gt_from_md> :first-child { margin-top: 0; }
+ #vxahjqcvka .gt_from_md> :last-child { margin-bottom: 0; }
+ #vxahjqcvka .gt_row { padding-top: 3px; padding-bottom: 3px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #e6e6e6; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; }
+ #vxahjqcvka .gt_stub { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; }
+ #vxahjqcvka .gt_indent_1 { text-indent: 5px; }
+ #vxahjqcvka .gt_indent_2 { text-indent: calc(5px * 2); }
+ #vxahjqcvka .gt_indent_3 { text-indent: calc(5px * 3); }
+ #vxahjqcvka .gt_indent_4 { text-indent: calc(5px * 4); }
+ #vxahjqcvka .gt_indent_5 { text-indent: calc(5px * 5); }
+ #vxahjqcvka .gt_stub_row_group { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; vertical-align: top; }
+ #vxahjqcvka .gt_row_group_first td { border-top-width: 2px; }
+ #vxahjqcvka .gt_row_group_first th { border-top-width: 2px; }
+ #vxahjqcvka .gt_striped { color: #333333; background-color: #F4F4F4; }
+ #vxahjqcvka .gt_table_body { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #vxahjqcvka .gt_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
+ #vxahjqcvka .gt_first_summary_row { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; }
+ #vxahjqcvka .gt_last_summary_row_top { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #vxahjqcvka .gt_grand_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
+ #vxahjqcvka .gt_first_grand_summary_row_bottom { border-top-style: double; border-top-width: 6px; border-top-color: #D3D3D3; }
+ #vxahjqcvka .gt_last_grand_summary_row_top { border-bottom-style: double; border-bottom-width: 6px; border-bottom-color: #D3D3D3; }
+ #vxahjqcvka .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #vxahjqcvka .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
+ #vxahjqcvka .gt_left { text-align: left; }
+ #vxahjqcvka .gt_center { text-align: center; }
+ #vxahjqcvka .gt_right { text-align: right; font-variant-numeric: tabular-nums; }
+ #vxahjqcvka .gt_font_normal { font-weight: normal; }
+ #vxahjqcvka .gt_font_bold { font-weight: bold; }
+ #vxahjqcvka .gt_font_italic { font-style: italic; }
+ #vxahjqcvka .gt_super { font-size: 65%; }
+ #vxahjqcvka .gt_footnotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #vxahjqcvka .gt_footnote { margin: 0px; font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; }
+ #vxahjqcvka .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #vxahjqcvka .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
+ #vxahjqcvka .gt_footnote_marks { font-size: 75%; vertical-align: 0.4em; position: initial; }
+ #vxahjqcvka .gt_asterisk { font-size: 100%; vertical-align: 0; }
  
 </style>
 
@@ -952,7 +952,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 </thead>
 <tbody class="gt_table_body">
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.A.1.a</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.A.1.a‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">35</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -960,7 +960,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Public electricity generation by STEG; output of electricity and gas.</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.A.1.b</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.A.1.b‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">19</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -968,15 +968,15 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Single refinery at Bizerte (STIR); output of refined petroleum products.</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.A.1.c</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.A.1.c‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">06</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
 <td class="gt_row gt_left" headers="الثقة">عالية</td>
-<td class="gt_row gt_left" headers="السبب">Reported as 1.A.1.c.i, but the NID describes field fuel use, self-generation and gas treatment in oil and gas extraction. The NID takes priority over the Eurostat reading (refining and coke ovens).</td>
+<td class="gt_row gt_left" headers="السبب">Reported as ‎1.A.1.c.i‎, but the NID describes field fuel use, self-generation and gas treatment in oil and gas extraction. The NID takes priority over the Eurostat reading (refining and coke ovens).</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.A.2.a</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.A.2.a‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">24</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -984,7 +984,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Iron and steel (El Fouledh), within the mechanical and electrical industries.</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.A.2.b</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.A.2.b‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">24</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -992,7 +992,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Non-ferrous metals, within the mechanical and electrical industries.</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.A.2.c</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.A.2.c‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">20</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1000,7 +1000,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Chemical industry.</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.A.2.d</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.A.2.d‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">16</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1008,7 +1008,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Paper and printing, within the miscellaneous industries.</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.A.2.e</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.A.2.e‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">10</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1016,7 +1016,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Food, beverages and tobacco.</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.A.2.f</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.A.2.f‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">23</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1024,7 +1024,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Non-metallic minerals.</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.A.2.g.i</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.A.2.g.i‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">24</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1032,7 +1032,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Manufacture of machinery.</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.A.2.g.ii</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.A.2.g.ii‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">24</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1040,15 +1040,15 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Manufacture of transport equipment.</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.A.2.g.iii</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.A.2.g.iii‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">07</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
 <td class="gt_row gt_left" headers="الثقة">عالية</td>
-<td class="gt_row gt_left" headers="السبب">Mining other than hydrocarbons (1.A.2.i in the NID text).</td>
+<td class="gt_row gt_left" headers="السبب">Mining other than hydrocarbons (‎1.A.2.i‎ in the NID text).</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.A.2.g.iv</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.A.2.g.iv‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">16</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1056,7 +1056,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Wood, within the miscellaneous industries.</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.A.2.g.v</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.A.2.g.v‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">41</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1064,15 +1064,15 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Construction.</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.A.2.g.vi</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.A.2.g.vi‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">13</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
 <td class="gt_row gt_left" headers="الثقة">عالية</td>
-<td class="gt_row gt_left" headers="السبب">Textiles and leather (1.A.2.l in the NID text).</td>
+<td class="gt_row gt_left" headers="السبب">Textiles and leather (‎1.A.2.l‎ in the NID text).</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.A.2.g.vii</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.A.2.g.vii‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">41</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1080,7 +1080,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Off-road machinery in industry and construction; construction is the main user.</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.A.2.g.viii</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.A.2.g.viii‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">07; 10; 13; 16; 20; 23; 24; 41</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1088,15 +1088,15 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">The NID keeps here the petroleum products that cannot be split by branch, so all mining, manufacturing (except refining) and construction share it by output.</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.A.3.a</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.A.3.a‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">49</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
 <td class="gt_row gt_left" headers="الثقة">عالية</td>
-<td class="gt_row gt_left" headers="السبب">Domestic aviation; international flights are memo items (1.D.1.a).</td>
+<td class="gt_row gt_left" headers="السبب">Domestic aviation; international flights are memo items (‎1.D.1.a‎).</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.A.3.b</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.A.3.b‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">ic</td>
 <td class="gt_row gt_left" headers="المنتجات">19</td>
 <td class="gt_row gt_left" headers="الأسر">HH07</td>
@@ -1104,7 +1104,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Road transport: intermediate consumption of refined petroleum products by every industry, and household consumption of the same products for transport (HH07), share one denominator.</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.A.3.b.iii</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.A.3.b.iii‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">ic</td>
 <td class="gt_row gt_left" headers="المنتجات">19</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1112,7 +1112,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Heavy-duty trucks and buses belong mainly to businesses, so households are excluded.</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.A.3.c</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.A.3.c‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">49</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1120,23 +1120,23 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Railways (diesel only).</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.A.3.d</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.A.3.d‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">49</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
 <td class="gt_row gt_left" headers="الثقة">عالية</td>
-<td class="gt_row gt_left" headers="السبب">Domestic navigation; in Tunisia, all navigation fuel is international bunkers (1.D.1.b).</td>
+<td class="gt_row gt_left" headers="السبب">Domestic navigation; in Tunisia, all navigation fuel is international bunkers (‎1.D.1.b‎).</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.A.3.e</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.A.3.e‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">49</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
 <td class="gt_row gt_left" headers="الثقة">عالية</td>
-<td class="gt_row gt_left" headers="السبب">Compressor stations of gas pipelines (1.A.3.e.i).</td>
+<td class="gt_row gt_left" headers="السبب">Compressor stations of gas pipelines (‎1.A.3.e.i‎).</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.A.4.a</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.A.4.a‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">36; 45; 55; 60; 64; 77; 84; 85; 86; 94</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1144,7 +1144,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Commercial and institutional combustion, shared by the output of the service industries; households are not added.</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.A.4.b</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.A.4.b‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">household</td>
 <td class="gt_row gt_left" headers="المنتجات"></td>
 <td class="gt_row gt_left" headers="الأسر">HH04</td>
@@ -1152,7 +1152,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Residential combustion, by households for heating and cooking (HH04).</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.A.4.c</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.A.4.c‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">01</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1160,7 +1160,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Agriculture, forestry and fishing (stationary, off-road, fishing).</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.A.5</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.A.5‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">84</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1168,7 +1168,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Other unspecified, mainly military.</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.B.1.a</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.B.1.a‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">07</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1176,7 +1176,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Coal mining.</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.B.1.b</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.B.1.b‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">01</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1184,7 +1184,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Charcoal production, by forestry as in the energy accounts.</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.B.1.c</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.B.1.c‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">07</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1192,7 +1192,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Other emissions from solid fuels.</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.B.2.a</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.B.2.a‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">06</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1200,7 +1200,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Oil exploration and production (DGH field data).</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.B.2.a.iii</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.B.2.a.iii‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">49</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1208,7 +1208,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Crude oil transport by pipeline.</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.B.2.a.iv</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.B.2.a.iv‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">19</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1216,7 +1216,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Refining and storage (STIR).</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.B.2.a.v</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.B.2.a.v‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">45</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1224,7 +1224,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Distribution of oil products.</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.B.2.b</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.B.2.b‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">06</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1232,7 +1232,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Natural gas production and processing (DGH).</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.B.2.b.iv</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.B.2.b.iv‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">49</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1240,7 +1240,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Transmission and storage, run by the pipeline operator SOTUGAT: transport via pipeline, not the electricity and gas industry.</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.B.2.b.v</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.B.2.b.v‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">35</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1248,7 +1248,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Distribution of natural gas by STEG.</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.B.2.c</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.B.2.c‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">06</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1256,7 +1256,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Venting and flaring in oil and gas fields.</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.B.2.d</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.B.2.d‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">06</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1264,7 +1264,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Other fugitive emissions from energy production.</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">1.C</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎1.C‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">06</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1272,7 +1272,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">CO2 transport and storage (not occurring).</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">2.A</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎2.A‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">23</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1280,7 +1280,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Cement, lime, glass and ceramics.</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">2.B</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎2.B‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">20</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1288,7 +1288,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Nitric and sulfuric acid of the single chemical group.</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">2.C</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎2.C‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">24</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1296,7 +1296,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Iron and steel (El Fouledh).</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">2.D</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎2.D‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">ic</td>
 <td class="gt_row gt_left" headers="المنتجات">19</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1304,7 +1304,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Lubricants and paraffin wax are used by every industry that buys petroleum products; households are not added without evidence.</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">2.D.3</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎2.D.3‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">ic</td>
 <td class="gt_row gt_left" headers="المنتجات">20</td>
 <td class="gt_row gt_left" headers="الأسر">HH-NS</td>
@@ -1312,7 +1312,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Solvents: 54 imported chemical products with unknown end uses, shared by intermediate and household consumption of chemical products.</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">2.D.3.b</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎2.D.3.b‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">41</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1320,7 +1320,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Road paving with asphalt (data of the energy authority).</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">2.D.3.c</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎2.D.3.c‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">41</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1328,7 +1328,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Asphalt roofing (CETEC data).</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">2.E</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎2.E‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">24</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1336,7 +1336,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Electronics industry.</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">2.F</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎2.F‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">16</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1344,15 +1344,15 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Other uses of substitutes for ozone-depleting substances.</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">2.F.1.a</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎2.F.1.a‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">ic</td>
 <td class="gt_row gt_left" headers="المنتجات">35</td>
 <td class="gt_row gt_left" headers="الأسر">HH04</td>
 <td class="gt_row gt_left" headers="الثقة">ضعيفة</td>
-<td class="gt_row gt_left" headers="السبب">The inventory reports all HFCs under 2.F.1.a because end uses are unknown. Equipment that runs on electricity holds them, so the electricity bought by industries and households is the proxy.</td>
+<td class="gt_row gt_left" headers="السبب">The inventory reports all HFCs under ‎2.F.1.a‎ because end uses are unknown. Equipment that runs on electricity holds them, so the electricity bought by industries and households is the proxy.</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">2.F.1.b</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎2.F.1.b‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">household</td>
 <td class="gt_row gt_left" headers="المنتجات"></td>
 <td class="gt_row gt_left" headers="الأسر">HH04</td>
@@ -1360,7 +1360,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Domestic refrigeration.</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">2.F.1.c</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎2.F.1.c‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">10</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1368,7 +1368,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Industrial refrigeration, mainly food industry.</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">2.F.1.d</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎2.F.1.d‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">49</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1376,7 +1376,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Transport refrigeration.</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">2.F.1.e</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎2.F.1.e‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">ic</td>
 <td class="gt_row gt_left" headers="المنتجات">19</td>
 <td class="gt_row gt_left" headers="الأسر">HH07</td>
@@ -1384,7 +1384,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Mobile air conditioning, shared like road transport.</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">2.F.1.f</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎2.F.1.f‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">36; 45; 55; 60; 64; 77; 84; 85; 86; 94</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1392,7 +1392,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Stationary air conditioning, shared like commercial combustion.</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">2.F.2</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎2.F.2‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">16</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1400,7 +1400,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Foam blowing agents.</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">2.F.3</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎2.F.3‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">84</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1408,7 +1408,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Fire protection.</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">2.F.4</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎2.F.4‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">household</td>
 <td class="gt_row gt_left" headers="المنتجات"></td>
 <td class="gt_row gt_left" headers="الأسر">HH-NS</td>
@@ -1416,7 +1416,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Aerosols.</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">2.G.1</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎2.G.1‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">35</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1424,7 +1424,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">SF6 in electrical equipment of STEG.</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">2.G.2</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎2.G.2‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">16</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1432,7 +1432,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Other uses of SF6 and PFCs.</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">2.G.3</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎2.G.3‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">86</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1440,7 +1440,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">N2O from product uses, mainly medical.</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">2.G.4</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎2.G.4‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">16</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1448,7 +1448,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Other product manufacture and use.</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">2.H</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎2.H‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">16</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1456,7 +1456,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Other industrial processes.</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">2.H.2</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎2.H.2‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">10</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1488,7 +1488,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Landfills, composting, incineration and municipal wastewater, run by ANGed, ONAS and waste operators.</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="بادئة-CRT">5.C.2</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎5.C.2‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">household</td>
 <td class="gt_row gt_left" headers="المنتجات"></td>
 <td class="gt_row gt_left" headers="الأسر">HH-NS</td>
@@ -1496,7 +1496,7 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Open burning of waste, by rural households according to the NID; households are the direct emitters.</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">5.D.2</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎5.D.2‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">10; 13; 16; 19; 20</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
@@ -1512,12 +1512,12 @@ AF_{a,c} = \frac{V_{a,c}}{\sum_{i} V_{i,c} + V_{HH,c}}, \qquad \sum_{a} AF_{a,c}
 <td class="gt_row gt_left" headers="السبب">Other sources (not occurring).</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="بادئة-CRT">5.D.3</td>
+<td class="gt_row gt_left" headers="بادئة-CRT">‎5.D.3‎</td>
 <td class="gt_row gt_left" headers="المحر-ك">output</td>
 <td class="gt_row gt_left" headers="المنتجات">36</td>
 <td class="gt_row gt_left" headers="الأسر"></td>
 <td class="gt_row gt_left" headers="الثقة">متوسطة</td>
-<td class="gt_row gt_left" headers="السبب">Other wastewater: sludge storage at treatment plants, a national sub-category kept with water and waste (no olive-mill wastewater is reported under 5.E).</td>
+<td class="gt_row gt_left" headers="السبب">Other wastewater: sludge storage at treatment plants, a national sub-category kept with water and waste (no olive-mill wastewater is reported under ‎5.E‎).</td>
 </tr>
 </tbody>
 </table>

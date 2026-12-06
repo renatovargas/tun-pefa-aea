@@ -10,6 +10,17 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 export QUARTO_CHROMIUM="${QUARTO_CHROMIUM:-$(command -v chromium || command -v google-chrome || true)}"
 export BROWSER_PATH="${BROWSER_PATH:-$QUARTO_CHROMIUM}"
+# Without a Quarto on the PATH, use the one bundled with Positron.
+if ! command -v quarto >/dev/null; then
+  for q in /usr/share/positron/resources/app/quarto/bin /usr/lib/positron/resources/app/quarto/bin \
+           /Applications/Positron.app/Contents/Resources/app/quarto/bin; do
+    if [ -x "$q/quarto" ]; then export PATH="$q:$PATH"; break; fi
+  done
+fi
+# Quarto's Deno would otherwise read Positron's package.json, next to the bundled Quarto,
+# and try to write a deno.lock in a read-only folder, which breaks the CSS inlining of
+# tables in the PDFs.
+export DENO_NO_PACKAGE_JSON=1
 
 uv run python scripts/check_translations.py || echo "Warning: translations are incomplete (see above)."
 uv run quarto render --profile en
