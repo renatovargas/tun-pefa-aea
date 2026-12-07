@@ -192,7 +192,7 @@ def legend_block(ws, lang: str, row: int) -> int:
     return row
 
 
-def guide_sheet(wb, lang: str, tabs: dict, title, intro, steps: dict) -> None:
+def guide_sheet(wb, lang: str, tabs: dict, title, intro, story, steps: dict) -> None:
     ws = wb.create_sheet(TX.pick(tabs["guide"], lang))
     ws.sheet_properties.tabColor = TAB_COLOURS["guide"]
     ws.column_dimensions["A"].width = 22
@@ -207,6 +207,16 @@ def guide_sheet(wb, lang: str, tabs: dict, title, intro, steps: dict) -> None:
         ws.cell(r, 1, TX.pick(line, lang)).font = Font(size=11)
         r += 1
     r += 1
+    # The reasoning behind the steps, one paragraph per line.
+    # Le raisonnement derrière les étapes, un paragraphe par ligne.
+    ws.cell(r, 1, TX.pick(TX.STORY_HEADING, lang)).font = Font(bold=True, size=12)
+    r += 1
+    for line in story:
+        c = ws.cell(r, 2, TX.pick(line, lang))
+        c.alignment = Alignment(wrap_text=True, vertical="top")
+        ws.row_dimensions[r].height = 15 * max(1, math.ceil(len(c.value) * 1.1 / 120))
+        r += 1
+    r += 1
     header(ws.cell(r, 1), TX.pick(("Tab", "Onglet", "الورقة"), lang))
     header(ws.cell(r, 2), TX.pick(("What it does", "Ce qu'il fait", "ما تقوم به"), lang))
     r += 1
@@ -216,6 +226,7 @@ def guide_sheet(wb, lang: str, tabs: dict, title, intro, steps: dict) -> None:
         a.hyperlink = f"#{q(TX.pick(tabs[key], lang))}!A1"
         b = ws.cell(r, 2, TX.pick(text, lang))
         b.alignment = Alignment(wrap_text=True, vertical="top")
+        ws.row_dimensions[r].height = 15 * max(1, math.ceil(len(b.value) * 1.1 / 120))
         for x in (a, b):
             x.border = BOX
         r += 1
@@ -227,6 +238,7 @@ def guide_sheet(wb, lang: str, tabs: dict, title, intro, steps: dict) -> None:
     for line in TX.COMMON_GUIDE:
         c = ws.cell(r, 2, "• " + TX.pick(line, lang))
         c.alignment = Alignment(wrap_text=True, vertical="top")
+        ws.row_dimensions[r].height = 15 * max(1, math.ceil(len(c.value) * 1.1 / 120))
         r += 1
 
 
@@ -389,7 +401,7 @@ def build_pefa(lang: str) -> Path:
 
     wb = openpyxl.Workbook()
     wb.remove(wb.active)
-    guide_sheet(wb, lang, TX.PEFA_TABS, TX.PEFA_TITLE, TX.PEFA_INTRO, TX.PEFA_STEPS)
+    guide_sheet(wb, lang, TX.PEFA_TABS, TX.PEFA_TITLE, TX.PEFA_INTRO, TX.PEFA_STORY, TX.PEFA_STEPS)
 
     # Tab 1: the balance as received.
     # Onglet 1 : le bilan tel que reçu.
@@ -1020,7 +1032,7 @@ def build_aea(lang: str) -> Path:
 
     wb = openpyxl.Workbook()
     wb.remove(wb.active)
-    guide_sheet(wb, lang, TX.AEA_TABS, TX.AEA_TITLE, TX.AEA_INTRO, TX.AEA_STEPS)
+    guide_sheet(wb, lang, TX.AEA_TABS, TX.AEA_TITLE, TX.AEA_INTRO, TX.AEA_STORY, TX.AEA_STEPS)
 
     # Tab 1: the Data sheet as received, with a column that reads its text values as numbers.
     # Onglet 1 : la feuille Data telle que reçue, avec une colonne qui lit ses valeurs texte comme nombres.
