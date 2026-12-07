@@ -15,9 +15,9 @@ Click inside the slides and use the arrow keys to move. Press `F` for full scree
 
 ## In this presentation
 
-- Products, flows and activities of the energy accounts
-- How each line of the balance finds its industry, and the two keys
-- The concordance matrix and what the converter does with it
+- Step 2, harmonise: products, flows and units, and the decisions that put the balance in the IEA template
+- Step 3, allocate: from technical sectors to industries, common matching decisions, and the road transport key worked by hand
+- Step 4, compile: the concordance matrix, conservation of energy in a power plant, and the scripts that do each step
 
 ## Related document
 

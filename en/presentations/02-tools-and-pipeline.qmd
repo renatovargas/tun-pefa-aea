@@ -15,6 +15,6 @@ Click inside the slides and use the arrow keys to move. Press `F` for full scree
 
 ## In this presentation
 
-- What the PEFA Converter and I2A take in and give back
-- Why the same logic was rewritten as an open pipeline
-- Two layers that must agree, checks at every step, and how to run it
+- What compiling an account involves, and where its decisions hide in a workbook
+- What the PEFA Converter and I2A fix, and what they leave to the country
+- Why the same logic was rewritten as an open pipeline: lookups with reasons, scripts and checks

@@ -15,6 +15,6 @@ Cliquez dans les diapositives et utilisez les flèches pour avancer. Appuyez sur
 
 ## Dans cette présentation
 
-- Ce que reçoivent et produisent le PEFA Converter et I2A
-- Pourquoi la même logique a été réécrite en pipeline ouvert
-- Deux couches qui doivent concorder, des contrôles à chaque étape, et comment l'exécuter
+- Ce qu'implique la compilation d'un compte, et où ses décisions se cachent dans un classeur
+- Ce que fixent le PEFA Converter et I2A, et ce qu'ils laissent au pays
+- Pourquoi la même logique a été réécrite en pipeline ouvert : tables avec leurs raisons, scripts et contrôles

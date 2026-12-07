@@ -15,9 +15,9 @@ Cliquez dans les diapositives et utilisez les flèches pour avancer. Appuyez sur
 
 ## Dans cette présentation
 
-- Comptes et inventaire : gaz, périmètre et fichiers
-- Des procédés émetteurs aux unités émettrices
-- La table des règles et les clés partagées avec les comptes de l'énergie
+- Comptes et inventaire : le compte des émissions sous forme de tableau, et les mêmes tonnes classées par unité émettrice
+- Lire et harmoniser l'inventaire : gaz, périmètre et potentiels de réchauffement
+- Étape 3, répartir : celui qui exploite la source, décisions courantes, et la règle du préfixe le plus long
 
 ## Document associé
 

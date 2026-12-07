@@ -33,17 +33,24 @@ gic = read("energy_balance").filter(pl.col("year") == LAST, pl.col("flow") == "G
 bunk = read("pefa_bunkers_check").filter(pl.col("year") == LAST)["balance_tj"].sum()
 top = industries.sort("end_use_energy", descending=True)
 c23 = ind.filter(pl.col("activity") == "23")["intensity_value_added"][0]
+chk = read("checks")
 ```
 
 ## Contenu de cette présentation {.theme-content}
 
-1. Territoire, résidence et passage entre les comptes et le bilan.
-2. Les contrôles que chaque compilation doit réussir.
-3. Les premiers résultats de `{python} FIRST` à `{python} LAST`, et leur diffusion.
+1. **Résidence** : du territoire du bilan aux résidents des comptes, et le passage entre les deux.
+2. **Contrôles** : les identités et les tests de vraisemblance que toute compilation doit passer.
+3. **Résultats** pour `{python} FIRST` à `{python} LAST`, et leur diffusion.
 
-# Résidence
+# Étape 5. Résidence {.theme-section}
 
-## Territoire et résidence
+À qui est cette énergie : au territoire, ou aux résidents ?
+
+## Territoire et résidence {.concept}
+
+::: {.roadmap}
+[1 · Lire les sources]{.done} [2 · Harmoniser]{.done} [3 · Répartir]{.done} [4 · Compiler]{.done} [5 · Résidence]{.now} [6 · Contrôler et publier]{}
+:::
 
 - Le bilan énergétique enregistre ce qui se passe **sur le territoire** ; les comptes enregistrent ce que font les **unités résidentes**, où qu'elles se trouvent [@eurostat2014pefa, § 41 à 48].
 - La différence tient surtout au **transport international** :
@@ -51,7 +58,11 @@ c23 = ind.filter(pl.col("activity") == "23")["intensity_value_added"][0]
   - le carburant acheté en Tunisie par les transporteurs étrangers appartient au bilan, pas aux comptes.
 - Le transport routier peut aussi franchir les frontières : camions étrangers, achats transfrontaliers.
 
-## Le tableau de passage
+::: {.why}
+La résidence garde les comptes de l'énergie cohérents avec la valeur ajoutée et la production, que les comptes nationaux mesurent pour les résidents.
+:::
+
+## Le tableau de passage {.concept}
 
 | | |
 |:--|:--|
@@ -84,14 +95,57 @@ charts.ndeu_vs_gic(figsize=(9, 3.6))
 
 En `{python} LAST` : `{python} pj(ind["net_domestic_energy_use"].sum())` PJ contre `{python} pj(gic)` PJ.
 
-## Pourquoi les deux diffèrent
+## Pourquoi les deux diffèrent {.concept}
 
 - L'utilisation intérieure nette additionne les résidus des résidents et l'énergie incorporée dans des produits comme le bitume [@eurostat2014pefa, § 103 à 106].
 - La consommation intérieure brute exclut les soutes internationales (`{python} pj(bunk)` PJ en `{python} LAST`).
 - En attendant des données de résidence, les comptes attribuent les soutes aux transporteurs résidents, comme l'outil par défaut.
 - Un passage complet demande le carburant acheté à l'étranger par les résidents et celui acheté en Tunisie par les non-résidents.
 
-# Contrôles
+## Sans données de résidence, que faut-il enregistrer ? {.decision}
+
+| Option | Effet sur les comptes |
+|:--|:--|
+| Écarter les soutes internationales | Oublie le carburant des transporteurs tunisiens acheté en Tunisie |
+| **Attribuer les soutes aux transporteurs résidents** (défaut de l'outil) | Inclut le carburant vendu ici aux transporteurs étrangers ; oublie celui acheté à l'étranger par les transporteurs tunisiens |
+| Estimer les deux à partir de données des transporteurs ou de l'OCDE | La réponse complète ; demande des données par transporteur |
+
+Il a été décidé de garder le défaut de l'outil pour les comptes de l'énergie : les deux erreurs vont en sens opposés, et les soutes du bilan concordent avec l'inventaire. Les comptes des émissions utilisent déjà les estimations de l'OCDE pour le transport aérien.
+
+## L'étape 5 dans le pipeline {.script}
+
+:::: {.columns}
+::: {.column width="42%"}
+::: {.script-card}
+::: {.script-name}
+scripts/pefa/12 and 14
+:::
+- **Lit** le bilan au format du modèle et les éléments pour mémoire 1.D.1 de l'inventaire.
+- **Fait** 12 compare les soutes des deux sources et vérifie que la feuille des éléments de passage de l'outil est vide ; 14 calcule l'utilisation intérieure nette d'énergie.
+- **Écrit** `bunkers_check.parquet`, indicateurs.
+- **Contrôle** soutes aériennes à moins de 1 % de l'inventaire.
+:::
+:::
+::: {.column width="58%"}
+```python
+# Net domestic energy use: residuals of residents
+# plus energy kept in products (Eurostat, para 103).
+aggregates = aggregates.with_columns(
+    net_domestic_energy_use=pl.col("residuals")
+        + pl.col("end_use_non_energy"))
+
+checks.add("aviation_bunkers_vs_inventory",
+    bunker_table.filter(pl.col("iea_flow")
+        == "International aviation bunkers")["gap_pct"]
+        .abs().max(), 1, "percent",
+    "Aviation bunkers in the balance against 1.D.1.a")
+```
+:::
+::::
+
+# Étape 6. Contrôler {.theme-section}
+
+Comment savoir que les comptes sont justes, et assez justes ?
 
 ## Trois sortes de contrôles {.theme-content}
 
@@ -99,13 +153,29 @@ En `{python} LAST` : `{python} pj(ind["net_domestic_energy_use"].sum())` PJ cont
 - **Concordance avec les outils** : la couche explicite reproduit les fonctions du FMI.
 - **Vraisemblance** : les comptes physiques ont un sens au regard des comptes en valeur.
 
-## Les ressources égalent les emplois
+## Les ressources égalent les emplois {.concept}
+
+::: {.roadmap}
+[1 · Lire les sources]{.done} [2 · Harmoniser]{.done} [3 · Répartir]{.done} [4 · Compiler]{.done} [5 · Résidence]{.done} [6 · Contrôler et publier]{.now}
+:::
 
 - Les ressources naturelles et les résidus s'équilibrent **exactement**, car le convertisseur écrit les deux côtés de chaque flux.
 - Les produits énergétiques s'équilibrent à `{python} num(check("14_check_pefa_and_indicators", "energy_products_balance")["value"], 1)` ktep près, l'arrondi et l'écart statistique du bilan publié.
 - La couche explicite reproduit l'outil à `{python} f"{read('pefa_tool_agreement')['max_gap_pj'].drop_nulls().max():.0e}"` PJ près.
 
-## Vraisemblance : les prix implicites
+## À quel point est-ce assez proche ? {.decision}
+
+```{python}
+t = chk.filter(pl.col("script").str.slice(0, 2).is_in(["01", "10", "13", "14"])).select(
+    pl.col("description").alias("Contrôle"), pl.col("value").map_elements(lambda x: f"{x:.2g}", return_dtype=pl.String).alias("Valeur"),
+    pl.col("tolerance").map_elements(lambda x: f"{x:g}", return_dtype=pl.String).alias("Tolérance"), pl.col("unit").alias("Unité"))
+gt(t.head(8))
+```
+
+- Chaque contrôle indique sa **tolérance** à côté de sa valeur. Quand la source est arrondie à 1 ktep, quelques ktep sont de l'arrondi ; quand le code écrit les deux côtés, la tolérance est proche de zéro.
+- Un contrôle au-dessus de sa tolérance **arrête** le traitement : un tableau faux n'est jamais écrit.
+
+## Vraisemblance : les prix implicites {.concept}
 
 - Pour chaque branche, on divise ses **achats d'énergie** dans le TRE (pétrole brut et gaz, produits raffinés, électricité et gaz) par son **utilisation d'énergie** dans les comptes.
 - Le résultat est un prix implicite en dinars par gigajoule.
@@ -125,7 +195,43 @@ charts.implied_prices(LAST, figsize=(9, 4.2))
 - Prix les plus élevés : les services, dont l'énergie est surtout de l'électricité.
 - Le raffinage et l'électricité sont exclus : leurs achats sont surtout des entrées de transformation.
 
-# Résultats
+## L'étape 6 dans le pipeline {.script}
+
+:::: {.columns}
+::: {.column width="42%"}
+::: {.script-card}
+::: {.script-name}
+scripts/common.py, class Checks
+:::
+- **Utilisé par** chaque script numéroté.
+- **Fait** enregistre la valeur, la tolérance et l'unité de chaque contrôle, et arrête le traitement si l'un échoue.
+- **Écrit** un CSV de contrôles par script dans `data/outputs/checks/`.
+- **Montré** dans les documents et dans ces diapositives.
+:::
+
+Les `{python} chk.height` contrôles passent dans l'exécution actuelle.
+:::
+::: {.column width="58%"}
+```python
+def add(self, name, value, tolerance, unit, description):
+    """Record a check that passes when |value| <= tolerance.
+    Stop the pipeline when it fails."""
+    passed = abs(value) <= tolerance
+    self.rows.append({"script": self.script, "check": name,
+                      "value": value, "tolerance": tolerance,
+                      "unit": unit, "passed": passed,
+                      "description": description})
+    if not passed:
+        self.save()
+        raise AssertionError(
+            f"{self.script}: check '{name}' failed")
+```
+:::
+::::
+
+# Résultats {.theme-section}
+
+Que disent les comptes de l'énergie sur la Tunisie ?
 
 ## Chiffres clés de `{python} LAST` {.theme-content}
 

@@ -236,3 +236,34 @@ def lookup(name: str) -> pl.DataFrame:
 def check(script: str, name: str) -> dict:
     """One row of the checks table as a dictionary."""
     return read("checks").filter(pl.col("script") == script, pl.col("check") == name).row(0, named=True)
+
+
+def excel(rows: list[list], formula: str, hit: tuple[int, int] | None = None, cell: str = "", total: list | None = None):
+    """A spreadsheet mock-up for slides: column letters, row numbers, a formula bar.
+
+    rows: the first row holds the headers; other cells are text or numbers already formatted.
+    hit: (row, column) of the highlighted cell, counted from 0 in rows; cell: its address (D5).
+    Une maquette de tableur pour les diapositives : lettres de colonnes, numéros de lignes et
+    barre de formule ; la cellule mise en évidence est celle dont la formule est affichée.
+    """
+    from html import escape
+    from IPython.display import HTML
+
+    width = len(rows[0])
+    letters = "".join(f"<th>{chr(65 + j)}</th>" for j in range(width))
+    body = []
+    for i, row in enumerate(rows + ([total] if total else [])):
+        cells = []
+        for j, value in enumerate(row):
+            classes = []
+            if i == 0:
+                classes.append("hd")
+            elif isinstance(value, str) and not any(ch.isdigit() for ch in value[:1]) and j == 0:
+                classes.append("text")
+            if hit == (i, j):
+                classes.append("hit")
+            cells.append(f'<td class="{" ".join(classes)}">{escape(str(value))}</td>')
+        kind = ' class="total"' if total and i == len(rows) else ""
+        body.append(f"<tr{kind}><th>{i + 1}</th>{''.join(cells)}</tr>")
+    bar = f'<div class="fx"><b>{escape(cell)}</b>fx&nbsp;&nbsp;{escape(formula)}</div>'
+    return HTML(f'<div class="excel">{bar}<table><tr><th></th>{letters}</tr>{"".join(body)}</table></div>')

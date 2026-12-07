@@ -35,6 +35,72 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
     /* CSS for citations */
     div.csl-bib-body { }
     div.csl-entry {
@@ -56,7 +122,7 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-25ef1c95f2d01d0720450c85343e7e14.css">
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-7838209868fe4ae8690cd88677d03fe6.css">
   <link href="../../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -177,15 +243,16 @@ Achille Pegoue
 <section id="محتوى-هذا-العرض" class="slide level2 theme-content">
 <h2>محتوى هذا العرض</h2>
 <ol type="1">
-<li>لماذا تحتاج إحصاءات الطاقة والانبعاثات إلى حسابات.</li>
+<li>لماذا تحتاج إحصاءات الطاقة والانبعاثات إلى حسابات، وما هو الحساب.</li>
 <li>نظام المحاسبة البيئية والاقتصادية وحساباته للطاقة والانبعاثات.</li>
+<li>الخطوات الست التي تحول الإحصاءات إلى حسابات، والقرارات التي تتطلبها.</li>
 <li>المصادر التونسية الثلاثة التي تغذي الحسابات، وما يضيفه كل منها.</li>
 </ol>
 </section>
 <section>
-<section id="لماذا-الحسابات" class="title-slide slide level1 center">
+<section id="لماذا-الحسابات" class="title-slide slide level1 theme-section center">
 <h1>لماذا الحسابات؟</h1>
-
+<p>ثلاثة أنظمة إحصائية تصف الاقتصاد نفسه. لماذا لا يكفي أي منها؟</p>
 </section>
 <section id="ثلاثة-أنظمة-تصف-الاقتصاد-نفسه" class="slide level2">
 <h2>ثلاثة أنظمة تصف الاقتصاد نفسه</h2>
@@ -240,6 +307,57 @@ Achille Pegoue
 </ul>
 <p>تحتاج هذه الأسئلة إلى طاقة وانبعاثات <strong>منظمة كالحسابات القومية</strong>.</p>
 </section>
+<section id="ما-هو-الحساب" class="slide level2 concept">
+<h2>ما هو الحساب</h2>
+<ul>
+<li><strong>الحساب</strong> جدول يسجل التدفقات بين الوحدات الاقتصادية وفق مجموعة واحدة من التصنيفات وقاعدة واحدة: لكل عنصر، ما يُعرض يساوي ما يُستخدم.</li>
+<li>تمسك المؤسسة حساباتها بالنقود؛ ويمسك النظام النوع نفسه من الحسابات <strong>بالجول</strong> و<strong>بالطن</strong>.</li>
+<li>الأعمدة هي وحدات الحسابات القومية: فروع النشاط والأسر وبقية العالم.</li>
+<li>الأسطر هي ما يتدفق: المنتجات الطاقوية والمدخلات الطبيعية والبقايا والغازات.</li>
+</ul>
+<div class="why">
+<p>لأن الأسطر يجب أن تتوازن ولأن الأعمدة هي أعمدة الحسابات القومية، يمكن جمع الطاقة والانبعاثات وتدقيقها وقسمتها على الإنتاج أو القيمة المضافة.</p>
+</div>
+</section>
+<section id="لماذا-تستحق-الحسابات-الجهد" class="slide level2 concept">
+<h2>لماذا تستحق الحسابات الجهد</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">الخاصية</th>
+<th style="text-align: left;">معناها</th>
+<th style="text-align: left;">ما تتيحه</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>الشمول</strong></td>
+<td style="text-align: left;">لكل جول ولكل طن مورد ومستخدم</td>
+<td style="text-align: left;">تظهر الثغرات والعد المزدوج</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>الاتساق</strong></td>
+<td style="text-align: left;">الفروع والأسر والإقامة نفسها التي في الحسابات القومية</td>
+<td style="text-align: left;">الكثافات ونماذج المدخلات والمخرجات والسيناريوهات</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>القابلية للمقارنة</strong></td>
+<td style="text-align: left;">معيار دولي واحد هو النظام</td>
+<td style="text-align: left;">المقارنة عبر الزمن وبين البلدان</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>الشفافية</strong></td>
+<td style="text-align: left;">جداول الربط توفق الحسابات مع الميزان والجرد</td>
+<td style="text-align: left;">يمكن رد كل فرق إلى سببه</td>
+</tr>
+</tbody>
+</table>
+</section>
 <section id="نظام-المحاسبة-البيئية-والاقتصادية-معيار-دولي" class="slide level2">
 <h2>نظام المحاسبة البيئية والاقتصادية، معيار دولي</h2>
 <ul>
@@ -250,11 +368,11 @@ Achille Pegoue
 </ul>
 </section></section>
 <section>
-<section id="الطاقة-في-النظام" class="title-slide slide level1 center">
+<section id="الطاقة-في-النظام" class="title-slide slide level1 theme-section center">
 <h1>الطاقة في النظام</h1>
-
+<p>من أين تأتي الطاقة، وإلى أين تذهب، ومن المسؤول عن كل تدفق؟</p>
 </section>
-<section id="ثلاثة-أنواع-من-تدفقات-الطاقة" class="slide level2 theme-content">
+<section id="ثلاثة-أنواع-من-تدفقات-الطاقة" class="slide level2 concept">
 <h2>ثلاثة أنواع من تدفقات الطاقة</h2>
 <ul>
 <li><strong>الطاقة المستمدة من المدخلات الطبيعية</strong> تنتقل من البيئة إلى الاقتصاد: النفط الخام والغاز عند استخراجهما، والشمس، والرياح، والكتلة الحيوية.</li>
@@ -284,7 +402,7 @@ Achille Pegoue
 </div>
 </div>
 </section>
-<section id="الطاقة-محفوظة" class="slide level2">
+<section id="الطاقة-محفوظة" class="slide level2 concept">
 <h2>الطاقة محفوظة</h2>
 <ul>
 <li>الطاقة لا تُخلق ولا تفنى، بل تتحول من شكل إلى آخر <span class="citation" data-cites="seeaenergy2019">(<a href="#/المراجع" role="doc-biblioref" onclick="">United Nations, 2019</a>، الفقرات 2.14 إلى 2.21)</span>.</li>
@@ -293,52 +411,224 @@ Achille Pegoue
 <li>لكل استخدام للطاقة إذن بقايا مقابلة، وتفوق مجاميع الجداول الطاقة المستهلكة فعلًا. وهذا مقصود، وليس خطأ.</li>
 </ul>
 </section>
-<section id="جداول-الموارد-والاستخدامات-بالوحدات-المادية" class="slide level2">
-<h2>جداول الموارد والاستخدامات بالوحدات المادية</h2>
-<table class="caption-top">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">الأسطر (التدفقات)</th>
-<th style="text-align: left;">الموارد: من يوفرها</th>
-<th style="text-align: left;">الاستخدامات: من يتلقاها</th>
+<section id="الجدول-المادي-للموارد-والاستخدامات" class="slide level2 concept">
+<h2>الجدول المادي للموارد والاستخدامات</h2>
+<table class="psut">
+<tbody><tr>
+<th>
+</th>
+<th class="block" colspan="5">
+الموارد: من يوفر
+</th>
+<th class="gap">
+</th>
+<th class="block" colspan="5">
+الاستخدامات: من يتلقى
+</th>
 </tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">المدخلات الطبيعية</td>
-<td style="text-align: left;">البيئة</td>
-<td style="text-align: left;">الفروع المستخرجة</td>
+<tr>
+<th>
+</th>
+<th>
+الفروع
+</th>
+<th>
+الأسر
+</th>
+<th>
+التراكم
+</th>
+<th>
+بقية العالم
+</th>
+<th>
+البيئة
+</th>
+<th class="gap">
+</th>
+<th>
+الفروع
+</th>
+<th>
+الأسر
+</th>
+<th>
+التراكم
+</th>
+<th>
+بقية العالم
+</th>
+<th>
+البيئة
+</th>
 </tr>
-<tr class="even">
-<td style="text-align: left;">المنتجات الطاقوية</td>
-<td style="text-align: left;">الفروع، الواردات</td>
-<td style="text-align: left;">الفروع، الأسر، الصادرات، المخزون</td>
+<tr>
+<td class="rowhead">
+المدخلات الطبيعية
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td class="ni">
+النفط والغاز والشمس والرياح والخشب
+</td>
+<td class="gap">
+</td>
+<td class="ni">
+الاستخراج
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
 </tr>
-<tr class="odd">
-<td style="text-align: left;">بقايا الطاقة</td>
-<td style="text-align: left;">الفروع، الأسر</td>
-<td style="text-align: left;">البيئة، التراكم</td>
+<tr>
+<td class="rowhead">
+المنتجات الطاقوية
+</td>
+<td class="ep">
+الإنتاج
+</td>
+<td>
+</td>
+<td>
+</td>
+<td class="ep">
+الواردات
+</td>
+<td>
+</td>
+<td class="gap">
+</td>
+<td class="ep">
+الاستهلاك الوسيط
+</td>
+<td class="ep">
+الاستهلاك النهائي
+</td>
+<td class="ep">
+تغير المخزون
+</td>
+<td class="ep">
+الصادرات
+</td>
+<td>
+</td>
 </tr>
-</tbody>
-</table>
-<p>لكل سطر، <strong>تساوي الموارد الاستخدامات</strong>. والأعمدة هي وحدات الحسابات القومية.</p>
+<tr>
+<td class="rowhead">
+بقايا الطاقة
+</td>
+<td class="er">
+الضياع والاستخدام النهائي
+</td>
+<td class="er">
+الاستخدام النهائي
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td class="gap">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td class="er">
+محفوظة في المنتجات
+</td>
+<td>
+</td>
+<td class="er">
+الحرارة والضياع والحرق
+</td>
+</tr>
+</tbody></table>
+<p>لكل سطر، <strong>تساوي الموارد الاستخدامات</strong>. والأعمدة هي وحدات الحسابات القومية <span class="citation" data-cites="seeaenergy2019">Eurostat (<a href="#/المراجع" role="doc-biblioref" onclick="">2014</a>)</span>.</p>
 </section>
-<section id="الإقليم-والإقامة" class="slide level2">
-<h2>الإقليم والإقامة</h2>
+<section id="قراءة-الجدول" class="slide level2 concept">
+<h2>قراءة الجدول</h2>
 <ul>
-<li>يسجل ميزان الطاقة ما يحدث <strong>على التراب الوطني</strong>.</li>
-<li>تسجل الحسابات ما تفعله <strong>الوحدات المقيمة</strong> أينما كانت <span class="citation" data-cites="eurostat2014pefa">(<a href="#/المراجع" role="doc-biblioref" onclick="">Eurostat, 2014</a>، الفقرات 41 إلى 48)</span>.</li>
-<li>شركة طيران تونسية تتزود بالوقود في باريس: في الحسابات، لا في الميزان.</li>
-<li>سفينة أجنبية تتزود بالوقود في رادس: في الميزان (المستودعات)، لا في الحسابات.</li>
-<li><strong>جدول ربط</strong> يوفق بين المجموعين.</li>
+<li><strong>الأخضر</strong>: توفر البيئة المدخلات الطبيعية، ويتلقاها الفرع المستخرج.</li>
+<li><strong>الأزرق</strong>: تُنتج المنتجات الطاقوية أو تُستورد، ثم تُستهلك أو تُخزن أو تُصدر، كما في جداول الموارد والاستخدامات النقدية.</li>
+<li><strong>البرتقالي</strong>: يعود كل استخدام للطاقة إلى البيئة في شكل بقايا، أو يبقى في منتجات مثل الإسفلت.</li>
+<li>الخانة الفارغة تدفق يستبعده الإطار. وكل خانة مملوءة رقم يجب على المعد أن يجده في المصادر.</li>
 </ul>
 </section>
-<section id="الانبعاثات-في-النظام" class="slide level2">
+<section id="مجموعة-واحدة-من-الأعمدة-ووحدتان" class="slide level2 concept">
+<h2>مجموعة واحدة من الأعمدة، ووحدتان</h2>
+<div class="cell" data-reveal="true" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart LR
+  SUT["جداول الموارد والاستخدامات النقدية&lt;br/&gt;القيمة المضافة للفرع 23&lt;br/&gt;(مليون دينار)"] --&gt; IND{{"الفرع نفسه&lt;br/&gt;والإقامة نفسها"}}
+  PEFA["حسابات الطاقة&lt;br/&gt;الطاقة المستخدمة في الفرع 23&lt;br/&gt;(تيراجول)"] --&gt; IND
+  AEA["حسابات الانبعاثات&lt;br/&gt;انبعاثات الفرع 23&lt;br/&gt;(ألف طن مكافئ CO2)"] --&gt; IND
+  IND --&gt; R["الكثافة الطاقوية وكثافة الانبعاث&lt;br/&gt;ونماذج المدخلات والمخرجات والسيناريوهات"]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p>لأن حسابات الطاقة والانبعاثات تعيد استخدام أعمدة الحسابات القومية، يمكن قسمة أرقامها على القيم النقدية دون أي مطابقة إضافية.</p>
+</section>
+<section id="الإقليم-والإقامة" class="slide level2 concept">
+<h2>الإقليم والإقامة</h2>
+<table class="residence">
+<tbody><tr>
+<th>
+</th>
+<th>
+على التراب التونسي
+</th>
+<th>
+في الخارج
+</th>
+</tr>
+<tr>
+<th>
+وحدة مقيمة
+</th>
+<td class="both">
+<b>الميزان والحسابات</b>شاحنة تونسية تتزود بالوقود في صفاقس
+</td>
+<td class="accounts">
+<b>الحسابات فقط</b>شركة طيران تونسية تتزود بالوقود في باريس
+</td>
+</tr>
+<tr>
+<th>
+وحدة غير مقيمة
+</th>
+<td class="territory">
+<b>الميزان فقط</b>سفينة أجنبية تتزود بالوقود في رادس
+</td>
+<td class="none">
+<b>لا هذا ولا ذاك</b>شركة طيران أجنبية تتزود بالوقود في ليون
+</td>
+</tr>
+</tbody></table>
+<ul>
+<li>يتبع ميزان الطاقة والجرد <strong>الإقليم</strong>؛ وتتبع الحسابات <strong>الإقامة</strong>، كما تفعل الحسابات القومية <span class="citation" data-cites="eurostat2014pefa">(<a href="#/المراجع" role="doc-biblioref" onclick="">Eurostat, 2014</a>، الفقرات 41 إلى 48)</span>.</li>
+<li><strong>جدول ربط</strong> يوفق بين المجموعين، بندًا بندًا.</li>
+</ul>
+</section>
+<section id="الانبعاثات-في-النظام" class="slide level2 concept">
 <h2>الانبعاثات في النظام</h2>
 <ul>
 <li>الانبعاثات <strong>تدفقات بقايا</strong> نحو الغلاف الجوي <span class="citation" data-cites="seea2014">(<a href="#/المراجع" role="doc-biblioref" onclick="">United Nations وآخرون, 2014</a>)</span>.</li>
@@ -348,12 +638,150 @@ Achille Pegoue
 </ul>
 </section></section>
 <section>
-<section id="المصادر-التونسية" class="title-slide slide level1 center">
-<h1>المصادر التونسية</h1>
+<section id="من-الإحصاءات-إلى-الحسابات" class="title-slide slide level1 theme-section center">
+<h1>من الإحصاءات إلى الحسابات</h1>
+<p>ماذا يفعل المعد فعلًا، وأين توجد القرارات؟</p>
+</section>
+<section id="ست-خطوات-في-كل-إعداد" class="slide level2 smaller">
+<h2>ست خطوات في كل إعداد</h2>
+<div class="roadmap">
+<p><span>1 · قراءة المصادر</span> <span>2 · المواءمة</span> <span>3 · التوزيع</span> <span>4 · التجميع</span> <span>5 · الإقامة</span> <span>6 · التدقيق والنشر</span></p>
+</div>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">الخطوة</th>
+<th style="text-align: left;">السؤال الذي تجيب عنه</th>
+<th style="text-align: left;">الطاقة</th>
+<th style="text-align: left;">الانبعاثات</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1. قراءة المصادر</td>
+<td style="text-align: left;">ماذا تقول الملفات بالضبط، سنة بعد سنة؟</td>
+<td style="text-align: left;">01, 03</td>
+<td style="text-align: left;">02, 03</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2. المواءمة</td>
+<td style="text-align: left;">ما العنصر الدولي المقابل لكل سطر ولكل عمود؟</td>
+<td style="text-align: left;">10</td>
+<td style="text-align: left;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3. التوزيع</td>
+<td style="text-align: left;">أي فرع أو أي أسرة تستخدم كل تدفق أو تطلقه؟</td>
+<td style="text-align: left;">11, 12</td>
+<td style="text-align: left;">21</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4. التجميع</td>
+<td style="text-align: left;">كيف تبدو جداول الموارد والاستخدامات؟</td>
+<td style="text-align: left;">13</td>
+<td style="text-align: left;">22</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5. الإقامة</td>
+<td style="text-align: left;">ماذا يفعل المقيمون في الخارج، وغير المقيمين هنا؟</td>
+<td style="text-align: left;">12, 14</td>
+<td style="text-align: left;">22, 23</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6. التدقيق والنشر</td>
+<td style="text-align: left;">هل تتوازن الجداول، وهل هي معقولة؟</td>
+<td style="text-align: left;">14, 15</td>
+<td style="text-align: left;">23, 24</td>
+</tr>
+</tbody>
+</table>
+<p>الأرقام هي أرقام سكربتات خط المعالجة التي تنفذ كل خطوة.</p>
+</section>
+<section id="قرارات-في-كل-خطوة" class="slide level2 decision">
+<h2>قرارات في كل خطوة</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">الخطوة</th>
+<th style="text-align: left;">قرار نموذجي</th>
+<th style="text-align: left;">كيف يُحسم</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">القراءة</td>
+<td style="text-align: left;">في ميزان 2015 سطر « Fabrications métalliques »: صناعة الحديد والصلب أم الصناعات الميكانيكية؟</td>
+<td style="text-align: left;">قراءة التسمية وتسجيل الاختيار</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">المواءمة</td>
+<td style="text-align: left;">تظهر كهرباء الرياح في سطر المبادلات بين المنتجات</td>
+<td style="text-align: left;">نقلها إلى محطات الكهرباء، كما تفعل الوكالة الدولية للطاقة</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">التوزيع</td>
+<td style="text-align: left;">من يحرق ديزل النقل البري؟</td>
+<td style="text-align: left;">مفتاح من الحسابات القومية</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">الإقامة</td>
+<td style="text-align: left;">الوقود الذي تشتريه الشركات التونسية في الخارج</td>
+<td style="text-align: left;">بيانات منظمة التعاون الاقتصادي والتنمية، أو افتراض الأداة</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">التدقيق</td>
+<td style="text-align: left;">هل فرق 3 آلاف طن مكافئ نفط خطأ أم تقريب؟</td>
+<td style="text-align: left;">تفاوت مسموح مكتوب بجانب الاختبار</td>
+</tr>
+</tbody>
+</table>
+<p>كان كل قرار يعيش في صيغة داخل جدول بيانات. هنا، كل قرار <strong>سطر في جدول مع سببه</strong>.</p>
+</section>
+<section id="القرارات-نفسها-بالأمس-واليوم" class="slide level2 concept">
+<h2>القرارات نفسها، بالأمس واليوم</h2>
+<div class="columns">
+<div class="column" style="width:48%;">
+<p><strong>الإعداد اليدوي</strong></p>
+<ul>
+<li>نسخ الميزان في مصنف.</li>
+<li>كتابة حصة في خانة وربطها بورقة أخرى.</li>
+<li>نسخ الصيغ إلى السنة التالية وتصحيح الأسطر التي تحركت.</li>
+<li>يبقى سبب الاختيار في ذاكرة المعد.</li>
+</ul>
+</div><div class="column" style="width:4%;">
 
+</div><div class="column" style="width:48%;">
+<p><strong>الإعداد بخط المعالجة</strong></p>
+<ul>
+<li>قراءة الملفات كما وردت، بتسمياتها.</li>
+<li>كل اختيار سطر في جدول مطابقة، مع سببه.</li>
+<li>يُنفذ الرمز نفسه لكل سنة.</li>
+<li>تُنفذ الاختبارات في كل مرة وتوقف المعالجة عند أي خطأ.</li>
+</ul>
+</div></div>
+<p>المنهجية واحدة. والذي يتغير هو أن كل قرار يمكن <strong>رؤيته ومناقشته وتغييره في مكان واحد</strong>.</p>
+</section></section>
+<section>
+<section id="المصادر-التونسية" class="title-slide slide level1 theme-section center">
+<h1>المصادر التونسية</h1>
+<p>الخطوة 1: ماذا يضيف كل مصدر، وما الذي ينقصه؟</p>
 </section>
 <section id="ثلاثة-مصادر" class="slide level2">
 <h2>ثلاثة مصادر</h2>
+<div class="roadmap">
+<p><span class="now">1 · قراءة المصادر</span> <span>2 · المواءمة</span> <span>3 · التوزيع</span> <span>4 · التجميع</span> <span>5 · الإقامة</span> <span>6 · التدقيق والنشر</span></p>
+</div>
 <table class="caption-top">
 <colgroup>
 <col style="width: 25%">
@@ -403,7 +831,7 @@ Achille Pegoue
 </section>
 <section id="الإنتاج-والواردات" class="slide level2">
 <h2>الإنتاج والواردات</h2>
-<div id="9b5184a7" class="cell" data-fig-height="3.6" data-fig-width="9" data-execution_count="3">
+<div id="3919c14b" class="cell" data-fig-height="3.6" data-fig-width="9" data-execution_count="3">
 <div class="cell-output cell-output-display" data-execution_count="3">
 <div>
 <figure>
@@ -443,7 +871,7 @@ Achille Pegoue
 </section>
 <section id="الانبعاثات-حسب-الغاز" class="slide level2">
 <h2>الانبعاثات حسب الغاز</h2>
-<div id="47037db7" class="cell" data-fig-height="3.8" data-fig-width="9" data-execution_count="4">
+<div id="e9f7fd41" class="cell" data-fig-height="3.8" data-fig-width="9" data-execution_count="4">
 <div class="cell-output cell-output-display" data-execution_count="4">
 <div>
 <figure>
@@ -452,6 +880,46 @@ Achille Pegoue
 </div>
 </div>
 </div>
+</section>
+<section id="قراءة-ملفات-تتغير" class="slide level2 decision">
+<h2>قراءة ملفات تتغير</h2>
+<ul>
+<li>المصنفات المنشورة معدة للقراءة لا للآلات: عناوين مدمجة ومجاميع فرعية وأسطر تتحرك من سنة إلى أخرى.</li>
+<li>في 2015 للميزان 22 عمودًا للمنتجات، وفي 2016 له 24، وابتداء من 2017 له 23؛ وقد دُمج سطران صناعيان.</li>
+<li><strong>القرار</strong>: لا تُقرأ أي خانة بموقعها أبدًا. يُعثر على كل سطر وكل عمود بتسميته، ويجب أن توجد كل تسمية في جدول مطابقة.</li>
+<li>التسمية المجهولة <strong>توقف</strong> المعالجة، فيُلاحظ تغير التنسيق من المرة الأولى.</li>
+</ul>
+</section>
+<section id="الخطوة-1-في-خط-المعالجة" class="slide level2 script">
+<h2>الخطوة 1 في خط المعالجة</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<div class="script-card">
+<div class="script-name">
+<p>scripts/extract/01 to 03</p>
+</div>
+<ul>
+<li><strong>يقرأ</strong> الموازين ومصنفات CRT وجداول الموارد والاستخدامات، كما وردت.</li>
+<li><strong>يفعل</strong> يجد الأسطر والأعمدة بتسمياتها ويرص كل السنوات في صيغة طويلة.</li>
+<li><strong>يكتب</strong> جدول Parquet لكل مصدر في <code>data/intermediate/</code>.</li>
+<li><strong>يختبر</strong> تساوي المجاميع ومكوناتها؛ تطابق <code>Data</code> و<code>Summary2</code>؛ تساوي الموارد والاستخدامات.</li>
+</ul>
+</div>
+</div><div class="column" style="width:55%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-label="1"></a><span class="co"># 01_extract_energy_balances.py (excerpt)</span></span>
+<span id="cb1-2"><a aria-label="2"></a><span class="co"># The header is the row that starts with "en 1000 tep",</span></span>
+<span id="cb1-3"><a aria-label="3"></a><span class="co"># wherever it is in the sheet.</span></span>
+<span id="cb1-4"><a aria-label="4"></a>header <span class="op">=</span> rows.<span class="bu">filter</span>(</span>
+<span id="cb1-5"><a aria-label="5"></a>    pl.col(<span class="st">"column_0"</span>).<span class="bu">str</span>.starts_with(<span class="st">"en 1000 tep"</span>))[<span class="st">"index"</span>][<span class="dv">0</span>]</span>
+<span id="cb1-6"><a aria-label="6"></a></span>
+<span id="cb1-7"><a aria-label="7"></a><span class="co"># Every label must have a code; otherwise the run stops.</span></span>
+<span id="cb1-8"><a aria-label="8"></a>coded <span class="op">=</span> <span class="bu">long</span>.join(flows, on<span class="op">=</span>[<span class="st">"block"</span>, <span class="st">"flow_source"</span>], how<span class="op">=</span><span class="st">"left"</span>) <span class="op">\</span></span>
+<span id="cb1-9"><a aria-label="9"></a>            .join(products, on<span class="op">=</span><span class="st">"product_source"</span>, how<span class="op">=</span><span class="st">"left"</span>)</span>
+<span id="cb1-10"><a aria-label="10"></a>missing <span class="op">=</span> coded.<span class="bu">filter</span>(pl.col(<span class="st">"flow"</span>).is_null()</span>
+<span id="cb1-11"><a aria-label="11"></a>                       <span class="op">|</span> pl.col(<span class="st">"product"</span>).is_null())</span>
+<span id="cb1-12"><a aria-label="12"></a><span class="cf">if</span> missing.height:</span>
+<span id="cb1-13"><a aria-label="13"></a>    <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"Labels without a code: ..."</span>)</span></code></pre></div><button title="نسخ" class="code-copy-button"><i class="bi"></i></button></div>
+</div></div>
 </section>
 <section id="ما-يضيفه-كل-مصدر" class="slide level2">
 <h2>ما يضيفه كل مصدر</h2>

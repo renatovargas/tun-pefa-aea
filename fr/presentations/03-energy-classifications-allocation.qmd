@@ -15,9 +15,9 @@ Cliquez dans les diapositives et utilisez les flèches pour avancer. Appuyez sur
 
 ## Dans cette présentation
 
-- Produits, flux et activités des comptes de l'énergie
-- Comment chaque ligne du bilan trouve sa branche, et les deux clés
-- La matrice de concordance et ce qu'en fait le convertisseur
+- Étape 2, harmoniser : produits, flux et unités, et les décisions qui mettent le bilan dans le modèle de l'AIE
+- Étape 3, répartir : des secteurs techniques aux branches, décisions courantes, et la clé du transport routier calculée à la main
+- Étape 4, compiler : la matrice de concordance, la conservation de l'énergie dans une centrale, et les scripts de chaque étape
 
 ## Document associé
 

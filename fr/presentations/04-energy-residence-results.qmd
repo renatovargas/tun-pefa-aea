@@ -15,9 +15,9 @@ Cliquez dans les diapositives et utilisez les flèches pour avancer. Appuyez sur
 
 ## Dans cette présentation
 
-- Territoire, résidence et passage au bilan
-- Identités, concordance avec l'outil et vraisemblance
-- Premiers résultats : qui utilise l'énergie, et intensité énergétique
+- Étape 5, résidence : territoire et résidence, tableau de passage, et que faire sans données de résidence
+- Étape 6, contrôler : identités, tolérances et vraisemblance, et l'arrêt du pipeline en cas d'échec
+- Premiers résultats : qui utilise l'énergie, et l'intensité énergétique
 
 ## Document associé
 

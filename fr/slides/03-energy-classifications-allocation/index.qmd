@@ -30,44 +30,70 @@ hh_road = keys.filter(pl.col("iea_flow") == "Road", pl.col("activity") == "HH")[
 tr_road = keys.filter(pl.col("iea_flow") == "Road", pl.col("activity") == "49")["factor"].sum()
 changes = read("pefa_concordance_changes")
 fr_reason = dict(zip(lookup("balance_to_activities")["rationale_en"], lookup("balance_to_activities")["rationale_fr"]))
+iea = read("energy_balance_iea").filter(pl.col("year") == LAST)
+road_total = iea.filter(pl.col("iea_flow") == "Road")["tj"].sum()
+purchases = read("sut_energy_purchases").filter(pl.col("year") == LAST, pl.col("row") == "19")
+road_keys = (keys.filter(pl.col("iea_flow") == "Road").join(purchases, on="activity", how="left")
+             .sort("factor", descending=True))
+plant = iea.filter(pl.col("iea_flow") == "Main activity producer electricity plants (transf.)")
+plant_in = -plant.filter(pl.col("tj") < 0)["tj"].sum()
+plant_out = plant.filter(pl.col("tj") > 0)["tj"].sum()
 ```
 
 ## Contenu de cette présentation {.theme-content}
 
-1. Les lignes et les colonnes des comptes de l'énergie : produits, flux et activités.
-2. Comment chaque ligne du bilan trouve sa branche, et les deux lignes qui demandent des clés.
-3. La matrice de concordance, et ce qu'en fait le convertisseur.
+1. **Harmoniser** : les lignes et les colonnes des comptes de l'énergie, et la mise du bilan dans le modèle international.
+2. **Répartir** : comment chaque ligne du bilan trouve sa branche, et les deux lignes qui demandent des clés.
+3. **Compiler** : la matrice de concordance, et ce qu'en fait le convertisseur.
 
-# Nomenclatures
+Pour chaque étape : le concept, les décisions qu'elle demande, et le script qui la réalise.
 
-## Lignes et colonnes des comptes
+# Étape 2. Harmoniser le bilan {.theme-section}
+
+À quel élément du modèle international correspond chaque ligne et chaque colonne du bilan de l'ONEM ?
+
+## Lignes et colonnes des comptes {.concept}
+
+::: {.roadmap}
+[1 · Lire les sources]{.done} [2 · Harmoniser]{.now} [3 · Répartir]{} [4 · Compiler]{} [5 · Résidence]{} [6 · Contrôler et publier]{}
+:::
 
 - **Lignes** : énergie issue des ressources naturelles, produits énergétiques par groupe de la Classification internationale type des produits énergétiques (SIEC), résidus d'énergie [@ires2018].
 - **Colonnes** : branches, ménages, accumulation, reste du monde, environnement.
 - L'outil du FMI présente les branches par **section de la CITI** (A, B, C, D, E, F, H, autres).
 - La Tunisie utilise les **24 branches** de ses tableaux des ressources et des emplois, qui s'agrègent en ces sections.
 
-## Produits : du bilan aux groupes de la SIEC
+## Produits : du bilan aux groupes de la SIEC {.concept}
 
 ```{python}
 p = lookup("balance_products").filter(pl.col("iea_product").is_not_null())
 gt(p.select(pl.col("fr").alias("Produit du bilan"), pl.col("en").alias("Anglais"), pl.col("iea_product").alias("Produit du modèle de l'AIE")).head(12))
 ```
 
-## Unités
+## Unités {.concept}
 
 - Le bilan est en **milliers de tonnes équivalent pétrole** (ktep).
 - Les comptes sont en **térajoules** (TJ) : 1 ktep = 41,868 TJ [@ires2018].
 - L'outil du FMI s'exprime en **pétajoules** (PJ) : 1 PJ = 1 000 TJ.
 - Le joule permet d'additionner l'électricité, le gaz et le pétrole selon leur contenu énergétique.
 
-## Flux : le bilan dans le modèle de l'AIE
+## Flux : le bilan dans le modèle de l'AIE {.concept}
 
 - Le convertisseur lit le bilan dans la présentation de l'Agence internationale de l'énergie : une liste fixe de flux, dans un ordre fixe.
 - Chaque flux tunisien va à un flux du modèle ; quelques cellules font exception.
 - Les signes suivent l'AIE : exportations, soutes, entrées en transformation et consommation propre sont négatives.
 
-## Exceptions à la correspondance par défaut
+## Décisions courantes pour harmoniser {.decision}
+
+| Ce que montre le bilan | Décision | Pourquoi |
+|:--|:--|:--|
+| Électricité éolienne, solaire et hydraulique dans une ligne d'**échanges entre produits** | Entrées des centrales | Dans la présentation de l'AIE, l'électricité primaire entre par la transformation |
+| Production des fours à charbon dans la colonne **biomasse** | Charbon de bois | Le produit change dans le four ; il doit changer dans le modèle |
+| **Soutes** sur une seule ligne | Carburéacteur à l'aviation, le reste à la navigation | Le modèle sépare les deux |
+| **Totaux** et sous-totaux | Écartés | L'outil les reconstruit ; les garder compterait l'énergie deux fois |
+| Exportations, soutes, entrées en valeurs **positives** | Signes de l'AIE | Le convertisseur lit le signe pour distinguer ressources et emplois |
+
+## Exceptions à la correspondance par défaut {.decision}
 
 ```{python}
 exc = lookup("balance_template_exceptions")
@@ -75,7 +101,52 @@ gt(exc.select(pl.col("flow").alias("Flux"), pl.col("product").alias("Produit"),
               pl.coalesce("iea_flow", "iea_product").alias("Destination"), pl.col("rationale_fr").alias("Raison")).head(6))
 ```
 
-## Activités : la plupart des lignes ont une seule branche
+## L'étape 2 dans le pipeline {.script}
+
+:::: {.columns}
+::: {.column width="42%"}
+::: {.script-card}
+::: {.script-name}
+scripts/pefa/10_map_balance_to_iea_template.py
+:::
+- **Lit** le bilan (script 01), `balance_flows.csv`, `balance_products.csv`, `balance_template_exceptions.csv`.
+- **Fait** donne à chaque cellule son flux et son produit de l'AIE, applique les exceptions et les signes, convertit en TJ.
+- **Écrit** `balance_iea.parquet`.
+- **Contrôle** aucune énergie n'est perdue ; les ressources nettes égalent la consommation finale pour chaque produit.
+:::
+:::
+::: {.column width="58%"}
+```python
+# Exceptions replace the flow, the product
+# or the sign of specific cells.
+return (
+    default.join(rules, on=["flow", "product"], how="left")
+    .with_columns(
+        iea_flow=pl.coalesce("flow_x", "iea_flow"),
+        iea_product=pl.coalesce("product_x", "iea_product"),
+        iea_sign=pl.coalesce("sign_x", "iea_sign"))
+    .with_columns(tj=pl.col("tj") * pl.col("iea_sign"))
+)
+```
+:::
+::::
+
+# Étape 3. Répartir entre les branches {.theme-section}
+
+Quelle branche, ou quel ménage, utilise chaque ligne du bilan ?
+
+## Secteurs techniques et branches {.concept}
+
+::: {.roadmap}
+[1 · Lire les sources]{.done} [2 · Harmoniser]{.done} [3 · Répartir]{.now} [4 · Compiler]{} [5 · Résidence]{} [6 · Contrôler et publier]{}
+:::
+
+- Le bilan regroupe les utilisateurs d'énergie par **technique ou usage** : « transport », « industrie », « résidentiel ».
+- Les comptes nationaux regroupent les producteurs par **activité principale** (CITI) : une entreprise dont l'activité principale est le transport appartient à la branche transport, quel que soit le carburant.
+- Les camions d'une cimenterie brûlent du gazole dans le « transport routier » du bilan, mais appartiennent aux **matériaux de construction** dans les comptes.
+- Les ménages apparaissent comme **consommateurs** (logements, voitures). Les exploitations familiales et les commerces sont des producteurs et appartiennent à leur branche.
+
+## Activités : la plupart des lignes ont une seule branche {.concept}
 
 ```{python}
 m = lookup("balance_to_activities").filter(pl.col("method") == "direct").select(
@@ -84,6 +155,19 @@ gt(m.filter(pl.col("Flux du bilan").is_in(["Iron and steel", "Chemical and petro
                                            "Oil refineries (transf.)", "Charcoal production plants (transf.)"])))
 ```
 
+## Décisions courantes pour répartir {.decision}
+
+| Ligne du bilan | Affectée à | Raison |
+|:--|:--|:--|
+| Consommation propre des raffineries, de l'extraction, des centrales | 19, 06, 35 | La branche qui exploite l'installation |
+| Autoproducteurs d'électricité | 20 Chimie | Surtout des usines chimiques qui valorisent la chaleur récupérée (hypothèse) |
+| Production de bois de feu | 01 Agriculture et sylviculture | Le bois de feu est récolté par la sylviculture |
+| Chaleur solaire | Ménages | Surtout les chauffe-eau des ménages |
+| Usages non énergétiques (bitume) | 41 Construction | Le bitume sert à construire les routes (hypothèse) |
+| Soutes aériennes et maritimes | 49 Transport | Transporteurs résidents, comme dans l'outil du FMI, en attendant des données de résidence |
+
+Chaque ligne est une ligne de `balance_to_activities.csv`, avec sa raison en trois langues.
+
 ## Deux lignes demandent des clés {.theme-content}
 
 - Le **transport routier** est donné par mode, non par utilisateur : camions, autobus, taxis et voitures particulières appartiennent à de nombreuses branches et aux ménages.
@@ -91,6 +175,20 @@ gt(m.filter(pl.col("Flux du bilan").is_in(["Iron and steel", "Chemical and petro
 - Les deux sont répartis avec des **clés** tirées des tableaux des ressources et des emplois de la même année :
   - routier : achats de produits pétroliers raffinés (produit 19) ;
   - tertiaire : achats d'électricité et de gaz (produit 35).
+
+## Comment fonctionne une clé : le transport routier en `{python} LAST` {.example}
+
+```{python}
+top = road_keys.head(6)
+rest = road_keys.slice(6)
+rows = [["Branche", "Achats de 19 (millions de TND)", "Part", "Énergie routière (TJ)"]]
+rows += [[activity(a), num(v), f"{f:.3f}", num(f * road_total)] for a, v, f in top.select("activity", "value", "factor").iter_rows()]
+rows += [["Autres branches", num(rest["value"].sum()), f"{rest['factor'].sum():.3f}", num(rest["factor"].sum() * road_total)]]
+total = ["Total", num(road_keys["value"].sum()), "1.000", num(road_total)]
+excel(rows, formula="=B2/B$9", hit=(1, 2), cell="C2", total=total)
+```
+
+La part de chaque utilisateur dans les achats de produits raffinés, multipliée par les `{python} pj(road_total)` PJ du transport routier du bilan.
 
 ## Les clés en `{python} LAST`
 
@@ -107,7 +205,50 @@ charts.activity_keys(LAST, figsize=(10, 4.4))
 - Les clés changent chaque année avec les comptes nationaux.
 - Elles supposent un prix semblable par unité d'énergie pour chaque utilisateur : la meilleure information disponible, mais une hypothèse.
 
-# La matrice de concordance
+## Pourquoi une clé tirée des comptes nationaux ? {.decision}
+
+| Option | Atout | Faiblesse |
+|:--|:--|:--|
+| Enquête sur le carburant par véhicule et propriétaire | Mesure directement les litres | Pas disponible chaque année |
+| Parc de véhicules fois consommation type | Physique | Demande des registres par propriétaire et kilométrage |
+| **Achats dans les TRE** | Chaque année, mêmes branches que les comptes | De la monnaie, pas des litres : qui paie plus cher le litre reçoit une part plus grande |
+
+Il a été décidé d'utiliser les achats, car ils existent chaque année et partagent la nomenclature des comptes. Une enquête remplacerait la clé, ligne par ligne, sans rien changer au reste du pipeline.
+
+## L'étape 3 dans le pipeline {.script}
+
+:::: {.columns}
+::: {.column width="42%"}
+::: {.script-card}
+::: {.script-name}
+scripts/pefa/11_build_activity_keys.py
+:::
+- **Lit** `balance_iea.parquet`, les TRE, `balance_to_activities.csv`.
+- **Fait** une ligne directe va en entier à sa branche ; une ligne à clé est répartie selon les achats du produit clé.
+- **Écrit** `activity_keys.parquet`, un facteur par année, flux et branche.
+- **Contrôle** chaque flux a une règle ; les facteurs de chaque flux somment à un.
+:::
+:::
+::: {.column width="58%"}
+```python
+# Direct flows: factor one, every year.
+direct = mapping.filter(pl.col("method") == "direct") \
+    .join(years, how="cross") \
+    .with_columns(factor=pl.lit(1.0))
+
+# Keyed flows: shares of the key product
+# used by each listed activity.
+split = (keyed.join(weights, on=["activity", "key_product"])
+    .with_columns(factor=pl.col("value")
+        / pl.col("value").sum()
+            .over("year", "iea_flow", "iea_product")))
+```
+:::
+::::
+
+# Étape 4. Compiler les tableaux {.theme-section}
+
+Comment un bilan et un ensemble de décisions deviennent-ils des tableaux des ressources et des emplois ?
 
 ## Ce que dit la matrice {.theme-content}
 
@@ -118,14 +259,18 @@ Pour chaque **flux** et chaque **produit** du bilan :
 - pour quelle **activité**,
 - dans quelle **proportion** ; les proportions d'un flux somment à un.
 
-## Matrices par défaut et tunisienne
+## Matrices par défaut et tunisienne {.concept}
+
+::: {.roadmap}
+[1 · Lire les sources]{.done} [2 · Harmoniser]{.done} [3 · Répartir]{.done} [4 · Compiler]{.now} [5 · Résidence]{} [6 · Contrôler et publier]{}
+:::
 
 - La matrice par défaut de l'outil attribue chaque flux à une **section de la CITI**.
 - La matrice tunisienne remplace les lignes des flux couverts par **une ligne par branche**, avec le facteur de la clé.
 - Une matrice par année, car les clés changent chaque année.
 - Les importations, les exportations et les variations de stocks gardent les lignes par défaut.
 
-## Où la Tunisie s'écarte du défaut
+## Où la Tunisie s'écarte du défaut {.decision}
 
 ```{python}
 gt(changes.filter(pl.col("changed")).select(pl.col("iea_flow").alias("Flux"), pl.col("default_sections").alias("Défaut"),
@@ -135,13 +280,59 @@ gt(changes.filter(pl.col("changed")).select(pl.col("iea_flow").alias("Flux"), pl
 
 `{python} changes.filter(pl.col("changed"))["iea_flow"].n_unique()` flux changent de section ; tous les autres ne font que gagner en détail.
 
-## Ce que fait le convertisseur
+## Ce que fait le convertisseur {.concept}
 
 1. Il donne à chaque flux son titre (approvisionnement, transformation, consommation propre, consommation finale).
 2. Il enregistre la production primaire comme une **ressource naturelle** fournie par l'environnement et utilisée par la branche qui l'extrait.
 3. Il multiplie chaque valeur du bilan par ses facteurs.
 4. Il transforme les sorties de transformation en **ressources** de produits énergétiques.
 5. Il crée, pour chaque emploi d'énergie, un **résidu** de même montant qui retourne à l'environnement.
+
+## L'énergie se conserve : une centrale en `{python} LAST` {.example}
+
+```{python}
+rows = [["Produit", "Entrée (TJ)", "Sortie (TJ)"]]
+rows += [[p, num(-t), ""] for p, t in plant.filter(pl.col("tj") < 0).sort("tj").select("iea_product", "tj").iter_rows()]
+rows += [["Électricité", "", num(plant_out)]]
+n = len(rows)
+excel(rows, formula=f"=SUM(B2:B{n - 1})", hit=(n, 1), cell=f"B{n + 1}",
+      total=["Total", num(plant_in), num(plant_out)])
+```
+
+Les centrales transforment `{python} pj(plant_in)` PJ de combustibles en `{python} pj(plant_out)` PJ d'électricité : un rendement de `{python} pct(plant_out / plant_in)`. Le convertisseur enregistre la différence comme un **résidu d'énergie** rendu à l'environnement.
+
+## L'étape 4 dans le pipeline {.script}
+
+:::: {.columns}
+::: {.column width="42%"}
+::: {.script-card}
+::: {.script-name}
+scripts/pefa/12 and 13
+:::
+- **Lit** les clés, le bilan au format du modèle et la matrice par défaut du PEFA Converter.
+- **Fait** 12 remplace les lignes des flux couverts, une matrice par année ; 13 multiplie le bilan par la matrice et écrit les résidus.
+- **Écrit** `concordance_matrix.parquet`, `pefa.parquet`.
+- **Contrôle** les facteurs somment à un ; la couche explicite égale l'outil à 1e-9 PJ près.
+:::
+:::
+::: {.column width="58%"}
+```python
+# Every use of energy generates an energy residual
+# supplied by the user and absorbed by the environment;
+# non-energy use ends in accumulation.
+residuals = downstream.with_columns(
+    PEFA_Target_Product=pl.when(non_energy)
+        .then(pl.lit("Residuals from end-use for non-energy purposes"))
+        .when(end_use).then(pl.lit("Energy residuals from end-use"))
+        .otherwise(pl.lit("Energy residuals from losses")),
+    PEFA_Quadrant=pl.lit("Supply"))
+absorption = residuals.with_columns(
+    PEFA_Quadrant=pl.lit("Use"),
+    PEFA_Target_Activity=pl.when(non_energy)
+        .then(pl.lit("Acc")).otherwise(pl.lit("Env")))
+```
+:::
+::::
 
 ## De l'origine à l'emploi en `{python} LAST`
 

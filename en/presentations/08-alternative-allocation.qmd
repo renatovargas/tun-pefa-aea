@@ -15,9 +15,9 @@ Click inside the slides and use the arrow keys to move. Press `F` for full scree
 
 ## In this presentation
 
-- Allocation factors from the supply and use tables, guided by the national inventory document
-- Households split by purpose: housing, transport and other
-- Results compared with the main accounts, and an energy-first cross-check
+- Why allocation deserves a second method, and the four steps of the alternative
+- Two drivers for the same category, worked through; households by purpose
+- Comparison with the main accounts, an energy-first cross-check, and what to keep
 
 ## Related document
 

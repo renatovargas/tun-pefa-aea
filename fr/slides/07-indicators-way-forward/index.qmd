@@ -38,7 +38,9 @@ hh_g = {y: g.filter(pl.col("year") == y, pl.col("activity") == "HH")["ghg_kt"].s
 2. Indicateurs de base et formats de diffusion.
 3. Ce qu'il faut pour produire les comptes chaque année.
 
-# Indicateurs et diffusion
+# Indicateurs et diffusion {.theme-section}
+
+Qu'apprend-on des comptes qu'aucune source seule ne pourrait dire ?
 
 ## Qui utilise les comptes
 
@@ -46,6 +48,19 @@ hh_g = {y: g.filter(pl.col("year") == y, pl.col("activity") == "HH")["ghg_kt"].s
 - **Planification économique** : le contenu en énergie et en émissions de la croissance.
 - **Modélisation** : les modèles entrées-sorties et d'équilibre général ont besoin de l'énergie et des émissions par branche.
 - **Déclarations internationales** : formats du SCEE, d'Eurostat et de l'OCDE, et comparaison avec les autres pays.
+
+## Un indicateur est le rapport de deux comptes {.concept}
+
+| Numérateur, tiré des comptes de l'énergie ou des émissions | Dénominateur | Indicateur |
+|:--|:--|:--|
+| Énergie utilisée par une branche (TJ) | Sa valeur ajoutée (millions de TND) | Intensité énergétique |
+| Émissions d'une branche (t éq. CO2) | Sa valeur ajoutée (millions de TND) | Intensité d'émission |
+| Émissions des ménages (t éq. CO2) | Consommation des ménages (millions de TND) | Émissions par dinar dépensé |
+| CO2 des combustibles d'une branche (t) | Son énergie fossile (TJ) | Facteur d'émission implicite |
+| Énergie de l'économie (TJ), dans le temps | PIB à prix constants, dans le temps | Découplage |
+
+- Le numérateur et le dénominateur partagent **les mêmes branches et la même résidence** : le rapport ne demande aucune autre correspondance.
+- Avec un bilan et un inventaire seuls, chacun de ces rapports demanderait sa propre correspondance, non documentée.
 
 ## Indicateurs de base
 
@@ -100,7 +115,9 @@ fig.tight_layout(); plt.close(fig); fig
 - Les révisions suivent celles des sources ; le pipeline recompile toute la série en une minute.
 - Des métadonnées et des notes de révision accompagnent chaque publication.
 
-# Perspectives
+# Perspectives {.theme-section}
+
+Comment les comptes deviennent-ils un produit statistique régulier ?
 
 ## Ce qui existe aujourd'hui {.theme-content}
 
@@ -119,6 +136,50 @@ flowchart LR
   D --> C
   C --> E["Publier classeurs,<br/>documents, explorateur"]
 ```
+
+## Une nouvelle année, hier et aujourd'hui {.concept}
+
+| Tâche | Compiler à la main | Avec le pipeline |
+|:--|:--|:--|
+| Intégrer le nouveau bilan | Coller, puis réparer les formules des lignes qui ont bougé | Copier le fichier dans `data/sources/` ; les libellés sont lus |
+| Une nouvelle ligne ou un nouveau libellé apparaît | Découvert plus tard, ou jamais | Le traitement s'arrête et le nomme ; une ligne est ajoutée à une table |
+| Mettre à jour les clés | Copier le nouveau TRE, refaire les liens | Lues automatiquement pour la nouvelle année |
+| Contrôler le résultat | À l'œil | Chaque contrôle, à chaque fois |
+| Réviser les années passées | Refaire chaque classeur | Réexécuter toute la série |
+| Produire trois langues | Traduire chaque tableau | Écrites par le même code |
+
+## Une nouvelle année dans le pipeline {.script}
+
+:::: {.columns}
+::: {.column width="42%"}
+::: {.script-card}
+::: {.script-name}
+scripts/run_pipeline.py
+:::
+- **Exécute** les étapes dans l'ordre : extraction, énergie, émissions, alternative, rapport.
+- **S'arrête** au premier contrôle en échec, en nommant le script et le contrôle.
+- **Prend** environ 20 secondes pour toute la série.
+- **Ensuite** `scripts/render.sh` réécrit les documents, les diapositives et l'explorateur de données à partir des nouvelles tables.
+:::
+:::
+::: {.column width="58%"}
+```python
+PIPELINE = {
+    "extract": ["extract/01_extract_energy_balances",
+                "extract/02_extract_crt_inventory",
+                "extract/03_extract_supply_use_tables"],
+    "pefa": ["pefa/10_map_balance_to_iea_template",
+             "pefa/11_build_activity_keys", ...,
+             "pefa/15_export_pefa"],
+    "aea": ["aea/20_prepare_ghg_inventory", ...,
+            "aea/24_export_aea"],
+    "alternative": ["aea/25_alternative_allocation",
+                    "aea/26_energy_first_check"],
+    "report": ["report/30_publish_tables"],
+}
+```
+:::
+::::
 
 ## Rôles
 

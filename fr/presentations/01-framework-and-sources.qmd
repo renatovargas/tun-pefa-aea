@@ -15,9 +15,10 @@ Cliquez dans les diapositives et utilisez les flèches pour avancer. Appuyez sur
 
 ## Dans cette présentation
 
-- Pourquoi les statistiques de l'énergie et des émissions ont besoin de comptes
-- Le SCEE : flux d'énergie, tableaux des ressources et des emplois, territoire et résidence
-- Le bilan énergétique, les tableaux des ressources et des emplois et l'inventaire
+- Pourquoi les statistiques de l'énergie et des émissions ont besoin de comptes, et ce qu'est un compte
+- Le SCEE : flux d'énergie, tableau physique des ressources et des emplois, territoire et résidence
+- Les six étapes des statistiques aux comptes, et les décisions de chacune
+- Le bilan énergétique, les tableaux des ressources et des emplois et l'inventaire, et leur lecture
 
 ## Document associé
 

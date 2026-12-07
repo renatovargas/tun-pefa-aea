@@ -35,6 +35,72 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
     /* CSS for citations */
     div.csl-bib-body { }
     div.csl-entry {
@@ -56,7 +122,7 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-25ef1c95f2d01d0720450c85343e7e14.css">
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-7838209868fe4ae8690cd88677d03fe6.css">
   <link href="../../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -177,15 +243,16 @@ Achille Pegoue
 <section id="what-this-presentation-covers" class="slide level2 theme-content">
 <h2>What this presentation covers</h2>
 <ol type="1">
-<li>Why statistics on energy and emissions need accounts.</li>
+<li>Why statistics on energy and emissions need accounts, and what an account is.</li>
 <li>The System of Environmental-Economic Accounting (SEEA) and its energy and emissions accounts.</li>
+<li>The six steps that turn statistics into accounts, and the decisions they involve.</li>
 <li>The three Tunisian sources that feed the accounts, and what each brings.</li>
 </ol>
 </section>
 <section>
-<section id="why-accounts" class="title-slide slide level1 center">
+<section id="why-accounts" class="title-slide slide level1 theme-section center">
 <h1>Why accounts?</h1>
-
+<p>Three statistical systems describe the same economy. Why is none of them enough?</p>
 </section>
 <section id="three-systems-describe-the-same-economy" class="slide level2">
 <h2>Three systems describe the same economy</h2>
@@ -240,6 +307,57 @@ Achille Pegoue
 </ul>
 <p>These questions need energy and emissions <strong>organised like the national accounts</strong>.</p>
 </section>
+<section id="what-an-account-is" class="slide level2 concept">
+<h2>What an account is</h2>
+<ul>
+<li>An <strong>account</strong> is a table that records flows between economic units with one set of classifications and one rule: for every item, what is supplied equals what is used.</li>
+<li>A business keeps accounts in money; the SEEA keeps the same kind of accounts in <strong>joules</strong> and in <strong>tonnes</strong>.</li>
+<li>The columns are the units of the national accounts: industries, households, the rest of the world.</li>
+<li>The rows are what flows: energy products, natural inputs, residuals, gases.</li>
+</ul>
+<div class="why">
+<p>Because the rows must balance and the columns are those of the national accounts, energy and emissions can be added up, checked and divided by output or value added.</p>
+</div>
+</section>
+<section id="why-accounts-are-worth-the-effort" class="slide level2 concept">
+<h2>Why accounts are worth the effort</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Property</th>
+<th style="text-align: left;">What it means</th>
+<th style="text-align: left;">What it allows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Complete</strong></td>
+<td style="text-align: left;">Every joule and every tonne has a supplier and a user</td>
+<td style="text-align: left;">Gaps and double counting become visible</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Consistent</strong></td>
+<td style="text-align: left;">Same industries, households and residence as the national accounts</td>
+<td style="text-align: left;">Intensities, input-output models, scenarios</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Comparable</strong></td>
+<td style="text-align: left;">One international standard, the SEEA</td>
+<td style="text-align: left;">Comparison over time and between countries</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Transparent</strong></td>
+<td style="text-align: left;">Bridge tables reconcile the accounts with the balance and the inventory</td>
+<td style="text-align: left;">Users can trace every difference to its cause</td>
+</tr>
+</tbody>
+</table>
+</section>
 <section id="the-seea-an-international-standard" class="slide level2">
 <h2>The SEEA, an international standard</h2>
 <ul>
@@ -250,11 +368,11 @@ Achille Pegoue
 </ul>
 </section></section>
 <section>
-<section id="energy-in-the-seea" class="title-slide slide level1 center">
+<section id="energy-in-the-seea" class="title-slide slide level1 theme-section center">
 <h1>Energy in the SEEA</h1>
-
+<p>Where does energy come from, where does it go, and who is responsible for each flow?</p>
 </section>
-<section id="three-kinds-of-energy-flows" class="slide level2 theme-content">
+<section id="three-kinds-of-energy-flows" class="slide level2 concept">
 <h2>Three kinds of energy flows</h2>
 <ul>
 <li><strong>Energy from natural inputs</strong> flows from the environment into the economy: crude oil and gas when extracted, sun, wind, biomass.</li>
@@ -284,7 +402,7 @@ Achille Pegoue
 </div>
 </div>
 </section>
-<section id="energy-is-conserved" class="slide level2">
+<section id="energy-is-conserved" class="slide level2 concept">
 <h2>Energy is conserved</h2>
 <ul>
 <li>Energy is neither created nor destroyed; it changes form <span class="citation" data-cites="seeaenergy2019">(<a href="#/references" role="doc-biblioref" onclick="">United Nations, 2019</a>, paras 2.14 to 2.21)</span>.</li>
@@ -293,52 +411,224 @@ Achille Pegoue
 <li>So every use of energy has a matching residual, and the totals of the tables exceed the energy actually consumed. This is a feature, not an error.</li>
 </ul>
 </section>
-<section id="supply-and-use-tables-in-physical-units" class="slide level2">
-<h2>Supply and use tables in physical units</h2>
-<table class="caption-top">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Rows (flows)</th>
-<th style="text-align: left;">Supply: who provides it</th>
-<th style="text-align: left;">Use: who receives it</th>
+<section id="the-physical-supply-and-use-table" class="slide level2 concept">
+<h2>The physical supply and use table</h2>
+<table class="psut">
+<tbody><tr>
+<th>
+</th>
+<th class="block" colspan="5">
+Supply: who provides
+</th>
+<th class="gap">
+</th>
+<th class="block" colspan="5">
+Use: who receives
+</th>
 </tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Natural inputs</td>
-<td style="text-align: left;">Environment</td>
-<td style="text-align: left;">Industries that extract</td>
+<tr>
+<th>
+</th>
+<th>
+Industries
+</th>
+<th>
+Households
+</th>
+<th>
+Accumulation
+</th>
+<th>
+Rest of the world
+</th>
+<th>
+Environment
+</th>
+<th class="gap">
+</th>
+<th>
+Industries
+</th>
+<th>
+Households
+</th>
+<th>
+Accumulation
+</th>
+<th>
+Rest of the world
+</th>
+<th>
+Environment
+</th>
 </tr>
-<tr class="even">
-<td style="text-align: left;">Energy products</td>
-<td style="text-align: left;">Industries, imports</td>
-<td style="text-align: left;">Industries, households, exports, stocks</td>
+<tr>
+<td class="rowhead">
+Natural inputs
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td class="ni">
+Oil, gas, sun, wind, wood
+</td>
+<td class="gap">
+</td>
+<td class="ni">
+Extraction
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
 </tr>
-<tr class="odd">
-<td style="text-align: left;">Energy residuals</td>
-<td style="text-align: left;">Industries, households</td>
-<td style="text-align: left;">Environment, accumulation</td>
+<tr>
+<td class="rowhead">
+Energy products
+</td>
+<td class="ep">
+Output
+</td>
+<td>
+</td>
+<td>
+</td>
+<td class="ep">
+Imports
+</td>
+<td>
+</td>
+<td class="gap">
+</td>
+<td class="ep">
+Intermediate consumption
+</td>
+<td class="ep">
+Final consumption
+</td>
+<td class="ep">
+Stock changes
+</td>
+<td class="ep">
+Exports
+</td>
+<td>
+</td>
 </tr>
-</tbody>
-</table>
-<p>For every row, <strong>supply equals use</strong>. Columns are the units of the national accounts.</p>
+<tr>
+<td class="rowhead">
+Energy residuals
+</td>
+<td class="er">
+Losses and end use
+</td>
+<td class="er">
+End use
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td class="gap">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td class="er">
+Kept in products
+</td>
+<td>
+</td>
+<td class="er">
+Heat, losses, flaring
+</td>
+</tr>
+</tbody></table>
+<p>For every row, <strong>supply equals use</strong>. The columns are the units of the national accounts <span class="citation" data-cites="seeaenergy2019 eurostat2014pefa">(<a href="#/references" role="doc-biblioref" onclick="">Eurostat, 2014</a>; <a href="#/references" role="doc-biblioref" onclick="">United Nations, 2019</a>)</span>.</p>
 </section>
-<section id="territory-and-residence" class="slide level2">
-<h2>Territory and residence</h2>
+<section id="reading-the-table" class="slide level2 concept">
+<h2>Reading the table</h2>
 <ul>
-<li>The energy balance records what happens <strong>on the territory</strong>.</li>
-<li>The accounts record what <strong>resident units</strong> do, wherever they are <span class="citation" data-cites="eurostat2014pefa">(<a href="#/references" role="doc-biblioref" onclick="">Eurostat, 2014</a>, paras 41 to 48)</span>.</li>
-<li>A Tunisian airline refuelling in Paris: in the accounts, not in the balance.</li>
-<li>A foreign ship refuelling in Radès: in the balance (bunkers), not in the accounts.</li>
-<li>A <strong>bridge table</strong> reconciles the two totals.</li>
+<li><strong>Green</strong>: the environment supplies natural inputs; the extracting industry receives them.</li>
+<li><strong>Blue</strong>: energy products are produced or imported, then consumed, stored or exported, as in the monetary supply and use tables.</li>
+<li><strong>Orange</strong>: every use of energy returns as a residual to the environment, or stays in products such as bitumen.</li>
+<li>A blank cell is a flow the framework rules out. Each filled cell is a number the compiler must find in the sources.</li>
 </ul>
 </section>
-<section id="emissions-in-the-seea" class="slide level2">
+<section id="one-set-of-columns-two-units" class="slide level2 concept">
+<h2>One set of columns, two units</h2>
+<div class="cell" data-reveal="true" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart LR
+  SUT["Monetary supply and use tables&lt;br/&gt;value added of industry 23&lt;br/&gt;(million TND)"] --&gt; IND{{"Same industry&lt;br/&gt;same residence"}}
+  PEFA["Energy accounts&lt;br/&gt;energy used by industry 23&lt;br/&gt;(TJ)"] --&gt; IND
+  AEA["Emissions accounts&lt;br/&gt;emissions of industry 23&lt;br/&gt;(kt CO2 eq)"] --&gt; IND
+  IND --&gt; R["Energy intensity, emission intensity,&lt;br/&gt;input-output and scenario models"]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p>Because the energy and emissions accounts reuse the columns of the national accounts, their numbers can be divided by money values without any further correspondence.</p>
+</section>
+<section id="territory-and-residence" class="slide level2 concept">
+<h2>Territory and residence</h2>
+<table class="residence">
+<tbody><tr>
+<th>
+</th>
+<th>
+On the Tunisian territory
+</th>
+<th>
+Abroad
+</th>
+</tr>
+<tr>
+<th>
+Resident unit
+</th>
+<td class="both">
+<b>Balance and accounts</b>A Tunisian truck refuelling in Sfax
+</td>
+<td class="accounts">
+<b>Accounts only</b>A Tunisian airline refuelling in Paris
+</td>
+</tr>
+<tr>
+<th>
+Non-resident unit
+</th>
+<td class="territory">
+<b>Balance only</b>A foreign ship refuelling in Radès
+</td>
+<td class="none">
+<b>Neither</b>A foreign airline refuelling in Lyon
+</td>
+</tr>
+</tbody></table>
+<ul>
+<li>The energy balance and the inventory follow the <strong>territory</strong>; the accounts follow <strong>residence</strong>, as the national accounts do <span class="citation" data-cites="eurostat2014pefa">(<a href="#/references" role="doc-biblioref" onclick="">Eurostat, 2014</a>, paras 41 to 48)</span>.</li>
+<li>A <strong>bridge table</strong> reconciles the two totals, item by item.</li>
+</ul>
+</section>
+<section id="emissions-in-the-seea" class="slide level2 concept">
 <h2>Emissions in the SEEA</h2>
 <ul>
 <li>Emissions are <strong>residual flows</strong> into the atmosphere <span class="citation" data-cites="seea2014">(<a href="#/references" role="doc-biblioref" onclick="">United Nations et al., 2014</a>)</span>.</li>
@@ -348,12 +638,150 @@ Achille Pegoue
 </ul>
 </section></section>
 <section>
-<section id="the-tunisian-sources" class="title-slide slide level1 center">
-<h1>The Tunisian sources</h1>
+<section id="from-statistics-to-accounts" class="title-slide slide level1 theme-section center">
+<h1>From statistics to accounts</h1>
+<p>What does a compiler actually do, and where are the decisions?</p>
+</section>
+<section id="six-steps-in-every-compilation" class="slide level2 smaller">
+<h2>Six steps in every compilation</h2>
+<div class="roadmap">
+<p><span>1 · Read the sources</span> <span>2 · Harmonise</span> <span>3 · Allocate</span> <span>4 · Compile</span> <span>5 · Residence</span> <span>6 · Check and publish</span></p>
+</div>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Question it answers</th>
+<th style="text-align: left;">Energy</th>
+<th style="text-align: left;">Emissions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1. Read the sources</td>
+<td style="text-align: left;">What exactly do the files say, year after year?</td>
+<td style="text-align: left;">01, 03</td>
+<td style="text-align: left;">02, 03</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2. Harmonise</td>
+<td style="text-align: left;">Which international item is each row and column?</td>
+<td style="text-align: left;">10</td>
+<td style="text-align: left;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3. Allocate</td>
+<td style="text-align: left;">Which industry or household uses or emits each flow?</td>
+<td style="text-align: left;">11, 12</td>
+<td style="text-align: left;">21</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4. Compile</td>
+<td style="text-align: left;">What do the supply and use tables look like?</td>
+<td style="text-align: left;">13</td>
+<td style="text-align: left;">22</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5. Residence</td>
+<td style="text-align: left;">What do residents do abroad, and non-residents here?</td>
+<td style="text-align: left;">12, 14</td>
+<td style="text-align: left;">22, 23</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6. Check and publish</td>
+<td style="text-align: left;">Do the tables balance and make sense?</td>
+<td style="text-align: left;">14, 15</td>
+<td style="text-align: left;">23, 24</td>
+</tr>
+</tbody>
+</table>
+<p>The numbers are the scripts of the pipeline that carry out each step.</p>
+</section>
+<section id="decisions-at-every-step" class="slide level2 decision">
+<h2>Decisions at every step</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">A typical decision</th>
+<th style="text-align: left;">How it is settled</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Read</td>
+<td style="text-align: left;">The 2015 balance has a row « Fabrications métalliques »: iron and steel, or machinery?</td>
+<td style="text-align: left;">Read the label, record the choice</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Harmonise</td>
+<td style="text-align: left;">Wind power appears in a line of transfers between products</td>
+<td style="text-align: left;">Move it to power plants, as the IEA does</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Allocate</td>
+<td style="text-align: left;">Who burns the diesel of road transport?</td>
+<td style="text-align: left;">A key from the national accounts</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Residence</td>
+<td style="text-align: left;">Fuel bought abroad by Tunisian airlines</td>
+<td style="text-align: left;">Data from the OECD, or the tool default</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Check</td>
+<td style="text-align: left;">Is a gap of 3 ktoe an error or rounding?</td>
+<td style="text-align: left;">A tolerance written next to the check</td>
+</tr>
+</tbody>
+</table>
+<p>Each decision used to live in a spreadsheet formula. Here, each one is <strong>a row in a table with its reason</strong>.</p>
+</section>
+<section id="the-same-decisions-then-and-now" class="slide level2 concept">
+<h2>The same decisions, then and now</h2>
+<div class="columns">
+<div class="column" style="width:48%;">
+<p><strong>Compiling by hand</strong></p>
+<ul>
+<li>Copy the balance into a workbook.</li>
+<li>Type a share in a cell, link it to another sheet.</li>
+<li>Copy the formulas to the next year, adjust the rows that moved.</li>
+<li>The reason for a choice lives in the compiler’s memory.</li>
+</ul>
+</div><div class="column" style="width:4%;">
 
+</div><div class="column" style="width:48%;">
+<p><strong>Compiling with the pipeline</strong></p>
+<ul>
+<li>Read the files as received, by their labels.</li>
+<li>Each choice is one row of a lookup table, with its reason.</li>
+<li>The same code runs for every year.</li>
+<li>Checks run every time and stop the run on any error.</li>
+</ul>
+</div></div>
+<p>The method is the same. What changes is that every decision can be <strong>seen, discussed and changed in one place</strong>.</p>
+</section></section>
+<section>
+<section id="the-tunisian-sources" class="title-slide slide level1 theme-section center">
+<h1>The Tunisian sources</h1>
+<p>Step 1: what does each source bring, and what does it lack?</p>
 </section>
 <section id="three-sources" class="slide level2">
 <h2>Three sources</h2>
+<div class="roadmap">
+<p><span class="now">1 · Read the sources</span> <span>2 · Harmonise</span> <span>3 · Allocate</span> <span>4 · Compile</span> <span>5 · Residence</span> <span>6 · Check and publish</span></p>
+</div>
 <table class="caption-top">
 <colgroup>
 <col style="width: 25%">
@@ -403,7 +831,7 @@ Achille Pegoue
 </section>
 <section id="production-and-imports" class="slide level2">
 <h2>Production and imports</h2>
-<div id="ac42acb2" class="cell" data-fig-height="3.6" data-fig-width="9" data-execution_count="3">
+<div id="83bd1a3a" class="cell" data-fig-height="3.6" data-fig-width="9" data-execution_count="3">
 <div class="cell-output cell-output-display" data-execution_count="3">
 <div>
 <figure>
@@ -443,7 +871,7 @@ Achille Pegoue
 </section>
 <section id="emissions-by-gas" class="slide level2">
 <h2>Emissions by gas</h2>
-<div id="61f9f9f6" class="cell" data-fig-height="3.8" data-fig-width="9" data-execution_count="4">
+<div id="b9ca0f0c" class="cell" data-fig-height="3.8" data-fig-width="9" data-execution_count="4">
 <div class="cell-output cell-output-display" data-execution_count="4">
 <div>
 <figure>
@@ -452,6 +880,46 @@ Achille Pegoue
 </div>
 </div>
 </div>
+</section>
+<section id="reading-files-that-change" class="slide level2 decision">
+<h2>Reading files that change</h2>
+<ul>
+<li>Published workbooks are made for reading, not for machines: merged headers, subtotals, rows that move between years.</li>
+<li>In 2015 the balance has 22 product columns, in 2016 it has 24, from 2017 it has 23; two industrial rows were merged.</li>
+<li><strong>Decision</strong>: never read a cell by its position. Each row and column is found by its label, and every label must exist in a lookup table.</li>
+<li>An unknown label <strong>stops</strong> the run, so a change of layout is noticed the first time it happens.</li>
+</ul>
+</section>
+<section id="step-1-in-the-pipeline" class="slide level2 script">
+<h2>Step 1 in the pipeline</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<div class="script-card">
+<div class="script-name">
+<p>scripts/extract/01 to 03</p>
+</div>
+<ul>
+<li><strong>Reads</strong> the balances, the CRT workbooks and the supply and use tables, as received.</li>
+<li><strong>Does</strong> finds rows and columns by their labels and stacks all years in long format.</li>
+<li><strong>Writes</strong> one Parquet table per source in <code>data/intermediate/</code>.</li>
+<li><strong>Checks</strong> totals equal their parts; <code>Data</code> equals <code>Summary2</code>; supply equals use.</li>
+</ul>
+</div>
+</div><div class="column" style="width:55%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-label="1"></a><span class="co"># 01_extract_energy_balances.py (excerpt)</span></span>
+<span id="cb1-2"><a aria-label="2"></a><span class="co"># The header is the row that starts with "en 1000 tep",</span></span>
+<span id="cb1-3"><a aria-label="3"></a><span class="co"># wherever it is in the sheet.</span></span>
+<span id="cb1-4"><a aria-label="4"></a>header <span class="op">=</span> rows.<span class="bu">filter</span>(</span>
+<span id="cb1-5"><a aria-label="5"></a>    pl.col(<span class="st">"column_0"</span>).<span class="bu">str</span>.starts_with(<span class="st">"en 1000 tep"</span>))[<span class="st">"index"</span>][<span class="dv">0</span>]</span>
+<span id="cb1-6"><a aria-label="6"></a></span>
+<span id="cb1-7"><a aria-label="7"></a><span class="co"># Every label must have a code; otherwise the run stops.</span></span>
+<span id="cb1-8"><a aria-label="8"></a>coded <span class="op">=</span> <span class="bu">long</span>.join(flows, on<span class="op">=</span>[<span class="st">"block"</span>, <span class="st">"flow_source"</span>], how<span class="op">=</span><span class="st">"left"</span>) <span class="op">\</span></span>
+<span id="cb1-9"><a aria-label="9"></a>            .join(products, on<span class="op">=</span><span class="st">"product_source"</span>, how<span class="op">=</span><span class="st">"left"</span>)</span>
+<span id="cb1-10"><a aria-label="10"></a>missing <span class="op">=</span> coded.<span class="bu">filter</span>(pl.col(<span class="st">"flow"</span>).is_null()</span>
+<span id="cb1-11"><a aria-label="11"></a>                       <span class="op">|</span> pl.col(<span class="st">"product"</span>).is_null())</span>
+<span id="cb1-12"><a aria-label="12"></a><span class="cf">if</span> missing.height:</span>
+<span id="cb1-13"><a aria-label="13"></a>    <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"Labels without a code: ..."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></div>
 </section>
 <section id="what-each-source-brings" class="slide level2">
 <h2>What each source brings</h2>

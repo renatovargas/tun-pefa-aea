@@ -30,22 +30,55 @@ scope = dict(inv.group_by("scope").agg(pl.col("kt_co2_eq").sum()).iter_rows())
 bio = inv.filter(pl.col("gas") == "CO2bio")["kt"].sum()
 road = aea.filter(pl.col("year") == LAST, pl.col("gas") == "GHG", pl.col("source").str.starts_with("1.A.3.b"), pl.col("activity").is_in(ACTS))
 road_hh = road.filter(pl.col("activity") == "HH")["kt_co2_eq"].sum() / road["kt_co2_eq"].sum()
+rules = lookup("crt_to_activities")
+prefixes = rules["prefix"].to_list()
+def covering(code):
+    return [p for p in prefixes if code == p or code.startswith(p + ".")]
 ```
 
 ## Contenu de cette présentation {.theme-content}
 
-1. Ce que sont les comptes des émissions atmosphériques, et leur lien avec l'inventaire.
-2. L'inventaire tunisien : gaz, périmètre et fichiers.
-3. Comment les catégories de l'inventaire deviennent des branches et des ménages.
+1. Ce que sont les comptes des émissions, et leur lien avec l'inventaire.
+2. **Lire et harmoniser** : l'inventaire tunisien, ses gaz, son périmètre et ses fichiers.
+3. **Répartir** : comment les catégories de l'inventaire deviennent des branches et des ménages, et les décisions que cela demande.
 
-# Comptes et inventaire
+# Comptes et inventaire {.theme-section}
 
-## Pourquoi des comptes des émissions ?
+L'inventaire compte déjà chaque tonne. Qu'apportent les comptes ?
+
+## Pourquoi des comptes des émissions ? {.concept}
 
 - L'inventaire classe les émissions par **procédé** : combustion dans les industries énergétiques, transport routier, fermentation entérique, décharges [@ipcc2006].
 - Il ne dit pas **quelles unités économiques** émettent.
 - Les comptes réorganisent les mêmes émissions par **branche** et pour les **ménages**, comme les comptes nationaux [@eurostat2015aea].
 - Les émissions peuvent alors être rapprochées de la production, de la valeur ajoutée, de l'emploi et des comptes de l'énergie.
+
+## Le compte des émissions sous forme de tableau {.concept}
+
+<table class="psut">
+<tr><th></th><th class="block" colspan="4">Ressources : qui émet</th><th class="gap"></th><th class="block">Emplois : qui reçoit</th></tr>
+<tr><th></th><th>24 branches</th><th>Ménages : transport</th><th>Ménages : chauffage et froid</th><th>Ménages : autres</th><th class="gap"></th><th>Environnement</th></tr>
+<tr><td class="rowhead">CO2</td><td class="er">Combustibles, ciment</td><td class="er">Voitures</td><td class="er">Gaz, GPL</td><td></td><td class="gap"></td><td class="er">L'atmosphère</td></tr>
+<tr><td class="rowhead">CH4</td><td class="er">Élevage, décharges, fuites de gaz</td><td></td><td></td><td></td><td class="gap"></td><td class="er">L'atmosphère</td></tr>
+<tr><td class="rowhead">N2O</td><td class="er">Sols, effluents</td><td></td><td></td><td></td><td class="gap"></td><td class="er">L'atmosphère</td></tr>
+<tr><td class="rowhead">Gaz fluorés</td><td class="er">Réfrigération, appareillage électrique</td><td class="er">Climatisation des voitures</td><td class="er">Réfrigérateurs</td><td class="er">Aérosols</td><td class="gap"></td><td class="er">L'atmosphère</td></tr>
+</table>
+
+- Les émissions sont des **résidus**, la ligne orange du tableau de l'énergie, ici détaillée par gaz [@seea2014].
+- Les colonnes sont les mêmes que dans les comptes nationaux et les comptes de l'énergie ; un **tableau de passage** placé dessous mène au total de l'inventaire.
+
+## Même total, autre question {.concept}
+
+```{mermaid}
+flowchart LR
+  A["Inventaire 1.A.3.b<br/>Transport routier"] --> H["Comptes : ménages"]
+  A --> T["Comptes : 49 Transport"]
+  A --> O["Comptes : autres branches"]
+  B["Inventaire 1.A.4.b<br/>Résidentiel"] --> H
+  C["Inventaire 5.A<br/>Décharges"] --> W["Comptes : 36 Eau et déchets"]
+```
+
+Les mêmes tonnes sont reclassées. Une catégorie peut aller à une seule unité, ou être partagée entre plusieurs.
 
 ## L'inventaire tunisien
 
@@ -53,7 +86,7 @@ road_hh = road.filter(pl.col("activity") == "HH")["kt_co2_eq"].sum() / road["kt_
 - Lignes directrices 2006 du GIEC, déclaration dans les tableaux communs de notification (CRT) de la CCNUCC.
 - En `{python} LAST` : **`{python} mt(scope["inventory"])` Mt éq. CO2** hors utilisation des terres ; l'utilisation des terres est un puits net de `{python} mt(scope["lulucf"])` Mt.
 
-## Les gaz à effet de serre et leur unité commune
+## Les gaz à effet de serre et leur unité commune {.concept}
 
 | Gaz | Principales sources | PRG (AR5) |
 |:--|:--|--:|
@@ -72,11 +105,13 @@ Chaque gaz est pondéré par son potentiel de réchauffement global à 100 ans [
 charts.emissions_by_gas(figsize=(9, 3.8))
 ```
 
-## Périmètre des comptes
+## Périmètre des comptes {.decision}
 
 - **Inclus** : CO2, CH4, N2O et gaz fluorés de l'énergie, des procédés industriels, de l'agriculture et des déchets.
 - **Exclus, dans le tableau de passage** : utilisation des terres, changement d'affectation des terres et foresterie [@eurostat2015aea, § 269].
 - **Éléments pour mémoire** : soutes internationales (1.D) et CO2 de la biomasse (`{python} mt(bio)` Mt en `{python} LAST`), dont le carbone a été prélevé récemment dans l'atmosphère.
+
+- L'utilisation des terres est exclue parce que ses flux ne sont pas des émissions d'unités économiques : ce sont des variations du carbone stocké dans les forêts et les sols.
 
 ## Deux fichiers d'entrée
 
@@ -87,14 +122,49 @@ charts.emissions_by_gas(figsize=(9, 3.8))
 
 Les totaux par secteur des deux fichiers concordent à `{python} num(check("20_prepare_ghg_inventory", "prepared_file_sectors")["value"], 3)` kt près.
 
-## Préparation de l'inventaire
+## Préparation de l'inventaire {.decision}
 
 - Le CO2, le CH4 et le N2O viennent de `Data`, pondérés par leurs potentiels de réchauffement.
 - Les gaz fluorés viennent de `Summary2`, où ils sont en équivalent CO2 par catégorie.
 - Chaque catégorie reçoit le code le plus détaillé de l'outil I2A dont elle relève.
 - Le total, utilisation des terres comprise, égale le total net de `Summary2`, une fois pris en compte un petit écart de N2O.
 
-# Des procédés aux unités économiques
+- **Pourquoi les PRG de l'AR5** : l'inventaire lui-même est déclaré avec l'AR5, si bien que les comptes et l'inventaire aboutissent au même total.
+
+## Les étapes 1 et 2 dans le pipeline {.script}
+
+:::: {.columns}
+::: {.column width="42%"}
+::: {.script-card}
+::: {.script-name}
+scripts/extract/02 and scripts/aea/20
+:::
+- **Lit** les feuilles `Data` et `Summary2` de chaque classeur CRT.
+- **Fait** garde CO2, CH4 et N2O de `Data`, les gaz fluorés de `Summary2` ; pondère par l'AR5 ; marque le périmètre et les éléments pour mémoire ; donne à chaque catégorie son code de l'outil.
+- **Écrit** `ghg_inventory.parquet`.
+- **Contrôle** `Data` contre `Summary2` ; le total contre le total net.
+:::
+:::
+::: {.column width="58%"}
+```python
+# CO2, CH4 and N2O by category,
+# in kt and in kt CO2 eq.
+emissions = (
+    crt.filter(pl.col("gas").is_in(list(GWP_AR5)))
+    .with_columns(crt=fix_code("crt"))
+    .group_by("year", "crt", "gas")
+    .agg(kt=pl.col("value").sum())
+    .with_columns(kt_co2_eq=pl.col("kt")
+        * pl.col("gas").replace_strict(GWP_AR5)))
+
+# GWP_AR5 = {"CO2": 1, "CH4": 28, "N2O": 265}
+```
+:::
+::::
+
+# Étape 3. Des procédés aux unités économiques {.theme-section}
+
+Qui exploite la source de chaque tonne ?
 
 ## Deux nomenclatures {.theme-content}
 
@@ -102,13 +172,49 @@ Les totaux par secteur des deux fichiers concordent à `{python} num(check("20_p
 - **Comptes** : qui émet. *Les ménages qui conduisent leur voiture, les camions de l'agro-alimentaire, les autobus de la branche transport.*
 - Les ménages apparaissent comme consommateurs : leurs voitures et leurs logements. Les ménages producteurs, comme les exploitations familiales, relèvent de leur branche.
 
-## La table des règles
+## Le principe : celui qui exploite la source {.concept}
+
+::: {.roadmap}
+[1 · Lire les sources]{.done} [2 · Harmoniser]{.done} [3 · Répartir]{.now} [4 · Compiler]{} [5 · Résidence]{} [6 · Contrôler et publier]{}
+:::
+
+- Les émissions appartiennent à l'**unité économique qui exploite le procédé**, comme l'énergie appartient à l'unité qui brûle le combustible [@eurostat2015aea].
+- Les **décharges** vont à qui exploite les sites : en Tunisie, la branche eau et déchets (36) [@eurostat2015aea, § 270].
+- Les **fuites de gaz** des gazoducs vont à l'exploitant du réseau ; celles des puits à l'extraction.
+- Les **voitures** des ménages vont aux ménages ; les voitures et camions des entreprises à leur branche.
+
+## Décisions courantes pour répartir les émissions {.decision}
+
+| Catégorie de l'inventaire | Affectée à | Raison |
+|:--|:--|:--|
+| 1.A.3.b Transport routier | Clé : branches et ménages | Même clé routière que les comptes de l'énergie |
+| 1.A.4.b Résidentiel | Ménages | Les logements sont les ménages en tant que consommateurs |
+| 1.B.2.b.iv, v Transport et distribution du gaz | 35 Électricité et gaz | L'exploitant du réseau |
+| 2.F.1.a Réfrigération commerciale | 45 Commerce | Les commerces et supermarchés exploitent les équipements |
+| 2.F.1.b Réfrigération domestique | Ménages | Les réfrigérateurs des logements |
+| 3 Agriculture | 01 Agriculture | Les exploitations, y compris familiales, en tant que producteurs |
+| 5 Déchets | 36 Eau et déchets | L'exploitant des décharges et des stations d'épuration |
+
+## La table des règles {.concept}
 
 - `crt_to_activities.csv` : un préfixe de codes CRT, une activité et une raison.
 - Chaque catégorie prend le **préfixe correspondant le plus long** :
   - « 3 » couvre toute l'agriculture ;
-  - « 1.A.4.b » remplace « 1.A.4 » pour les logements.
+  - « 1.B.2.b.iv » remplace « 1.B.2.b » pour le transport du gaz.
 - Une table courte couvre tout l'inventaire, et les exceptions restent visibles.
+
+## Le préfixe le plus long l'emporte {.example}
+
+```{python}
+codes = ["1.B.2.b.ii", "1.B.2.b.iv", "1.A.4.b.ii", "3.D.1.a", "5.A.3"]
+act = dict(zip(rules["prefix"], rules["activity"].fill_null("key")))
+t = pl.DataFrame([{"Catégorie": c, "Préfixes qui correspondent": ", ".join(sorted(covering(c), key=len)),
+                   "Règle retenue": max(covering(c), key=len), "Activité": act[max(covering(c), key=len)]} for c in codes])
+gt(t)
+```
+
+- « 1.B.2.b » envoie les fuites de gaz naturel à l'extraction ; le préfixe plus long « 1.B.2.b.iv » le remplace pour le transport, qui va à l'exploitant du réseau.
+- Une nouvelle sous-catégorie dans l'inventaire de l'an prochain est couverte automatiquement par la règle de sa catégorie parente.
 
 ## Exemples de règles
 
@@ -124,6 +230,35 @@ gt(m.filter(pl.col("prefix").is_in(["1.A.1.a", "1.A.2.f", "1.A.3.b", "1.A.4.b", 
 - La combustion du commerce et des services publics (1.A.4.a) est répartie entre les branches de services avec la **clé du tertiaire**.
 - Les deux comptes répartissent donc ces secteurs **de la même façon**.
 - En `{python} LAST`, les ménages reçoivent `{python} pct(road_hh)` des émissions du transport routier.
+
+## L'étape 3 dans le pipeline {.script}
+
+:::: {.columns}
+::: {.column width="42%"}
+::: {.script-card}
+::: {.script-name}
+scripts/aea/21_build_conversion_matrix.py
+:::
+- **Lit** l'inventaire, `crt_to_activities.csv`, les clés des comptes de l'énergie.
+- **Fait** trouve la règle de chaque catégorie par le préfixe le plus long ; une règle directe donne un facteur de un, une règle à clé reprend les clés de l'énergie.
+- **Écrit** `conversion_matrix.parquet`, une par année.
+- **Contrôle** chaque catégorie a une règle ; les facteurs somment à un.
+:::
+:::
+::: {.column width="58%"}
+```python
+# The rule of each code is the longest prefix
+# that covers it ("3." is covered by "3").
+prefixes = mapping["prefix"].to_list()
+
+def rule(code: str) -> str | None:
+    code = code.rstrip(".")
+    covering = [p for p in prefixes
+                if code == p or code.startswith(p + ".")]
+    return max(covering, key=len) if covering else None
+```
+:::
+::::
 
 ## Des secteurs aux activités en `{python} LAST`
 

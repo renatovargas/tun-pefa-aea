@@ -15,9 +15,9 @@ Cliquez dans les diapositives et utilisez les flèches pour avancer. Appuyez sur
 
 ## Dans cette présentation
 
-- Utilisateurs, indicateurs de base et formats de diffusion
-- L'énergie et les émissions ensemble, et la place des ménages
-- Un cycle annuel de production, des rôles et des priorités
+- Les indicateurs comme rapports de deux comptes, et leurs utilisateurs
+- L'énergie et les émissions ensemble, la place des ménages, et la diffusion
+- Une nouvelle année, à la main et avec le pipeline ; rôles et priorités
 
 ## Document associé
 

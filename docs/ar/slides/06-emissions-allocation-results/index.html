@@ -35,6 +35,72 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
     /* CSS for citations */
     div.csl-bib-body { }
     div.csl-entry {
@@ -56,7 +122,7 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-25ef1c95f2d01d0720450c85343e7e14.css">
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-7838209868fe4ae8690cd88677d03fe6.css">
   <link href="../../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -177,25 +243,28 @@ Achille Pegoue
 <section id="محتوى-هذا-العرض" class="slide level2 theme-content">
 <h2>محتوى هذا العرض</h2>
 <ol type="1">
-<li>مصفوفة التحويل وحيث تبتعد تونس عن الافتراضي.</li>
-<li>تعديل الإقامة وجدول الربط.</li>
-<li>التحقق بحسابات الطاقة، والنتائج الأولى، والنشر.</li>
+<li><strong>التجميع</strong>: مصفوفة التحويل وحيث تبتعد تونس عن الافتراضي.</li>
+<li><strong>الإقامة</strong>: التعديل ببيانات منظمة التعاون الاقتصادي والتنمية، وجدول الربط.</li>
+<li><strong>التدقيق والنشر</strong>: التطابق مع حسابات الطاقة، والنتائج الأولى ونشرها.</li>
 </ol>
 </section>
 <section>
-<section id="مصفوفة-التحويل" class="title-slide slide level1 center">
-<h1>مصفوفة التحويل</h1>
-
+<section id="الخطوة-4.-مصفوفة-التحويل" class="title-slide slide level1 theme-section center">
+<h1>الخطوة 4. مصفوفة التحويل</h1>
+<p>كيف تصبح القواعد مصفوفة، والمصفوفة حسابات؟</p>
 </section>
-<section id="المصفوفة-الافتراضية-والمصفوفة-التونسية" class="slide level2">
+<section id="المصفوفة-الافتراضية-والمصفوفة-التونسية" class="slide level2 concept">
 <h2>المصفوفة الافتراضية والمصفوفة التونسية</h2>
+<div class="roadmap">
+<p><span class="done">1 · قراءة المصادر</span> <span class="done">2 · المواءمة</span> <span class="done">3 · التوزيع</span> <span class="now">4 · التجميع</span> <span>5 · الإقامة</span> <span>6 · التدقيق والنشر</span></p>
+</div>
 <ul>
 <li>تأتي أداة I2A <strong>بمصفوفة افتراضية</strong> من فئات الجرد إلى أبواب التصنيف الصناعي الدولي والأسر، وفق مطابقة يوروستات <span class="citation" data-cites="eurostat2015aea imf2026i2a">(<a href="#/المراجع" role="doc-biblioref" onclick="">Eurostat, 2015</a>; <a href="#/المراجع" role="doc-biblioref" onclick="">International Monetary Fund, 2026</a>)</span>.</li>
 <li>تستخدم <strong>المصفوفة التونسية</strong> الفروع الأربعة والعشرين والأسر، بمصفوفة لكل سنة.</li>
 <li>تُضرب انبعاثات كل فئة في معاملاتها، والفئة التي لا معامل لها لا تتلقى شيئًا.</li>
 </ul>
 </section>
-<section id="ثغرة-في-المصفوفة-الافتراضية" class="slide level2">
+<section id="ثغرة-في-المصفوفة-الافتراضية" class="slide level2 decision">
 <h2>ثغرة في المصفوفة الافتراضية</h2>
 <ul>
 <li>ليس في المصفوفة الافتراضية <strong>أي معامل للتربة الفلاحية</strong> (‎3.D‎).</li>
@@ -204,71 +273,139 @@ Achille Pegoue
 <li>يدرج خط المعالجة كل فئة كانت المصفوفة الافتراضية ستضيعها.</li>
 </ul>
 </section>
-<section id="حيث-تبتعد-تونس-عن-الافتراضي" class="slide level2">
-<h2>حيث تبتعد تونس عن الافتراضي</h2>
-<div id="6696527b" class="cell" data-execution_count="3">
+<section id="تطبيق-المصفوفة-على-الخدمات-2022" class="slide level2 example">
+<h2>تطبيق المصفوفة على الخدمات، 2022</h2>
+<div id="bc8f1d9e" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display" data-execution_count="3">
-<div id="kxsnrtpetn" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div class="excel"><div class="fx"><b>C2</b>fx&nbsp;&nbsp;=B2*$C$8</div>
+<table class="caption-top">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">A</th>
+<th data-quarto-table-cell-role="th">B</th>
+<th data-quarto-table-cell-role="th">C</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td class="hd">الفرع</td>
+<td class="hd">المعامل</td>
+<td class="hd">الانبعاثات (ألف طن مكافئ CO2)</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td class="text">الإيواء والمطاعم</td>
+<td>0.291</td>
+<td class="hit">222.9</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td class="text">الإعلام والاتصال</td>
+<td>0.219</td>
+<td>167.6</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td class="text">توزيع المياه والتطهير وإدارة النفايات</td>
+<td>0.186</td>
+<td>142.3</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td class="text">التجارة والإصلاح</td>
+<td>0.150</td>
+<td>114.4</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td class="text">خدمات سوقية أخرى</td>
+<td>0.092</td>
+<td>70.7</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td class="text">خدمات أخرى</td>
+<td>0.062</td>
+<td>47.3</td>
+</tr>
+<tr class="total odd">
+<th data-quarto-table-cell-role="th">8</th>
+<td>‎1.A.4.a.i‎ التجارة والمؤسسات</td>
+<td>1.000</td>
+<td>765.3</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>كل سطر من المصفوفة معامل؛ والحساب هو الجرد مضروبًا في المعامل. والمعاملات هي <strong>مفتاح قطاع الخدمات</strong> في حسابات الطاقة، فيوزع الحسابان هذا القطاع بالطريقة نفسها.</p>
+</section>
+<section id="حيث-تبتعد-تونس-عن-الافتراضي" class="slide level2 decision">
+<h2>حيث تبتعد تونس عن الافتراضي</h2>
+<div id="f8e87a43" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display" data-execution_count="4">
+<div id="vspzmiagza" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 <style>
-#kxsnrtpetn table {
+#vspzmiagza table {
           font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', 'Fira Sans', 'Droid Sans', Arial, sans-serif;
           -webkit-font-smoothing: antialiased;
           -moz-osx-font-smoothing: grayscale;
         }
 
-#kxsnrtpetn thead, #kxsnrtpetn tbody, #kxsnrtpetn tfoot, #kxsnrtpetn tr, #kxsnrtpetn td, #kxsnrtpetn th { border-style: none; }
-#kxsnrtpetn tr { background-color: transparent; }
-#kxsnrtpetn p { margin: 0; padding: 0; }
- #kxsnrtpetn .gt_table { display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 18px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #204B92; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; }
- #kxsnrtpetn .gt_caption { padding-top: 4px; padding-bottom: 4px; }
- #kxsnrtpetn .gt_title { color: #333333; font-size: 13px; font-weight: initial; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; border-bottom-color: #FFFFFF; border-bottom-width: 0; }
- #kxsnrtpetn .gt_subtitle { color: #333333; font-size: 85%; font-weight: initial; padding-top: 3px; padding-bottom: 5px; padding-left: 5px; padding-right: 5px; border-top-color: #FFFFFF; border-top-width: 0; }
- #kxsnrtpetn .gt_heading { background-color: #FFFFFF; text-align: center; border-bottom-color: #FFFFFF; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
- #kxsnrtpetn .gt_bottom_border { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
- #kxsnrtpetn .gt_col_headings { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #204B92; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
- #kxsnrtpetn .gt_col_heading { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: bottom; padding-top: 5px; padding-bottom: 6px; padding-left: 5px; padding-right: 5px; overflow-x: hidden; }
- #kxsnrtpetn .gt_column_spanner_outer { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; padding-top: 0; padding-bottom: 0; padding-left: 4px; padding-right: 4px; }
- #kxsnrtpetn .gt_column_spanner_outer:first-child { padding-left: 0; }
- #kxsnrtpetn .gt_column_spanner_outer:last-child { padding-right: 0; }
- #kxsnrtpetn .gt_column_spanner { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #204B92; vertical-align: bottom; padding-top: 5px; padding-bottom: 5px; overflow-x: hidden; display: inline-block; width: 100%; }
- #kxsnrtpetn .gt_spanner_row { border-bottom-style: hidden; }
- #kxsnrtpetn .gt_group_heading { padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; text-align: left; }
- #kxsnrtpetn .gt_empty_group_heading { padding: 0.5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; vertical-align: middle; }
- #kxsnrtpetn .gt_from_md> :first-child { margin-top: 0; }
- #kxsnrtpetn .gt_from_md> :last-child { margin-bottom: 0; }
- #kxsnrtpetn .gt_row { padding-top: 3px; padding-bottom: 3px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #e6e6e6; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; }
- #kxsnrtpetn .gt_stub { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; }
- #kxsnrtpetn .gt_indent_1 { text-indent: 5px; }
- #kxsnrtpetn .gt_indent_2 { text-indent: calc(5px * 2); }
- #kxsnrtpetn .gt_indent_3 { text-indent: calc(5px * 3); }
- #kxsnrtpetn .gt_indent_4 { text-indent: calc(5px * 4); }
- #kxsnrtpetn .gt_indent_5 { text-indent: calc(5px * 5); }
- #kxsnrtpetn .gt_stub_row_group { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; vertical-align: top; }
- #kxsnrtpetn .gt_row_group_first td { border-top-width: 2px; }
- #kxsnrtpetn .gt_row_group_first th { border-top-width: 2px; }
- #kxsnrtpetn .gt_striped { color: #333333; background-color: #F4F4F4; }
- #kxsnrtpetn .gt_table_body { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
- #kxsnrtpetn .gt_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
- #kxsnrtpetn .gt_first_summary_row { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; }
- #kxsnrtpetn .gt_last_summary_row_top { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
- #kxsnrtpetn .gt_grand_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
- #kxsnrtpetn .gt_first_grand_summary_row_bottom { border-top-style: double; border-top-width: 6px; border-top-color: #D3D3D3; }
- #kxsnrtpetn .gt_last_grand_summary_row_top { border-bottom-style: double; border-bottom-width: 6px; border-bottom-color: #D3D3D3; }
- #kxsnrtpetn .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
- #kxsnrtpetn .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
- #kxsnrtpetn .gt_left { text-align: left; }
- #kxsnrtpetn .gt_center { text-align: center; }
- #kxsnrtpetn .gt_right { text-align: right; font-variant-numeric: tabular-nums; }
- #kxsnrtpetn .gt_font_normal { font-weight: normal; }
- #kxsnrtpetn .gt_font_bold { font-weight: bold; }
- #kxsnrtpetn .gt_font_italic { font-style: italic; }
- #kxsnrtpetn .gt_super { font-size: 65%; }
- #kxsnrtpetn .gt_footnotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
- #kxsnrtpetn .gt_footnote { margin: 0px; font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; }
- #kxsnrtpetn .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
- #kxsnrtpetn .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
- #kxsnrtpetn .gt_footnote_marks { font-size: 75%; vertical-align: 0.4em; position: initial; }
- #kxsnrtpetn .gt_asterisk { font-size: 100%; vertical-align: 0; }
+#vspzmiagza thead, #vspzmiagza tbody, #vspzmiagza tfoot, #vspzmiagza tr, #vspzmiagza td, #vspzmiagza th { border-style: none; }
+#vspzmiagza tr { background-color: transparent; }
+#vspzmiagza p { margin: 0; padding: 0; }
+ #vspzmiagza .gt_table { display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 18px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #204B92; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; }
+ #vspzmiagza .gt_caption { padding-top: 4px; padding-bottom: 4px; }
+ #vspzmiagza .gt_title { color: #333333; font-size: 13px; font-weight: initial; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; border-bottom-color: #FFFFFF; border-bottom-width: 0; }
+ #vspzmiagza .gt_subtitle { color: #333333; font-size: 85%; font-weight: initial; padding-top: 3px; padding-bottom: 5px; padding-left: 5px; padding-right: 5px; border-top-color: #FFFFFF; border-top-width: 0; }
+ #vspzmiagza .gt_heading { background-color: #FFFFFF; text-align: center; border-bottom-color: #FFFFFF; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
+ #vspzmiagza .gt_bottom_border { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #vspzmiagza .gt_col_headings { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #204B92; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
+ #vspzmiagza .gt_col_heading { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: bottom; padding-top: 5px; padding-bottom: 6px; padding-left: 5px; padding-right: 5px; overflow-x: hidden; }
+ #vspzmiagza .gt_column_spanner_outer { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; padding-top: 0; padding-bottom: 0; padding-left: 4px; padding-right: 4px; }
+ #vspzmiagza .gt_column_spanner_outer:first-child { padding-left: 0; }
+ #vspzmiagza .gt_column_spanner_outer:last-child { padding-right: 0; }
+ #vspzmiagza .gt_column_spanner { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #204B92; vertical-align: bottom; padding-top: 5px; padding-bottom: 5px; overflow-x: hidden; display: inline-block; width: 100%; }
+ #vspzmiagza .gt_spanner_row { border-bottom-style: hidden; }
+ #vspzmiagza .gt_group_heading { padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; text-align: left; }
+ #vspzmiagza .gt_empty_group_heading { padding: 0.5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; vertical-align: middle; }
+ #vspzmiagza .gt_from_md> :first-child { margin-top: 0; }
+ #vspzmiagza .gt_from_md> :last-child { margin-bottom: 0; }
+ #vspzmiagza .gt_row { padding-top: 3px; padding-bottom: 3px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #e6e6e6; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; }
+ #vspzmiagza .gt_stub { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; }
+ #vspzmiagza .gt_indent_1 { text-indent: 5px; }
+ #vspzmiagza .gt_indent_2 { text-indent: calc(5px * 2); }
+ #vspzmiagza .gt_indent_3 { text-indent: calc(5px * 3); }
+ #vspzmiagza .gt_indent_4 { text-indent: calc(5px * 4); }
+ #vspzmiagza .gt_indent_5 { text-indent: calc(5px * 5); }
+ #vspzmiagza .gt_stub_row_group { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; vertical-align: top; }
+ #vspzmiagza .gt_row_group_first td { border-top-width: 2px; }
+ #vspzmiagza .gt_row_group_first th { border-top-width: 2px; }
+ #vspzmiagza .gt_striped { color: #333333; background-color: #F4F4F4; }
+ #vspzmiagza .gt_table_body { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #vspzmiagza .gt_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
+ #vspzmiagza .gt_first_summary_row { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; }
+ #vspzmiagza .gt_last_summary_row_top { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #vspzmiagza .gt_grand_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
+ #vspzmiagza .gt_first_grand_summary_row_bottom { border-top-style: double; border-top-width: 6px; border-top-color: #D3D3D3; }
+ #vspzmiagza .gt_last_grand_summary_row_top { border-bottom-style: double; border-bottom-width: 6px; border-bottom-color: #D3D3D3; }
+ #vspzmiagza .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #vspzmiagza .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
+ #vspzmiagza .gt_left { text-align: left; }
+ #vspzmiagza .gt_center { text-align: center; }
+ #vspzmiagza .gt_right { text-align: right; font-variant-numeric: tabular-nums; }
+ #vspzmiagza .gt_font_normal { font-weight: normal; }
+ #vspzmiagza .gt_font_bold { font-weight: bold; }
+ #vspzmiagza .gt_font_italic { font-style: italic; }
+ #vspzmiagza .gt_super { font-size: 65%; }
+ #vspzmiagza .gt_footnotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #vspzmiagza .gt_footnote { margin: 0px; font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; }
+ #vspzmiagza .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #vspzmiagza .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
+ #vspzmiagza .gt_footnote_marks { font-size: 75%; vertical-align: 0.4em; position: initial; }
+ #vspzmiagza .gt_asterisk { font-size: 100%; vertical-align: 0; }
  
 </style>
 
@@ -354,11 +491,40 @@ Achille Pegoue
 <li>ينتقل نقل الغاز الطبيعي وتوزيعه من النقل إلى <strong>الكهرباء والغاز</strong>، الذي يشغل الشبكة.</li>
 <li>تذهب غازات التبريد التجاري إلى <strong>التجارة</strong>.</li>
 </ul>
+</section>
+<section id="الخطوة-4-في-خط-المعالجة" class="slide level2 script">
+<h2>الخطوة 4 في خط المعالجة</h2>
+<div class="columns">
+<div class="column" style="width:42%;">
+<div class="script-card">
+<div class="script-name">
+<p>scripts/aea/‎22_compile_aea_tables.py‎</p>
+</div>
+<ul>
+<li><strong>يقرأ</strong> الجرد ومصفوفة التحويل لكل سنة وانبعاثات النقل من المنظمة.</li>
+<li><strong>يفعل</strong> يضرب كل فئة في معاملاتها ويضيف تعديلات الإقامة ويكتب الحسابات حسب الغاز والفئة والنشاط.</li>
+<li><strong>يكتب</strong> <code>aea.parquet</code>.</li>
+<li><strong>يختبر</strong> الطبقة الصريحة تساوي دالة I2A، في ثلاثة تشغيلات.</li>
+</ul>
+</div>
+</div><div class="column" style="width:58%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-label="1"></a><span class="co"># Runs 1 and 2: default matrix of the tool,</span></span>
+<span id="cb1-2"><a aria-label="2"></a><span class="co"># without and with OECD data.</span></span>
+<span id="cb1-3"><a aria-label="3"></a><span class="cf">for</span> run, options <span class="kw">in</span> [(<span class="st">"default_without_oecd"</span>, <span class="va">None</span>),</span>
+<span id="cb1-4"><a aria-label="4"></a>                     (<span class="st">"default_with_oecd"</span>, oecd)]:</span>
+<span id="cb1-5"><a aria-label="5"></a>    tool <span class="op">=</span> imf_tools.i2a(inv_all, RANGES[<span class="st">"Conversion_Matrix"</span>], ...)</span>
+<span id="cb1-6"><a aria-label="6"></a>    explicit <span class="op">=</span> explicit_i2a(inv_all, RANGES[<span class="st">"Conversion_Matrix"</span>], ...)</span>
+<span id="cb1-7"><a aria-label="7"></a>    ...</span>
+<span id="cb1-8"><a aria-label="8"></a><span class="co"># Run 3: the Tunisian matrix of each year, with OECD data.</span></span>
+<span id="cb1-9"><a aria-label="9"></a>checks.add(<span class="st">"explicit_equals_tool"</span>, worst, TOLERANCE_KT,</span>
+<span id="cb1-10"><a aria-label="10"></a>    <span class="st">"kt CO2 eq"</span>,</span>
+<span id="cb1-11"><a aria-label="11"></a>    <span class="st">"Largest cell gap between I2A and the explicit layer, all runs"</span>)</span></code></pre></div><button title="نسخ" class="code-copy-button"><i class="bi"></i></button></div>
+</div></div>
 </section></section>
 <section>
-<section id="الإقامة" class="title-slide slide level1 center">
-<h1>الإقامة</h1>
-
+<section id="الخطوة-5.-الإقامة" class="title-slide slide level1 theme-section center">
+<h1>الخطوة 5. الإقامة</h1>
+<p>ماذا يطلق الناقلون التونسيون في الخارج، والناقلون الأجانب في تونس؟</p>
 </section>
 <section id="كيف-تعدل-الأداة-للإقامة" class="slide level2 theme-content">
 <h2>كيف تعدل الأداة للإقامة</h2>
@@ -368,6 +534,44 @@ Achille Pegoue
 <li>إذا كان تقدير المنظمة للرحلات الداخلية <strong>أقل</strong> من الجرد، يذهب الفرق إلى غير المقيمين على التراب الوطني.</li>
 <li><strong>البحر</strong>: إذا <strong>تجاوز</strong> تقدير المنظمة للسفن المقيمة الملاحةَ الداخلية، يُضاف الفرق إلى النقل المائي.</li>
 </ol>
+</section>
+<section id="أي-بيانات-للإقامة" class="slide level2 decision">
+<h2>أي بيانات للإقامة؟</h2>
+<div class="roadmap">
+<p><span class="done">1 · قراءة المصادر</span> <span class="done">2 · المواءمة</span> <span class="done">3 · التوزيع</span> <span class="done">4 · التجميع</span> <span class="now">5 · الإقامة</span> <span>6 · التدقيق والنشر</span></p>
+</div>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">الخيار</th>
+<th style="text-align: left;">نقطة القوة</th>
+<th style="text-align: left;">نقطة الضعف</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">مستودعات الجرد (‎1.D‎)</td>
+<td style="text-align: left;">وطنية ومتسقة مع الميزان</td>
+<td style="text-align: left;">وقود مبيع على الإقليم لكل الناقلين</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>تقديرات المنظمة حسب المشغل</strong> (افتراض الأداة)</td>
+<td style="text-align: left;">انبعاثات حسب جنسية الناقل، من تتبع الرحلات والسفن</td>
+<td style="text-align: left;">منمذجة؛ والسلسلة البحرية ضعيفة وغائبة قبل 2019</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">بيانات وطنية من الناقلين</td>
+<td style="text-align: left;">دقيقة</td>
+<td style="text-align: left;">غير مجمعة</td>
+</tr>
+</tbody>
+</table>
+<p>تقرر استخدام تقديرات المنظمة للنقل الجوي، كما تفعل الأداة، واعتبار التعديل البحري مؤقتًا.</p>
 </section>
 <section id="التعديل-في-2022" class="slide level2">
 <h2>التعديل في 2022</h2>
@@ -399,71 +603,71 @@ Achille Pegoue
 </table>
 <p>تقدير المنظمة البحري أكبر بكثير من المستودعات البحرية، وغائب قبل 2019.</p>
 </section>
-<section id="جدول-الربط" class="slide level2">
+<section id="جدول-الربط" class="slide level2 concept">
 <h2>جدول الربط</h2>
-<div id="c03bd1f5" class="cell" data-execution_count="4">
-<div class="cell-output cell-output-display" data-execution_count="4">
-<div id="dkvousvgnj" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="9cd66108" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display" data-execution_count="5">
+<div id="ymtepvbynr" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 <style>
-#dkvousvgnj table {
+#ymtepvbynr table {
           font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', 'Fira Sans', 'Droid Sans', Arial, sans-serif;
           -webkit-font-smoothing: antialiased;
           -moz-osx-font-smoothing: grayscale;
         }
 
-#dkvousvgnj thead, #dkvousvgnj tbody, #dkvousvgnj tfoot, #dkvousvgnj tr, #dkvousvgnj td, #dkvousvgnj th { border-style: none; }
-#dkvousvgnj tr { background-color: transparent; }
-#dkvousvgnj p { margin: 0; padding: 0; }
- #dkvousvgnj .gt_table { display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 18px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #204B92; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; }
- #dkvousvgnj .gt_caption { padding-top: 4px; padding-bottom: 4px; }
- #dkvousvgnj .gt_title { color: #333333; font-size: 13px; font-weight: initial; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; border-bottom-color: #FFFFFF; border-bottom-width: 0; }
- #dkvousvgnj .gt_subtitle { color: #333333; font-size: 85%; font-weight: initial; padding-top: 3px; padding-bottom: 5px; padding-left: 5px; padding-right: 5px; border-top-color: #FFFFFF; border-top-width: 0; }
- #dkvousvgnj .gt_heading { background-color: #FFFFFF; text-align: center; border-bottom-color: #FFFFFF; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
- #dkvousvgnj .gt_bottom_border { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
- #dkvousvgnj .gt_col_headings { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #204B92; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
- #dkvousvgnj .gt_col_heading { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: bottom; padding-top: 5px; padding-bottom: 6px; padding-left: 5px; padding-right: 5px; overflow-x: hidden; }
- #dkvousvgnj .gt_column_spanner_outer { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; padding-top: 0; padding-bottom: 0; padding-left: 4px; padding-right: 4px; }
- #dkvousvgnj .gt_column_spanner_outer:first-child { padding-left: 0; }
- #dkvousvgnj .gt_column_spanner_outer:last-child { padding-right: 0; }
- #dkvousvgnj .gt_column_spanner { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #204B92; vertical-align: bottom; padding-top: 5px; padding-bottom: 5px; overflow-x: hidden; display: inline-block; width: 100%; }
- #dkvousvgnj .gt_spanner_row { border-bottom-style: hidden; }
- #dkvousvgnj .gt_group_heading { padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; text-align: left; }
- #dkvousvgnj .gt_empty_group_heading { padding: 0.5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; vertical-align: middle; }
- #dkvousvgnj .gt_from_md> :first-child { margin-top: 0; }
- #dkvousvgnj .gt_from_md> :last-child { margin-bottom: 0; }
- #dkvousvgnj .gt_row { padding-top: 3px; padding-bottom: 3px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #e6e6e6; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; }
- #dkvousvgnj .gt_stub { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; }
- #dkvousvgnj .gt_indent_1 { text-indent: 5px; }
- #dkvousvgnj .gt_indent_2 { text-indent: calc(5px * 2); }
- #dkvousvgnj .gt_indent_3 { text-indent: calc(5px * 3); }
- #dkvousvgnj .gt_indent_4 { text-indent: calc(5px * 4); }
- #dkvousvgnj .gt_indent_5 { text-indent: calc(5px * 5); }
- #dkvousvgnj .gt_stub_row_group { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; vertical-align: top; }
- #dkvousvgnj .gt_row_group_first td { border-top-width: 2px; }
- #dkvousvgnj .gt_row_group_first th { border-top-width: 2px; }
- #dkvousvgnj .gt_striped { color: #333333; background-color: #F4F4F4; }
- #dkvousvgnj .gt_table_body { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
- #dkvousvgnj .gt_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
- #dkvousvgnj .gt_first_summary_row { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; }
- #dkvousvgnj .gt_last_summary_row_top { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
- #dkvousvgnj .gt_grand_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
- #dkvousvgnj .gt_first_grand_summary_row_bottom { border-top-style: double; border-top-width: 6px; border-top-color: #D3D3D3; }
- #dkvousvgnj .gt_last_grand_summary_row_top { border-bottom-style: double; border-bottom-width: 6px; border-bottom-color: #D3D3D3; }
- #dkvousvgnj .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
- #dkvousvgnj .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
- #dkvousvgnj .gt_left { text-align: left; }
- #dkvousvgnj .gt_center { text-align: center; }
- #dkvousvgnj .gt_right { text-align: right; font-variant-numeric: tabular-nums; }
- #dkvousvgnj .gt_font_normal { font-weight: normal; }
- #dkvousvgnj .gt_font_bold { font-weight: bold; }
- #dkvousvgnj .gt_font_italic { font-style: italic; }
- #dkvousvgnj .gt_super { font-size: 65%; }
- #dkvousvgnj .gt_footnotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
- #dkvousvgnj .gt_footnote { margin: 0px; font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; }
- #dkvousvgnj .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
- #dkvousvgnj .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
- #dkvousvgnj .gt_footnote_marks { font-size: 75%; vertical-align: 0.4em; position: initial; }
- #dkvousvgnj .gt_asterisk { font-size: 100%; vertical-align: 0; }
+#ymtepvbynr thead, #ymtepvbynr tbody, #ymtepvbynr tfoot, #ymtepvbynr tr, #ymtepvbynr td, #ymtepvbynr th { border-style: none; }
+#ymtepvbynr tr { background-color: transparent; }
+#ymtepvbynr p { margin: 0; padding: 0; }
+ #ymtepvbynr .gt_table { display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 18px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #204B92; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; }
+ #ymtepvbynr .gt_caption { padding-top: 4px; padding-bottom: 4px; }
+ #ymtepvbynr .gt_title { color: #333333; font-size: 13px; font-weight: initial; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; border-bottom-color: #FFFFFF; border-bottom-width: 0; }
+ #ymtepvbynr .gt_subtitle { color: #333333; font-size: 85%; font-weight: initial; padding-top: 3px; padding-bottom: 5px; padding-left: 5px; padding-right: 5px; border-top-color: #FFFFFF; border-top-width: 0; }
+ #ymtepvbynr .gt_heading { background-color: #FFFFFF; text-align: center; border-bottom-color: #FFFFFF; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
+ #ymtepvbynr .gt_bottom_border { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #ymtepvbynr .gt_col_headings { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #204B92; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
+ #ymtepvbynr .gt_col_heading { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: bottom; padding-top: 5px; padding-bottom: 6px; padding-left: 5px; padding-right: 5px; overflow-x: hidden; }
+ #ymtepvbynr .gt_column_spanner_outer { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; padding-top: 0; padding-bottom: 0; padding-left: 4px; padding-right: 4px; }
+ #ymtepvbynr .gt_column_spanner_outer:first-child { padding-left: 0; }
+ #ymtepvbynr .gt_column_spanner_outer:last-child { padding-right: 0; }
+ #ymtepvbynr .gt_column_spanner { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #204B92; vertical-align: bottom; padding-top: 5px; padding-bottom: 5px; overflow-x: hidden; display: inline-block; width: 100%; }
+ #ymtepvbynr .gt_spanner_row { border-bottom-style: hidden; }
+ #ymtepvbynr .gt_group_heading { padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; text-align: left; }
+ #ymtepvbynr .gt_empty_group_heading { padding: 0.5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; vertical-align: middle; }
+ #ymtepvbynr .gt_from_md> :first-child { margin-top: 0; }
+ #ymtepvbynr .gt_from_md> :last-child { margin-bottom: 0; }
+ #ymtepvbynr .gt_row { padding-top: 3px; padding-bottom: 3px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #e6e6e6; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; }
+ #ymtepvbynr .gt_stub { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; }
+ #ymtepvbynr .gt_indent_1 { text-indent: 5px; }
+ #ymtepvbynr .gt_indent_2 { text-indent: calc(5px * 2); }
+ #ymtepvbynr .gt_indent_3 { text-indent: calc(5px * 3); }
+ #ymtepvbynr .gt_indent_4 { text-indent: calc(5px * 4); }
+ #ymtepvbynr .gt_indent_5 { text-indent: calc(5px * 5); }
+ #ymtepvbynr .gt_stub_row_group { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; vertical-align: top; }
+ #ymtepvbynr .gt_row_group_first td { border-top-width: 2px; }
+ #ymtepvbynr .gt_row_group_first th { border-top-width: 2px; }
+ #ymtepvbynr .gt_striped { color: #333333; background-color: #F4F4F4; }
+ #ymtepvbynr .gt_table_body { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #ymtepvbynr .gt_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
+ #ymtepvbynr .gt_first_summary_row { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; }
+ #ymtepvbynr .gt_last_summary_row_top { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #ymtepvbynr .gt_grand_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
+ #ymtepvbynr .gt_first_grand_summary_row_bottom { border-top-style: double; border-top-width: 6px; border-top-color: #D3D3D3; }
+ #ymtepvbynr .gt_last_grand_summary_row_top { border-bottom-style: double; border-bottom-width: 6px; border-bottom-color: #D3D3D3; }
+ #ymtepvbynr .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #ymtepvbynr .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
+ #ymtepvbynr .gt_left { text-align: left; }
+ #ymtepvbynr .gt_center { text-align: center; }
+ #ymtepvbynr .gt_right { text-align: right; font-variant-numeric: tabular-nums; }
+ #ymtepvbynr .gt_font_normal { font-weight: normal; }
+ #ymtepvbynr .gt_font_bold { font-weight: bold; }
+ #ymtepvbynr .gt_font_italic { font-style: italic; }
+ #ymtepvbynr .gt_super { font-size: 65%; }
+ #ymtepvbynr .gt_footnotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #ymtepvbynr .gt_footnote { margin: 0px; font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; }
+ #ymtepvbynr .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #ymtepvbynr .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
+ #ymtepvbynr .gt_footnote_marks { font-size: 75%; vertical-align: 0.4em; position: initial; }
+ #ymtepvbynr .gt_asterisk { font-size: 100%; vertical-align: 0; }
  
 </style>
 
@@ -557,20 +761,47 @@ Achille Pegoue
 <li>تساوي النتيجة مجموع الجرد دون استخدام الأراضي، في حدود 10<sup>-6</sup> ألف طن، لكل سنة وغاز.</li>
 <li>بإضافة استخدام الأراضي نحصل على المجموع الصافي للجرد.</li>
 </ul>
+</section>
+<section id="الخطوة-5-في-خط-المعالجة" class="slide level2 script">
+<h2>الخطوة 5 في خط المعالجة</h2>
+<div class="columns">
+<div class="column" style="width:42%;">
+<div class="script-card">
+<div class="script-name">
+<p>scripts/aea/22 and 23</p>
+</div>
+<ul>
+<li><strong>يقرأ</strong> تقديرات المنظمة للنقل الجوي والبحري لتونس، والجرد الموزع.</li>
+<li><strong>يفعل</strong> يقارن 22 بين المنظمة والجرد للرحلات والملاحة الداخلية ويضيف المقيمين في الخارج؛ ويبني 23 جدول الربط.</li>
+<li><strong>يكتب</strong> <code>aea_bridge</code> والمؤشرات.</li>
+<li><strong>يختبر</strong> الحسابات مع بنود الربط تساوي الجرد في حدود 1e-6 ألف طن.</li>
+</ul>
+</div>
+</div><div class="column" style="width:58%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-label="1"></a><span class="co"># Air: emissions of resident carriers abroad are</span></span>
+<span id="cb2-2"><a aria-label="2"></a><span class="co"># added to the activity and recorded as a bridging item.</span></span>
+<span id="cb2-3"><a aria-label="3"></a><span class="cf">if</span> <span class="st">"RES_ABROAD"</span> <span class="kw">in</span> sources:</span>
+<span id="cb2-4"><a aria-label="4"></a>    air <span class="op">=</span> wide.<span class="bu">filter</span>(pl.col(<span class="st">"Source_Code"</span>) <span class="op">==</span> AIR_CODE)</span>
+<span id="cb2-5"><a aria-label="5"></a>    add(air, pl.lit(<span class="st">"RES_ABROAD"</span>),</span>
+<span id="cb2-6"><a aria-label="6"></a>        pl.col(<span class="st">"Activity"</span>), pl.col(<span class="st">"RES_ABROAD"</span>))</span>
+<span id="cb2-7"><a aria-label="7"></a>    <span class="cf">if</span> <span class="st">"NRA-AIR"</span> <span class="kw">in</span> activity_codes:</span>
+<span id="cb2-8"><a aria-label="8"></a>        add(air, pl.lit(<span class="st">"RES_ABROAD"</span>),</span>
+<span id="cb2-9"><a aria-label="9"></a>            pl.lit(<span class="st">"NRA-AIR"</span>), pl.col(<span class="st">"RES_ABROAD"</span>))</span></code></pre></div><button title="نسخ" class="code-copy-button"><i class="bi"></i></button></div>
+</div></div>
 </section></section>
 <section>
-<section id="الاختبارات" class="title-slide slide level1 center">
-<h1>الاختبارات</h1>
-
+<section id="الخطوة-6.-التدقيق" class="title-slide slide level1 theme-section center">
+<h1>الخطوة 6. التدقيق</h1>
+<p>هل تتفق حسابات الانبعاثات مع الأداة، ومع حسابات الطاقة؟</p>
 </section>
-<section id="التطابق-مع-الأداة" class="slide level2">
+<section id="التطابق-مع-الأداة" class="slide level2 concept">
 <h2>التطابق مع الأداة</h2>
 <ul>
 <li>تعيد الطبقة الصريحة إنتاج دالة I2A في حدود 7e-12 ألف طن مكافئ CO2، بالمصفوفة الافتراضية والمصفوفة التونسية.</li>
 <li>تُعالج خاصيتان من خصائص الأداة صراحة: ليس للفرق البحري الموجب بند ربط، والمجموع الخاص بالأداة يجمع بنود الربط دون إشارتها.</li>
 </ul>
 </section>
-<section id="المعقولية-معاملات-الانبعاث-الضمنية" class="slide level2">
+<section id="المعقولية-معاملات-الانبعاث-الضمنية" class="slide level2 concept">
 <h2>المعقولية: معاملات الانبعاث الضمنية</h2>
 <ul>
 <li>لكل نشاط، يُقسم <strong>ثاني أكسيد الكربون من احتراق الوقود</strong> في حسابات الانبعاثات على <strong>الطاقة الأحفورية</strong> التي يستخدمها في حسابات الطاقة.</li>
@@ -579,11 +810,11 @@ Achille Pegoue
 </section>
 <section id="المعاملات-الضمنية-في-2022" class="slide level2">
 <h2>المعاملات الضمنية في 2022</h2>
-<div id="a29ab509" class="cell" data-fig-height="4.2" data-fig-width="9" data-execution_count="5">
-<div class="cell-output cell-output-display" data-execution_count="5">
+<div id="e06ead7d" class="cell" data-fig-height="4.2" data-fig-width="9" data-execution_count="6">
+<div class="cell-output cell-output-display" data-execution_count="6">
 <div>
 <figure>
-<p><img data-src="index_files/figure-revealjs/cell-6-output-1.png" width="1342" height="619"></p>
+<p><img data-src="index_files/figure-revealjs/cell-7-output-1.png" width="1342" height="619"></p>
 </figure>
 </div>
 </div>
@@ -598,9 +829,9 @@ Achille Pegoue
 </ul>
 </section></section>
 <section>
-<section id="النتائج" class="title-slide slide level1 center">
+<section id="النتائج" class="title-slide slide level1 theme-section center">
 <h1>النتائج</h1>
-
+<p>من يطلق الانبعاثات في تونس، وكم لكل دينار من القيمة المضافة؟</p>
 </section>
 <section id="أرقام-رئيسية-لسنة-2022" class="slide level2 theme-content">
 <h2>أرقام رئيسية لسنة 2022</h2>
@@ -612,11 +843,11 @@ Achille Pegoue
 </section>
 <section id="من-يطلق-الانبعاثات" class="slide level2">
 <h2>من يطلق الانبعاثات</h2>
-<div id="3bb7fcd0" class="cell" data-fig-height="4.2" data-fig-width="10" data-execution_count="6">
-<div class="cell-output cell-output-display" data-execution_count="6">
+<div id="b56ab66d" class="cell" data-fig-height="4.2" data-fig-width="10" data-execution_count="7">
+<div class="cell-output cell-output-display" data-execution_count="7">
 <div>
 <figure>
-<p><img data-src="index_files/figure-revealjs/cell-7-output-1.png" width="1491" height="619"></p>
+<p><img data-src="index_files/figure-revealjs/cell-8-output-1.png" width="1491" height="619"></p>
 </figure>
 </div>
 </div>
@@ -632,11 +863,11 @@ Achille Pegoue
 </section>
 <section id="كثافة-الانبعاث" class="slide level2">
 <h2>كثافة الانبعاث</h2>
-<div id="61e09466" class="cell" data-fig-height="4.2" data-fig-width="10" data-execution_count="7">
-<div class="cell-output cell-output-display" data-execution_count="7">
+<div id="d4008315" class="cell" data-fig-height="4.2" data-fig-width="10" data-execution_count="8">
+<div class="cell-output cell-output-display" data-execution_count="8">
 <div>
 <figure>
-<p><img data-src="index_files/figure-revealjs/cell-8-output-1.png" width="1492" height="619"></p>
+<p><img data-src="index_files/figure-revealjs/cell-9-output-1.png" width="1492" height="619"></p>
 </figure>
 </div>
 </div>

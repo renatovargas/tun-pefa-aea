@@ -35,6 +35,72 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
     /* CSS for citations */
     div.csl-bib-body { }
     div.csl-entry {
@@ -56,7 +122,7 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-25ef1c95f2d01d0720450c85343e7e14.css">
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-7838209868fe4ae8690cd88677d03fe6.css">
   <link href="../../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -177,15 +243,16 @@ Achille Pegoue
 <section id="contenu-de-cette-présentation" class="slide level2 theme-content">
 <h2>Contenu de cette présentation</h2>
 <ol type="1">
-<li>Pourquoi les statistiques de l’énergie et des émissions ont besoin de comptes.</li>
+<li>Pourquoi les statistiques de l’énergie et des émissions ont besoin de comptes, et ce qu’est un compte.</li>
 <li>Le Système de comptabilité environnementale et économique (SCEE) et ses comptes de l’énergie et des émissions.</li>
+<li>Les six étapes qui transforment des statistiques en comptes, et les décisions qu’elles demandent.</li>
 <li>Les trois sources tunisiennes qui alimentent les comptes, et l’apport de chacune.</li>
 </ol>
 </section>
 <section>
-<section id="pourquoi-des-comptes" class="title-slide slide level1 center">
+<section id="pourquoi-des-comptes" class="title-slide slide level1 theme-section center">
 <h1>Pourquoi des comptes ?</h1>
-
+<p>Trois systèmes statistiques décrivent la même économie. Pourquoi aucun ne suffit-il ?</p>
 </section>
 <section id="trois-systèmes-décrivent-la-même-économie" class="slide level2">
 <h2>Trois systèmes décrivent la même économie</h2>
@@ -240,6 +307,57 @@ Achille Pegoue
 </ul>
 <p>Ces questions demandent une énergie et des émissions <strong>organisées comme les comptes nationaux</strong>.</p>
 </section>
+<section id="ce-quest-un-compte" class="slide level2 concept">
+<h2>Ce qu’est un compte</h2>
+<ul>
+<li>Un <strong>compte</strong> est un tableau qui enregistre des flux entre unités économiques selon une seule série de nomenclatures et une seule règle : pour chaque élément, ce qui est fourni égale ce qui est employé.</li>
+<li>Une entreprise tient ses comptes en monnaie ; le SCEE tient le même type de comptes en <strong>joules</strong> et en <strong>tonnes</strong>.</li>
+<li>Les colonnes sont les unités des comptes nationaux : branches, ménages, reste du monde.</li>
+<li>Les lignes sont ce qui circule : produits énergétiques, ressources naturelles, résidus, gaz.</li>
+</ul>
+<div class="why">
+<p>Comme les lignes doivent s’équilibrer et que les colonnes sont celles des comptes nationaux, l’énergie et les émissions peuvent être additionnées, contrôlées et rapportées à la production ou à la valeur ajoutée.</p>
+</div>
+</section>
+<section id="pourquoi-les-comptes-valent-leffort" class="slide level2 concept">
+<h2>Pourquoi les comptes valent l’effort</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Propriété</th>
+<th style="text-align: left;">Ce que cela signifie</th>
+<th style="text-align: left;">Ce que cela permet</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Complets</strong></td>
+<td style="text-align: left;">Chaque joule et chaque tonne a un fournisseur et un utilisateur</td>
+<td style="text-align: left;">Les lacunes et les doubles comptes deviennent visibles</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Cohérents</strong></td>
+<td style="text-align: left;">Mêmes branches, mêmes ménages et même résidence que les comptes nationaux</td>
+<td style="text-align: left;">Intensités, modèles entrées-sorties, scénarios</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Comparables</strong></td>
+<td style="text-align: left;">Une seule norme internationale, le SCEE</td>
+<td style="text-align: left;">Comparaison dans le temps et entre pays</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Transparents</strong></td>
+<td style="text-align: left;">Des tableaux de passage concilient les comptes avec le bilan et l’inventaire</td>
+<td style="text-align: left;">Chaque écart peut être rattaché à sa cause</td>
+</tr>
+</tbody>
+</table>
+</section>
 <section id="le-scee-une-norme-internationale" class="slide level2">
 <h2>Le SCEE, une norme internationale</h2>
 <ul>
@@ -250,11 +368,11 @@ Achille Pegoue
 </ul>
 </section></section>
 <section>
-<section id="lénergie-dans-le-scee" class="title-slide slide level1 center">
+<section id="lénergie-dans-le-scee" class="title-slide slide level1 theme-section center">
 <h1>L’énergie dans le SCEE</h1>
-
+<p>D’où vient l’énergie, où va-t-elle, et qui est responsable de chaque flux ?</p>
 </section>
-<section id="trois-sortes-de-flux-dénergie" class="slide level2 theme-content">
+<section id="trois-sortes-de-flux-dénergie" class="slide level2 concept">
 <h2>Trois sortes de flux d’énergie</h2>
 <ul>
 <li>L’<strong>énergie issue des ressources naturelles</strong> passe de l’environnement à l’économie : pétrole brut et gaz à l’extraction, soleil, vent, biomasse.</li>
@@ -284,7 +402,7 @@ Achille Pegoue
 </div>
 </div>
 </section>
-<section id="lénergie-se-conserve" class="slide level2">
+<section id="lénergie-se-conserve" class="slide level2 concept">
 <h2>L’énergie se conserve</h2>
 <ul>
 <li>L’énergie n’est ni créée ni détruite ; elle change de forme <span class="citation" data-cites="seeaenergy2019">(<a href="#/références" role="doc-biblioref" onclick="">United Nations, 2019, paragr. 2.14</a> à 2.21)</span>.</li>
@@ -293,52 +411,224 @@ Achille Pegoue
 <li>Chaque emploi d’énergie a donc un résidu correspondant, et les totaux des tableaux dépassent l’énergie réellement consommée. C’est voulu, et non une erreur.</li>
 </ul>
 </section>
-<section id="tableaux-des-ressources-et-des-emplois-en-unités-physiques" class="slide level2">
-<h2>Tableaux des ressources et des emplois en unités physiques</h2>
-<table class="caption-top">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Lignes (flux)</th>
-<th style="text-align: left;">Ressources : qui le fournit</th>
-<th style="text-align: left;">Emplois : qui le reçoit</th>
+<section id="le-tableau-physique-des-ressources-et-des-emplois" class="slide level2 concept">
+<h2>Le tableau physique des ressources et des emplois</h2>
+<table class="psut">
+<tbody><tr>
+<th>
+</th>
+<th class="block" colspan="5">
+Ressources : qui fournit
+</th>
+<th class="gap">
+</th>
+<th class="block" colspan="5">
+Emplois : qui reçoit
+</th>
 </tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Ressources naturelles</td>
-<td style="text-align: left;">Environnement</td>
-<td style="text-align: left;">Branches qui extraient</td>
+<tr>
+<th>
+</th>
+<th>
+Branches
+</th>
+<th>
+Ménages
+</th>
+<th>
+Accumulation
+</th>
+<th>
+Reste du monde
+</th>
+<th>
+Environnement
+</th>
+<th class="gap">
+</th>
+<th>
+Branches
+</th>
+<th>
+Ménages
+</th>
+<th>
+Accumulation
+</th>
+<th>
+Reste du monde
+</th>
+<th>
+Environnement
+</th>
 </tr>
-<tr class="even">
-<td style="text-align: left;">Produits énergétiques</td>
-<td style="text-align: left;">Branches, importations</td>
-<td style="text-align: left;">Branches, ménages, exportations, stocks</td>
+<tr>
+<td class="rowhead">
+Ressources naturelles
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td class="ni">
+Pétrole, gaz, soleil, vent, bois
+</td>
+<td class="gap">
+</td>
+<td class="ni">
+Extraction
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
 </tr>
-<tr class="odd">
-<td style="text-align: left;">Résidus d’énergie</td>
-<td style="text-align: left;">Branches, ménages</td>
-<td style="text-align: left;">Environnement, accumulation</td>
+<tr>
+<td class="rowhead">
+Produits énergétiques
+</td>
+<td class="ep">
+Production
+</td>
+<td>
+</td>
+<td>
+</td>
+<td class="ep">
+Importations
+</td>
+<td>
+</td>
+<td class="gap">
+</td>
+<td class="ep">
+Consommation intermédiaire
+</td>
+<td class="ep">
+Consommation finale
+</td>
+<td class="ep">
+Variation de stocks
+</td>
+<td class="ep">
+Exportations
+</td>
+<td>
+</td>
 </tr>
-</tbody>
-</table>
-<p>Pour chaque ligne, <strong>les ressources égalent les emplois</strong>. Les colonnes sont les unités des comptes nationaux.</p>
+<tr>
+<td class="rowhead">
+Résidus d’énergie
+</td>
+<td class="er">
+Pertes et usages finals
+</td>
+<td class="er">
+Usages finals
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td class="gap">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td class="er">
+Conservés dans des produits
+</td>
+<td>
+</td>
+<td class="er">
+Chaleur, pertes, torchage
+</td>
+</tr>
+</tbody></table>
+<p>Pour chaque ligne, <strong>les ressources égalent les emplois</strong>. Les colonnes sont les unités des comptes nationaux <span class="citation" data-cites="seeaenergy2019 eurostat2014pefa">(<a href="#/références" role="doc-biblioref" onclick="">Eurostat, 2014</a>; <a href="#/références" role="doc-biblioref" onclick="">United Nations, 2019</a>)</span>.</p>
 </section>
-<section id="territoire-et-résidence" class="slide level2">
-<h2>Territoire et résidence</h2>
+<section id="lecture-du-tableau" class="slide level2 concept">
+<h2>Lecture du tableau</h2>
 <ul>
-<li>Le bilan énergétique enregistre ce qui se passe <strong>sur le territoire</strong>.</li>
-<li>Les comptes enregistrent ce que font les <strong>unités résidentes</strong>, où qu’elles se trouvent <span class="citation" data-cites="eurostat2014pefa">(<a href="#/références" role="doc-biblioref" onclick="">Eurostat, 2014, paragr. 41</a> à 48)</span>.</li>
-<li>Une compagnie aérienne tunisienne qui fait le plein à Paris : dans les comptes, pas dans le bilan.</li>
-<li>Un navire étranger qui fait le plein à Radès : dans le bilan (soutes), pas dans les comptes.</li>
-<li>Un <strong>tableau de passage</strong> concilie les deux totaux.</li>
+<li><strong>Vert</strong> : l’environnement fournit les ressources naturelles ; la branche qui extrait les reçoit.</li>
+<li><strong>Bleu</strong> : les produits énergétiques sont produits ou importés, puis consommés, stockés ou exportés, comme dans les tableaux des ressources et des emplois en valeur.</li>
+<li><strong>Orange</strong> : tout emploi d’énergie revient à l’environnement sous forme de résidu, ou reste dans des produits comme le bitume.</li>
+<li>Une case vide est un flux que le cadre exclut. Chaque case remplie est un nombre que le comptable doit trouver dans les sources.</li>
 </ul>
 </section>
-<section id="les-émissions-dans-le-scee" class="slide level2">
+<section id="une-seule-série-de-colonnes-deux-unités" class="slide level2 concept">
+<h2>Une seule série de colonnes, deux unités</h2>
+<div class="cell" data-reveal="true" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart LR
+  SUT["TRE en valeur&lt;br/&gt;valeur ajoutée de la branche 23&lt;br/&gt;(millions de TND)"] --&gt; IND{{"Même branche&lt;br/&gt;même résidence"}}
+  PEFA["Comptes de l'énergie&lt;br/&gt;énergie utilisée par la branche 23&lt;br/&gt;(TJ)"] --&gt; IND
+  AEA["Comptes des émissions&lt;br/&gt;émissions de la branche 23&lt;br/&gt;(kt éq. CO2)"] --&gt; IND
+  IND --&gt; R["Intensité énergétique, intensité d'émission,&lt;br/&gt;modèles entrées-sorties et scénarios"]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p>Comme les comptes de l’énergie et des émissions reprennent les colonnes des comptes nationaux, leurs nombres peuvent être divisés par des valeurs monétaires sans autre correspondance.</p>
+</section>
+<section id="territoire-et-résidence" class="slide level2 concept">
+<h2>Territoire et résidence</h2>
+<table class="residence">
+<tbody><tr>
+<th>
+</th>
+<th>
+Sur le territoire tunisien
+</th>
+<th>
+À l’étranger
+</th>
+</tr>
+<tr>
+<th>
+Unité résidente
+</th>
+<td class="both">
+<b>Bilan et comptes</b>Un camion tunisien qui fait le plein à Sfax
+</td>
+<td class="accounts">
+<b>Comptes seulement</b>Une compagnie aérienne tunisienne qui fait le plein à Paris
+</td>
+</tr>
+<tr>
+<th>
+Unité non résidente
+</th>
+<td class="territory">
+<b>Bilan seulement</b>Un navire étranger qui fait le plein à Radès
+</td>
+<td class="none">
+<b>Ni l’un ni l’autre</b>Une compagnie aérienne étrangère qui fait le plein à Lyon
+</td>
+</tr>
+</tbody></table>
+<ul>
+<li>Le bilan énergétique et l’inventaire suivent le <strong>territoire</strong> ; les comptes suivent la <strong>résidence</strong>, comme les comptes nationaux <span class="citation" data-cites="eurostat2014pefa">(<a href="#/références" role="doc-biblioref" onclick="">Eurostat, 2014, paragr. 41</a> à 48)</span>.</li>
+<li>Un <strong>tableau de passage</strong> concilie les deux totaux, poste par poste.</li>
+</ul>
+</section>
+<section id="les-émissions-dans-le-scee" class="slide level2 concept">
 <h2>Les émissions dans le SCEE</h2>
 <ul>
 <li>Les émissions sont des <strong>flux de résidus</strong> vers l’atmosphère <span class="citation" data-cites="seea2014">(<a href="#/références" role="doc-biblioref" onclick="">United Nations et al., 2014</a>)</span>.</li>
@@ -348,12 +638,150 @@ Achille Pegoue
 </ul>
 </section></section>
 <section>
-<section id="les-sources-tunisiennes" class="title-slide slide level1 center">
-<h1>Les sources tunisiennes</h1>
+<section id="des-statistiques-aux-comptes" class="title-slide slide level1 theme-section center">
+<h1>Des statistiques aux comptes</h1>
+<p>Que fait concrètement un comptable, et où sont les décisions ?</p>
+</section>
+<section id="six-étapes-dans-toute-compilation" class="slide level2 smaller">
+<h2>Six étapes dans toute compilation</h2>
+<div class="roadmap">
+<p><span>1 · Lire les sources</span> <span>2 · Harmoniser</span> <span>3 · Répartir</span> <span>4 · Compiler</span> <span>5 · Résidence</span> <span>6 · Contrôler et publier</span></p>
+</div>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Étape</th>
+<th style="text-align: left;">Question à laquelle elle répond</th>
+<th style="text-align: left;">Énergie</th>
+<th style="text-align: left;">Émissions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1. Lire les sources</td>
+<td style="text-align: left;">Que disent exactement les fichiers, année après année ?</td>
+<td style="text-align: left;">01, 03</td>
+<td style="text-align: left;">02, 03</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2. Harmoniser</td>
+<td style="text-align: left;">À quel élément international correspond chaque ligne et chaque colonne ?</td>
+<td style="text-align: left;">10</td>
+<td style="text-align: left;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3. Répartir</td>
+<td style="text-align: left;">Quelle branche ou quel ménage utilise ou émet chaque flux ?</td>
+<td style="text-align: left;">11, 12</td>
+<td style="text-align: left;">21</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4. Compiler</td>
+<td style="text-align: left;">À quoi ressemblent les tableaux des ressources et des emplois ?</td>
+<td style="text-align: left;">13</td>
+<td style="text-align: left;">22</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5. Résidence</td>
+<td style="text-align: left;">Que font les résidents à l’étranger, et les non-résidents ici ?</td>
+<td style="text-align: left;">12, 14</td>
+<td style="text-align: left;">22, 23</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6. Contrôler et publier</td>
+<td style="text-align: left;">Les tableaux s’équilibrent-ils, et sont-ils vraisemblables ?</td>
+<td style="text-align: left;">14, 15</td>
+<td style="text-align: left;">23, 24</td>
+</tr>
+</tbody>
+</table>
+<p>Les numéros sont ceux des scripts du pipeline qui réalisent chaque étape.</p>
+</section>
+<section id="des-décisions-à-chaque-étape" class="slide level2 decision">
+<h2>Des décisions à chaque étape</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Étape</th>
+<th style="text-align: left;">Une décision typique</th>
+<th style="text-align: left;">Comment elle est tranchée</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Lire</td>
+<td style="text-align: left;">Le bilan de 2015 a une ligne « Fabrications métalliques » : sidérurgie ou industries mécaniques ?</td>
+<td style="text-align: left;">Lire le libellé, consigner le choix</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Harmoniser</td>
+<td style="text-align: left;">L’électricité éolienne apparaît dans une ligne d’échanges entre produits</td>
+<td style="text-align: left;">La placer dans les centrales, comme le fait l’AIE</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Répartir</td>
+<td style="text-align: left;">Qui brûle le gazole du transport routier ?</td>
+<td style="text-align: left;">Une clé tirée des comptes nationaux</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Résidence</td>
+<td style="text-align: left;">Le carburant acheté à l’étranger par les compagnies tunisiennes</td>
+<td style="text-align: left;">Données de l’OCDE, ou le défaut de l’outil</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Contrôler</td>
+<td style="text-align: left;">Un écart de 3 ktep est-il une erreur ou un arrondi ?</td>
+<td style="text-align: left;">Une tolérance écrite à côté du contrôle</td>
+</tr>
+</tbody>
+</table>
+<p>Chaque décision vivait autrefois dans une formule de tableur. Ici, chacune est <strong>une ligne d’une table, avec sa raison</strong>.</p>
+</section>
+<section id="les-mêmes-décisions-hier-et-aujourdhui" class="slide level2 concept">
+<h2>Les mêmes décisions, hier et aujourd’hui</h2>
+<div class="columns">
+<div class="column" style="width:48%;">
+<p><strong>Compiler à la main</strong></p>
+<ul>
+<li>Copier le bilan dans un classeur.</li>
+<li>Saisir une part dans une cellule, la relier à une autre feuille.</li>
+<li>Recopier les formules l’année suivante, corriger les lignes qui ont bougé.</li>
+<li>La raison d’un choix reste dans la mémoire du comptable.</li>
+</ul>
+</div><div class="column" style="width:4%;">
 
+</div><div class="column" style="width:48%;">
+<p><strong>Compiler avec le pipeline</strong></p>
+<ul>
+<li>Lire les fichiers tels que reçus, par leurs libellés.</li>
+<li>Chaque choix est une ligne d’une table de correspondance, avec sa raison.</li>
+<li>Le même code s’exécute pour chaque année.</li>
+<li>Les contrôles s’exécutent à chaque fois et arrêtent le traitement à la moindre erreur.</li>
+</ul>
+</div></div>
+<p>La méthode est la même. Ce qui change, c’est que chaque décision peut être <strong>vue, discutée et modifiée en un seul endroit</strong>.</p>
+</section></section>
+<section>
+<section id="les-sources-tunisiennes" class="title-slide slide level1 theme-section center">
+<h1>Les sources tunisiennes</h1>
+<p>Étape 1 : qu’apporte chaque source, et que lui manque-t-il ?</p>
 </section>
 <section id="trois-sources" class="slide level2">
 <h2>Trois sources</h2>
+<div class="roadmap">
+<p><span class="now">1 · Lire les sources</span> <span>2 · Harmoniser</span> <span>3 · Répartir</span> <span>4 · Compiler</span> <span>5 · Résidence</span> <span>6 · Contrôler et publier</span></p>
+</div>
 <table class="caption-top">
 <colgroup>
 <col style="width: 25%">
@@ -403,7 +831,7 @@ Achille Pegoue
 </section>
 <section id="production-et-importations" class="slide level2">
 <h2>Production et importations</h2>
-<div id="56a35962" class="cell" data-fig-height="3.6" data-fig-width="9" data-execution_count="3">
+<div id="0c5d0810" class="cell" data-fig-height="3.6" data-fig-width="9" data-execution_count="3">
 <div class="cell-output cell-output-display" data-execution_count="3">
 <div>
 <figure>
@@ -443,7 +871,7 @@ Achille Pegoue
 </section>
 <section id="émissions-par-gaz" class="slide level2">
 <h2>Émissions par gaz</h2>
-<div id="8d837a35" class="cell" data-fig-height="3.8" data-fig-width="9" data-execution_count="4">
+<div id="587fc9b0" class="cell" data-fig-height="3.8" data-fig-width="9" data-execution_count="4">
 <div class="cell-output cell-output-display" data-execution_count="4">
 <div>
 <figure>
@@ -452,6 +880,46 @@ Achille Pegoue
 </div>
 </div>
 </div>
+</section>
+<section id="lire-des-fichiers-qui-changent" class="slide level2 decision">
+<h2>Lire des fichiers qui changent</h2>
+<ul>
+<li>Les classeurs publiés sont faits pour être lus, pas pour des machines : en-têtes fusionnés, sous-totaux, lignes qui bougent d’une année à l’autre.</li>
+<li>En 2015 le bilan a 22 colonnes de produits, en 2016 il en a 24, à partir de 2017 il en a 23 ; deux lignes industrielles ont été fusionnées.</li>
+<li><strong>Décision</strong> : ne jamais lire une cellule par sa position. Chaque ligne et chaque colonne est trouvée par son libellé, et chaque libellé doit exister dans une table de correspondance.</li>
+<li>Un libellé inconnu <strong>arrête</strong> le traitement : un changement de présentation est remarqué dès la première fois.</li>
+</ul>
+</section>
+<section id="létape-1-dans-le-pipeline" class="slide level2 script">
+<h2>L’étape 1 dans le pipeline</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<div class="script-card">
+<div class="script-name">
+<p>scripts/extract/01 to 03</p>
+</div>
+<ul>
+<li><strong>Lit</strong> les bilans, les classeurs CRT et les tableaux des ressources et des emplois, tels que reçus.</li>
+<li><strong>Fait</strong> trouve les lignes et les colonnes par leurs libellés et empile toutes les années en format long.</li>
+<li><strong>Écrit</strong> une table Parquet par source dans <code>data/intermediate/</code>.</li>
+<li><strong>Contrôle</strong> les totaux égalent leurs composantes ; <code>Data</code> égale <code>Summary2</code> ; les ressources égalent les emplois.</li>
+</ul>
+</div>
+</div><div class="column" style="width:55%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-label="1"></a><span class="co"># 01_extract_energy_balances.py (excerpt)</span></span>
+<span id="cb1-2"><a aria-label="2"></a><span class="co"># The header is the row that starts with "en 1000 tep",</span></span>
+<span id="cb1-3"><a aria-label="3"></a><span class="co"># wherever it is in the sheet.</span></span>
+<span id="cb1-4"><a aria-label="4"></a>header <span class="op">=</span> rows.<span class="bu">filter</span>(</span>
+<span id="cb1-5"><a aria-label="5"></a>    pl.col(<span class="st">"column_0"</span>).<span class="bu">str</span>.starts_with(<span class="st">"en 1000 tep"</span>))[<span class="st">"index"</span>][<span class="dv">0</span>]</span>
+<span id="cb1-6"><a aria-label="6"></a></span>
+<span id="cb1-7"><a aria-label="7"></a><span class="co"># Every label must have a code; otherwise the run stops.</span></span>
+<span id="cb1-8"><a aria-label="8"></a>coded <span class="op">=</span> <span class="bu">long</span>.join(flows, on<span class="op">=</span>[<span class="st">"block"</span>, <span class="st">"flow_source"</span>], how<span class="op">=</span><span class="st">"left"</span>) <span class="op">\</span></span>
+<span id="cb1-9"><a aria-label="9"></a>            .join(products, on<span class="op">=</span><span class="st">"product_source"</span>, how<span class="op">=</span><span class="st">"left"</span>)</span>
+<span id="cb1-10"><a aria-label="10"></a>missing <span class="op">=</span> coded.<span class="bu">filter</span>(pl.col(<span class="st">"flow"</span>).is_null()</span>
+<span id="cb1-11"><a aria-label="11"></a>                       <span class="op">|</span> pl.col(<span class="st">"product"</span>).is_null())</span>
+<span id="cb1-12"><a aria-label="12"></a><span class="cf">if</span> missing.height:</span>
+<span id="cb1-13"><a aria-label="13"></a>    <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"Labels without a code: ..."</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div></div>
 </section>
 <section id="lapport-de-chaque-source" class="slide level2">
 <h2>L’apport de chaque source</h2>

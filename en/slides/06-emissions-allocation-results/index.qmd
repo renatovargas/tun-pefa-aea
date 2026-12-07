@@ -33,30 +33,52 @@ d = aea.filter(pl.col("year") == LAST, pl.col("gas") == "GHG", pl.col("activity"
 total = d["kt_co2_eq"].sum(); hh = d.filter(pl.col("activity") == "HH")["kt_co2_eq"].sum()
 ind = read("aea_indicators").filter(pl.col("year") == LAST, pl.col("activity") != "HH")
 changes = read("aea_conversion_changes")
+tert = read("ghg_inventory").filter(pl.col("year") == LAST, pl.col("tool_code") == "1.A.4.a.i", pl.col("scope") == "inventory")["kt_co2_eq"].sum()
+tert_f = read("aea_conversion_matrix").filter(pl.col("year") == LAST, pl.col("tool_code") == "1.A.4.a.i").sort("factor", descending=True)
 ```
 
 ## What this presentation covers {.theme-content}
 
-1. The conversion matrix and where Tunisia departs from the default.
-2. The residence adjustment and the bridge table.
-3. Checks against the energy accounts, first results and dissemination.
+1. **Compile**: the conversion matrix and where Tunisia departs from the default.
+2. **Residence**: the adjustment with OECD data, and the bridge table.
+3. **Check and publish**: agreement with the energy accounts, first results and dissemination.
 
-# The conversion matrix
+# Step 4. The conversion matrix {.theme-section}
 
-## Default and Tunisian matrices
+How do the rules become a matrix, and the matrix become accounts?
+
+## Default and Tunisian matrices {.concept}
+
+::: {.roadmap}
+[1 · Read the sources]{.done} [2 · Harmonise]{.done} [3 · Allocate]{.done} [4 · Compile]{.now} [5 · Residence]{} [6 · Check and publish]{}
+:::
+
 
 - The I2A tool comes with a **default matrix** from inventory categories to ISIC sections and households, following the Eurostat correspondence [@eurostat2015aea; @imf2026i2a].
 - The **Tunisian matrix** uses the 24 industries and households, one matrix per year.
 - Each category's emissions are multiplied by its factors; a category with no factors receives nothing.
 
-## A gap in the default matrix
+## A gap in the default matrix {.decision}
 
 - The default matrix has **no factors for agricultural soils** (3.D).
 - Without a Tunisian rule, `{python} num(dropped, 0)` kt CO2 eq would disappear in `{python} LAST`, silently.
 - The Tunisian matrix assigns them to agriculture.
 - The pipeline lists every category that the default matrix would drop.
 
-## Where Tunisia departs from the default
+## Applying the matrix to services, `{python} LAST` {.example}
+
+```{python}
+top = tert_f.head(5)
+rest = tert_f.slice(5)
+rows = [["Activity", "Factor", "Emissions (kt CO2 eq)"]]
+rows += [[activity(a), f"{f:.3f}", num(f * tert, 1)] for a, f in top.select("activity", "factor").iter_rows()]
+rows += [["Other services", f"{rest['factor'].sum():.3f}", num(rest["factor"].sum() * tert, 1)]]
+excel(rows, formula="=B2*$C$8", hit=(1, 2), cell="C2", total=["1.A.4.a.i Commercial and institutional", "1.000", num(tert, 1)])
+```
+
+Each row of the matrix is a factor; the account is the inventory times the factor. The factors are the **tertiary key** of the energy accounts, so both accounts split this sector the same way.
+
+## Where Tunisia departs from the default {.decision}
 
 ```{python}
 ch = changes.filter(pl.col("status") == "changed").sort("kt_co2_eq", descending=True).head(8)
@@ -70,7 +92,40 @@ gt(ch.select(pl.col("tool_code").alias("Category"), pl.col("kt_co2_eq").alias("k
 - Natural gas transmission and distribution move from transport to **electricity and gas**, which runs the network.
 - Commercial refrigeration gases go to **trade**.
 
-# Residence
+## Step 4 in the pipeline {.script}
+
+:::: {.columns}
+::: {.column width="42%"}
+::: {.script-card}
+::: {.script-name}
+scripts/aea/22_compile_aea_tables.py
+:::
+- **Reads** the inventory, the conversion matrix of each year, OECD transport emissions.
+- **Does** multiplies each category by its factors, adds the residence adjustments, writes the accounts by gas, category and activity.
+- **Writes** `aea.parquet`.
+- **Checks** the explicit layer equals the I2A function, for three runs.
+:::
+:::
+::: {.column width="58%"}
+```python
+# Runs 1 and 2: default matrix of the tool,
+# without and with OECD data.
+for run, options in [("default_without_oecd", None),
+                     ("default_with_oecd", oecd)]:
+    tool = imf_tools.i2a(inv_all, RANGES["Conversion_Matrix"], ...)
+    explicit = explicit_i2a(inv_all, RANGES["Conversion_Matrix"], ...)
+    ...
+# Run 3: the Tunisian matrix of each year, with OECD data.
+checks.add("explicit_equals_tool", worst, TOLERANCE_KT,
+    "kt CO2 eq",
+    "Largest cell gap between I2A and the explicit layer, all runs")
+```
+:::
+::::
+
+# Step 5. Residence {.theme-section}
+
+What do Tunisian carriers emit abroad, and foreign carriers in Tunisia?
 
 ## How the tool adjusts for residence {.theme-content}
 
@@ -78,6 +133,20 @@ gt(ch.select(pl.col("tool_code").alias("Category"), pl.col("kt_co2_eq").alias("k
 2. Emissions of resident airlines **abroad** are added to air transport and recorded as a bridging item.
 3. If the OECD estimate for domestic flights is **below** the inventory, the difference goes to non-residents on the territory.
 4. **Sea**: if the OECD estimate for resident vessels **exceeds** domestic navigation, the difference is added to water transport.
+
+## Which data for residence? {.decision}
+
+::: {.roadmap}
+[1 · Read the sources]{.done} [2 · Harmonise]{.done} [3 · Allocate]{.done} [4 · Compile]{.done} [5 · Residence]{.now} [6 · Check and publish]{}
+:::
+
+| Option | Strength | Weakness |
+|:--|:--|:--|
+| Inventory bunkers (1.D) | National, consistent with the balance | Fuel sold on the territory, to all carriers |
+| **OECD estimates by operator** (tool default) | Emissions by nationality of the carrier, from flight and ship tracking | Modelled; maritime series thin and missing before 2019 |
+| National data from carriers | Exact | Not collected |
+
+A decision was made to use the OECD estimates for air transport, as the tool does, and to treat the maritime adjustment as provisional.
 
 ## The adjustment in `{python} LAST`
 
@@ -90,7 +159,7 @@ gt(ch.select(pl.col("tool_code").alias("Category"), pl.col("kt_co2_eq").alias("k
 
 The OECD maritime estimate is much larger than marine bunkers, and missing before 2019.
 
-## The bridge table
+## The bridge table {.concept}
 
 ```{python}
 items = lookup("aea_bridge").sort(pl.col("order").cast(pl.Int32))
@@ -105,14 +174,45 @@ gt(pl.DataFrame(rows), decimals=0)
 - The result equals the inventory total without land use, to within 10^-6^ kt, every year and gas.
 - Adding land use gives the net inventory total.
 
-# Checks
+## Step 5 in the pipeline {.script}
 
-## Agreement with the tool
+:::: {.columns}
+::: {.column width="42%"}
+::: {.script-card}
+::: {.script-name}
+scripts/aea/22 and 23
+:::
+- **Reads** OECD air and maritime estimates for Tunisia, the allocated inventory.
+- **Does** 22 compares OECD and inventory for domestic flights and navigation and adds residents abroad; 23 builds the bridge table.
+- **Writes** `aea_bridge` and indicators.
+- **Checks** accounts plus bridging items equal the inventory to 1e-6 kt.
+:::
+:::
+::: {.column width="58%"}
+```python
+# Air: emissions of resident carriers abroad are
+# added to the activity and recorded as a bridging item.
+if "RES_ABROAD" in sources:
+    air = wide.filter(pl.col("Source_Code") == AIR_CODE)
+    add(air, pl.lit("RES_ABROAD"),
+        pl.col("Activity"), pl.col("RES_ABROAD"))
+    if "NRA-AIR" in activity_codes:
+        add(air, pl.lit("RES_ABROAD"),
+            pl.lit("NRA-AIR"), pl.col("RES_ABROAD"))
+```
+:::
+::::
+
+# Step 6. Check {.theme-section}
+
+Do the emissions accounts agree with the tool, and with the energy accounts?
+
+## Agreement with the tool {.concept}
 
 - The explicit layer reproduces the I2A function to within `{python} f"{read('aea_tool_agreement')['max_gap_kt'].max():.0e}"` kt CO2 eq, with the default and the Tunisian matrices.
 - Two features of the tool are handled explicitly: the positive maritime gap has no bridging item, and the tool's own total adds bridging items without their sign.
 
-## Plausibility: implied emission factors
+## Plausibility: implied emission factors {.concept}
 
 - For each activity, divide **CO2 from fuel combustion** in the emissions accounts by the **fossil energy** it uses in the energy accounts.
 - The result, in tonnes of CO2 per terajoule, should fall near the range of fuels in the inventory: from `{python} num(fi["t_co2_per_tj"].min(), 1)` (natural gas) to `{python} num(fi["t_co2_per_tj"].max(), 1)` (liquid fuels).
@@ -131,7 +231,9 @@ charts.implied_factors(LAST, figsize=(9, 4.2))
 - Activities outside the band point to classification differences between the balance and the inventory, for example own use of the energy industries and electricity autoproducers.
 - These are the places to review with ONEM and ANME.
 
-# Results
+# Results {.theme-section}
+
+Who emits in Tunisia, and how much per dinar of value added?
 
 ## Key figures for `{python} LAST` {.theme-content}
 

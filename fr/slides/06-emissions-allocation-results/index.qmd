@@ -33,30 +33,51 @@ d = aea.filter(pl.col("year") == LAST, pl.col("gas") == "GHG", pl.col("activity"
 total = d["kt_co2_eq"].sum(); hh = d.filter(pl.col("activity") == "HH")["kt_co2_eq"].sum()
 ind = read("aea_indicators").filter(pl.col("year") == LAST, pl.col("activity") != "HH")
 changes = read("aea_conversion_changes")
+tert = read("ghg_inventory").filter(pl.col("year") == LAST, pl.col("tool_code") == "1.A.4.a.i", pl.col("scope") == "inventory")["kt_co2_eq"].sum()
+tert_f = read("aea_conversion_matrix").filter(pl.col("year") == LAST, pl.col("tool_code") == "1.A.4.a.i").sort("factor", descending=True)
 ```
 
 ## Contenu de cette présentation {.theme-content}
 
-1. La matrice de conversion et les écarts tunisiens au défaut.
-2. L'ajustement de résidence et le tableau de passage.
-3. Les contrôles avec les comptes de l'énergie, les premiers résultats et la diffusion.
+1. **Compiler** : la matrice de conversion et les écarts de la Tunisie par rapport au défaut.
+2. **Résidence** : l'ajustement avec les données de l'OCDE, et le tableau de passage.
+3. **Contrôler et publier** : la concordance avec les comptes de l'énergie, les premiers résultats et leur diffusion.
 
-# La matrice de conversion
+# Étape 4. La matrice de conversion {.theme-section}
 
-## Matrices par défaut et tunisienne
+Comment les règles deviennent-elles une matrice, et la matrice des comptes ?
+
+## Matrices par défaut et tunisienne {.concept}
+
+::: {.roadmap}
+[1 · Lire les sources]{.done} [2 · Harmoniser]{.done} [3 · Répartir]{.done} [4 · Compiler]{.now} [5 · Résidence]{} [6 · Contrôler et publier]{}
+:::
 
 - L'outil I2A est livré avec une **matrice par défaut** des catégories de l'inventaire vers les sections de la CITI et les ménages, selon la correspondance d'Eurostat [@eurostat2015aea; @imf2026i2a].
 - La **matrice tunisienne** utilise les 24 branches et les ménages, une matrice par année.
 - Les émissions de chaque catégorie sont multipliées par ses facteurs ; une catégorie sans facteur ne reçoit rien.
 
-## Une lacune de la matrice par défaut
+## Une lacune de la matrice par défaut {.decision}
 
 - La matrice par défaut n'a **aucun facteur pour les sols agricoles** (3.D).
 - Sans règle tunisienne, `{python} num(dropped, 0)` kt éq. CO2 disparaîtraient en `{python} LAST`, sans message.
 - La matrice tunisienne les attribue à l'agriculture.
 - Le pipeline liste chaque catégorie que la matrice par défaut perdrait.
 
-## Où la Tunisie s'écarte du défaut
+## Appliquer la matrice aux services, `{python} LAST` {.example}
+
+```{python}
+top = tert_f.head(5)
+rest = tert_f.slice(5)
+rows = [["Branche", "Facteur", "Émissions (kt éq. CO2)"]]
+rows += [[activity(a), f"{f:.3f}", num(f * tert, 1)] for a, f in top.select("activity", "factor").iter_rows()]
+rows += [["Autres services", f"{rest['factor'].sum():.3f}", num(rest["factor"].sum() * tert, 1)]]
+excel(rows, formula="=B2*$C$8", hit=(1, 2), cell="C2", total=["1.A.4.a.i Commerce et institutions", "1.000", num(tert, 1)])
+```
+
+Chaque ligne de la matrice est un facteur ; le compte est l'inventaire multiplié par le facteur. Les facteurs sont la **clé du tertiaire** des comptes de l'énergie : les deux comptes répartissent ce secteur de la même façon.
+
+## Où la Tunisie s'écarte du défaut {.decision}
 
 ```{python}
 ch = changes.filter(pl.col("status") == "changed").sort("kt_co2_eq", descending=True).head(8).with_columns(
@@ -71,7 +92,40 @@ gt(ch.select(pl.col("tool_code").alias("Catégorie"), pl.col("kt_co2_eq").alias(
 - Le transport et la distribution du gaz naturel passent du transport à la branche **électricité et gaz**, qui exploite le réseau.
 - Les gaz de la réfrigération commerciale vont au **commerce**.
 
-# Résidence
+## L'étape 4 dans le pipeline {.script}
+
+:::: {.columns}
+::: {.column width="42%"}
+::: {.script-card}
+::: {.script-name}
+scripts/aea/22_compile_aea_tables.py
+:::
+- **Lit** l'inventaire, la matrice de conversion de chaque année, les émissions de transport de l'OCDE.
+- **Fait** multiplie chaque catégorie par ses facteurs, ajoute les ajustements de résidence, écrit les comptes par gaz, catégorie et activité.
+- **Écrit** `aea.parquet`.
+- **Contrôle** la couche explicite égale la fonction I2A, pour trois exécutions.
+:::
+:::
+::: {.column width="58%"}
+```python
+# Runs 1 and 2: default matrix of the tool,
+# without and with OECD data.
+for run, options in [("default_without_oecd", None),
+                     ("default_with_oecd", oecd)]:
+    tool = imf_tools.i2a(inv_all, RANGES["Conversion_Matrix"], ...)
+    explicit = explicit_i2a(inv_all, RANGES["Conversion_Matrix"], ...)
+    ...
+# Run 3: the Tunisian matrix of each year, with OECD data.
+checks.add("explicit_equals_tool", worst, TOLERANCE_KT,
+    "kt CO2 eq",
+    "Largest cell gap between I2A and the explicit layer, all runs")
+```
+:::
+::::
+
+# Étape 5. Résidence {.theme-section}
+
+Qu'émettent les transporteurs tunisiens à l'étranger, et les transporteurs étrangers en Tunisie ?
 
 ## Comment l'outil ajuste pour la résidence {.theme-content}
 
@@ -79,6 +133,20 @@ gt(ch.select(pl.col("tool_code").alias("Catégorie"), pl.col("kt_co2_eq").alias(
 2. Les émissions des compagnies résidentes **à l'étranger** sont ajoutées au transport aérien et inscrites comme élément de passage.
 3. Si l'estimation de l'OCDE pour les vols intérieurs est **inférieure** à l'inventaire, la différence va aux non-résidents sur le territoire.
 4. **Maritime** : si l'estimation de l'OCDE pour les navires résidents **dépasse** la navigation intérieure, la différence est ajoutée au transport par eau.
+
+## Quelles données pour la résidence ? {.decision}
+
+::: {.roadmap}
+[1 · Lire les sources]{.done} [2 · Harmoniser]{.done} [3 · Répartir]{.done} [4 · Compiler]{.done} [5 · Résidence]{.now} [6 · Contrôler et publier]{}
+:::
+
+| Option | Atout | Faiblesse |
+|:--|:--|:--|
+| Soutes de l'inventaire (1.D) | Nationales, cohérentes avec le bilan | Carburant vendu sur le territoire, à tous les transporteurs |
+| **Estimations de l'OCDE par exploitant** (défaut de l'outil) | Émissions selon la nationalité du transporteur, d'après le suivi des vols et des navires | Modélisées ; série maritime mince et absente avant 2019 |
+| Données nationales des transporteurs | Exactes | Non collectées |
+
+Il a été décidé d'utiliser les estimations de l'OCDE pour le transport aérien, comme le fait l'outil, et de traiter l'ajustement maritime comme provisoire.
 
 ## L'ajustement en `{python} LAST`
 
@@ -91,7 +159,7 @@ gt(ch.select(pl.col("tool_code").alias("Catégorie"), pl.col("kt_co2_eq").alias(
 
 L'estimation maritime de l'OCDE est bien supérieure aux soutes maritimes, et manque avant 2019.
 
-## Le tableau de passage
+## Le tableau de passage {.concept}
 
 ```{python}
 items = lookup("aea_bridge").sort(pl.col("order").cast(pl.Int32))
@@ -106,14 +174,45 @@ gt(pl.DataFrame(rows), decimals=0)
 - Le résultat égale le total de l'inventaire hors utilisation des terres, à 10^-6^ kt près, pour chaque année et chaque gaz.
 - En ajoutant l'utilisation des terres, on obtient le total net de l'inventaire.
 
-# Contrôles
+## L'étape 5 dans le pipeline {.script}
 
-## Concordance avec l'outil
+:::: {.columns}
+::: {.column width="42%"}
+::: {.script-card}
+::: {.script-name}
+scripts/aea/22 and 23
+:::
+- **Lit** les estimations aériennes et maritimes de l'OCDE pour la Tunisie, l'inventaire réparti.
+- **Fait** 22 compare l'OCDE et l'inventaire pour les vols et la navigation intérieurs et ajoute les résidents à l'étranger ; 23 construit le tableau de passage.
+- **Écrit** `aea_bridge` et les indicateurs.
+- **Contrôle** comptes plus éléments de passage égalent l'inventaire à 1e-6 kt près.
+:::
+:::
+::: {.column width="58%"}
+```python
+# Air: emissions of resident carriers abroad are
+# added to the activity and recorded as a bridging item.
+if "RES_ABROAD" in sources:
+    air = wide.filter(pl.col("Source_Code") == AIR_CODE)
+    add(air, pl.lit("RES_ABROAD"),
+        pl.col("Activity"), pl.col("RES_ABROAD"))
+    if "NRA-AIR" in activity_codes:
+        add(air, pl.lit("RES_ABROAD"),
+            pl.lit("NRA-AIR"), pl.col("RES_ABROAD"))
+```
+:::
+::::
+
+# Étape 6. Contrôler {.theme-section}
+
+Les comptes des émissions concordent-ils avec l'outil, et avec les comptes de l'énergie ?
+
+## Concordance avec l'outil {.concept}
 
 - La couche explicite reproduit la fonction I2A à `{python} f"{read('aea_tool_agreement')['max_gap_kt'].max():.0e}"` kt éq. CO2 près, avec la matrice par défaut et la matrice tunisienne.
 - Deux particularités de l'outil sont traitées explicitement : l'écart maritime positif n'a pas d'élément de passage, et le total propre à l'outil additionne les éléments de passage sans leur signe.
 
-## Vraisemblance : facteurs d'émission implicites
+## Vraisemblance : facteurs d'émission implicites {.concept}
 
 - Pour chaque activité, on divise le **CO2 de la combustion** des comptes des émissions par l'**énergie fossile** qu'elle utilise dans les comptes de l'énergie.
 - Le résultat, en tonnes de CO2 par térajoule, devrait se situer près de l'intervalle des combustibles de l'inventaire : de `{python} num(fi["t_co2_per_tj"].min(), 1)` (gaz naturel) à `{python} num(fi["t_co2_per_tj"].max(), 1)` (combustibles liquides).
@@ -132,7 +231,9 @@ charts.implied_factors(LAST, figsize=(9, 4.2))
 - Les activités hors de la bande signalent des différences de classement entre le bilan et l'inventaire, par exemple pour la consommation propre de la branche énergie et les autoproducteurs d'électricité.
 - Ce sont les points à revoir avec l'ONEM et l'ANME.
 
-# Résultats
+# Résultats {.theme-section}
+
+Qui émet en Tunisie, et combien par dinar de valeur ajoutée ?
 
 ## Chiffres clés de `{python} LAST` {.theme-content}
 

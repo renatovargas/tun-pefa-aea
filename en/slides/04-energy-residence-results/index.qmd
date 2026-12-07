@@ -33,17 +33,24 @@ gic = read("energy_balance").filter(pl.col("year") == LAST, pl.col("flow") == "G
 bunk = read("pefa_bunkers_check").filter(pl.col("year") == LAST)["balance_tj"].sum()
 top = industries.sort("end_use_energy", descending=True)
 c23 = ind.filter(pl.col("activity") == "23")["intensity_value_added"][0]
+chk = read("checks")
 ```
 
 ## What this presentation covers {.theme-content}
 
-1. Territory, residence and the bridge between the accounts and the balance.
-2. The checks that every compilation must pass.
-3. First results for `{python} FIRST` to `{python} LAST`, and how to disseminate them.
+1. **Residence**: from the territory of the balance to the residents of the accounts, and the bridge between them.
+2. **Checks**: the identities and plausibility tests that every compilation must pass.
+3. **Results** for `{python} FIRST` to `{python} LAST`, and how to disseminate them.
 
-# Residence
+# Step 5. Residence {.theme-section}
 
-## Territory and residence
+Whose energy is it: the territory's, or the residents'?
+
+## Territory and residence {.concept}
+
+::: {.roadmap}
+[1 · Read the sources]{.done} [2 · Harmonise]{.done} [3 · Allocate]{.done} [4 · Compile]{.done} [5 · Residence]{.now} [6 · Check and publish]{}
+:::
 
 - The energy balance records what happens **on the territory**; the accounts record what **resident units** do, wherever they are [@eurostat2014pefa, paras 41 to 48].
 - The difference is mostly **international transport**:
@@ -51,7 +58,11 @@ c23 = ind.filter(pl.col("activity") == "23")["intensity_value_added"][0]
   - fuel bought in Tunisia by foreign carriers belongs to the balance, not to the accounts.
 - Road transport can also cross borders: foreign trucks, cross-border purchases.
 
-## The bridge table
+::: {.why}
+Residence keeps the energy accounts consistent with value added and output, which the national accounts measure for residents.
+:::
+
+## The bridge table {.concept}
 
 | | |
 |:--|:--|
@@ -84,14 +95,57 @@ charts.ndeu_vs_gic(figsize=(9, 3.6))
 
 In `{python} LAST`: `{python} pj(ind["net_domestic_energy_use"].sum())` PJ against `{python} pj(gic)` PJ.
 
-## Why the two differ
+## Why the two differ {.concept}
 
 - Net domestic energy use adds up the residuals of residents plus energy kept in products such as bitumen [@eurostat2014pefa, paras 103 to 106].
 - Gross inland consumption excludes international bunkers (`{python} pj(bunk)` PJ in `{python} LAST`).
 - Until residence data exist, the accounts attribute bunkers to resident carriers, as the tool does by default.
 - A complete bridge needs fuel bought abroad by residents and fuel bought in Tunisia by non-residents.
 
-# Checks
+## Without residence data, what to record? {.decision}
+
+| Option | Effect on the accounts |
+|:--|:--|
+| Leave out international bunkers | Misses the fuel of Tunisian carriers bought in Tunisia |
+| **Attribute bunkers to resident carriers** (tool default) | Includes fuel sold here to foreign carriers; misses fuel bought abroad by Tunisian ones |
+| Estimate both from carrier or OECD data | The complete answer; needs data by carrier |
+
+A decision was made to keep the tool default for the energy accounts: the two errors work in opposite directions, and the bunkers of the balance agree with the inventory. The emissions accounts already use OECD estimates for air transport.
+
+## Step 5 in the pipeline {.script}
+
+:::: {.columns}
+::: {.column width="42%"}
+::: {.script-card}
+::: {.script-name}
+scripts/pefa/12 and 14
+:::
+- **Reads** the template balance and the memo items 1.D.1 of the inventory.
+- **Does** 12 compares bunkers in the two sources and confirms the bridging sheet of the tool is empty; 14 computes net domestic energy use.
+- **Writes** `bunkers_check.parquet`, indicators.
+- **Checks** aviation bunkers within 1% of the inventory.
+:::
+:::
+::: {.column width="58%"}
+```python
+# Net domestic energy use: residuals of residents
+# plus energy kept in products (Eurostat, para 103).
+aggregates = aggregates.with_columns(
+    net_domestic_energy_use=pl.col("residuals")
+        + pl.col("end_use_non_energy"))
+
+checks.add("aviation_bunkers_vs_inventory",
+    bunker_table.filter(pl.col("iea_flow")
+        == "International aviation bunkers")["gap_pct"]
+        .abs().max(), 1, "percent",
+    "Aviation bunkers in the balance against 1.D.1.a")
+```
+:::
+::::
+
+# Step 6. Check {.theme-section}
+
+How do we know the accounts are right, and right enough?
 
 ## Three kinds of checks {.theme-content}
 
@@ -99,13 +153,30 @@ In `{python} LAST`: `{python} pj(ind["net_domestic_energy_use"].sum())` PJ again
 - **Agreement with the tools**: the explicit layer reproduces the IMF functions.
 - **Plausibility**: the physical accounts make sense against the money accounts.
 
-## Supply equals use
+## Supply equals use {.concept}
+
+::: {.roadmap}
+[1 · Read the sources]{.done} [2 · Harmonise]{.done} [3 · Allocate]{.done} [4 · Compile]{.done} [5 · Residence]{.done} [6 · Check and publish]{.now}
+:::
+
 
 - Natural inputs and residuals balance **exactly**, since the converter writes both sides of each flow.
 - Energy products balance to within `{python} num(check("14_check_pefa_and_indicators", "energy_products_balance")["value"], 1)` ktoe, the rounding and statistical difference of the published balance.
 - The explicit layer matches the tool to within `{python} f"{read('pefa_tool_agreement')['max_gap_pj'].drop_nulls().max():.0e}"` PJ.
 
-## Plausibility: implied prices
+## How close is close enough? {.decision}
+
+```{python}
+t = chk.filter(pl.col("script").str.slice(0, 2).is_in(["01", "10", "13", "14"])).select(
+    pl.col("description").alias("Check"), pl.col("value").map_elements(lambda x: f"{x:.2g}", return_dtype=pl.String).alias("Value"),
+    pl.col("tolerance").map_elements(lambda x: f"{x:g}", return_dtype=pl.String).alias("Tolerance"), pl.col("unit").alias("Unit"))
+gt(t.head(8))
+```
+
+- Each check states its **tolerance** next to its value. Where the source is rounded to 1 ktoe, a few ktoe are rounding; where the code writes both sides, the tolerance is close to zero.
+- A check above its tolerance **stops** the run: a wrong table is never written.
+
+## Plausibility: implied prices {.concept}
 
 - For each industry, divide its **purchases of energy** in the supply and use tables (crude oil and gas, refined products, electricity and gas) by its **energy use** in the accounts.
 - The result is an implied price in dinars per gigajoule.
@@ -125,7 +196,43 @@ charts.implied_prices(LAST, figsize=(9, 4.2))
 - Highest prices: services, whose energy is mostly electricity.
 - Refining and electricity are left out: their purchases are mainly transformation inputs.
 
-# Results
+## Step 6 in the pipeline {.script}
+
+:::: {.columns}
+::: {.column width="42%"}
+::: {.script-card}
+::: {.script-name}
+scripts/common.py, class Checks
+:::
+- **Used by** every numbered script.
+- **Does** records the value, tolerance and unit of each check, and stops the run when one fails.
+- **Writes** one CSV of checks per script in `data/outputs/checks/`.
+- **Shown** in the documents and in these slides.
+:::
+
+All `{python} chk.height` checks pass in the current run.
+:::
+::: {.column width="58%"}
+```python
+def add(self, name, value, tolerance, unit, description):
+    """Record a check that passes when |value| <= tolerance.
+    Stop the pipeline when it fails."""
+    passed = abs(value) <= tolerance
+    self.rows.append({"script": self.script, "check": name,
+                      "value": value, "tolerance": tolerance,
+                      "unit": unit, "passed": passed,
+                      "description": description})
+    if not passed:
+        self.save()
+        raise AssertionError(
+            f"{self.script}: check '{name}' failed")
+```
+:::
+::::
+
+# Results {.theme-section}
+
+What do the energy accounts tell us about Tunisia?
 
 ## Key figures for `{python} LAST` {.theme-content}
 

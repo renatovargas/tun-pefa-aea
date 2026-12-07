@@ -35,6 +35,72 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
     /* CSS for citations */
     div.csl-bib-body { }
     div.csl-entry {
@@ -56,7 +122,7 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-25ef1c95f2d01d0720450c85343e7e14.css">
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-7838209868fe4ae8690cd88677d03fe6.css">
   <link href="../../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -148,6 +214,9 @@
       margin-right: 0; 
     }
   </style>
+  <script src="../../../site_libs/quarto-diagram/mermaid.min.js"></script>
+  <script src="../../../site_libs/quarto-diagram/mermaid-init.js"></script>
+  <link href="../../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
   
   <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
@@ -183,17 +252,17 @@ Achille Pegoue
 <section id="محتوى-هذا-العرض" class="slide level2 theme-content">
 <h2>محتوى هذا العرض</h2>
 <ol type="1">
-<li>ما حسابات انبعاثات الهواء، وما صلتها بالجرد.</li>
-<li>الجرد التونسي: الغازات والنطاق والملفات.</li>
-<li>كيف تصبح فئات الجرد فروعًا وأسرًا.</li>
+<li>ما هي حسابات الانبعاثات، وعلاقتها بالجرد.</li>
+<li><strong>القراءة والمواءمة</strong>: الجرد التونسي وغازاته ونطاقه وملفاته.</li>
+<li><strong>التوزيع</strong>: كيف تصبح فئات الجرد فروعًا وأسرًا، والقرارات التي يتطلبها ذلك.</li>
 </ol>
 </section>
 <section>
-<section id="الحسابات-والجرد" class="title-slide slide level1 center">
+<section id="الحسابات-والجرد" class="title-slide slide level1 theme-section center">
 <h1>الحسابات والجرد</h1>
-
+<p>الجرد يعد كل طن بالفعل. فماذا تضيف الحسابات؟</p>
 </section>
-<section id="لماذا-حسابات-انبعاثات-الهواء" class="slide level2">
+<section id="لماذا-حسابات-انبعاثات-الهواء" class="slide level2 concept">
 <h2>لماذا حسابات انبعاثات الهواء؟</h2>
 <ul>
 <li>يصنف الجرد الانبعاثات حسب <strong>العملية</strong>: الاحتراق في الصناعات الطاقوية، والنقل البري، والتخمر المعوي، ومصبات النفايات <span class="citation" data-cites="ipcc2006">(<a href="#/المراجع" role="doc-biblioref" onclick="">Intergovernmental Panel on Climate Change, 2006</a>)</span>.</li>
@@ -201,6 +270,150 @@ Achille Pegoue
 <li>تعيد الحسابات تنظيم الانبعاثات نفسها حسب <strong>الفروع</strong> و<strong>الأسر</strong>، كما في الحسابات القومية <span class="citation" data-cites="eurostat2015aea">(<a href="#/المراجع" role="doc-biblioref" onclick="">Eurostat, 2015</a>)</span>.</li>
 <li>يمكن عندئذ مقارنة الانبعاثات بالإنتاج والقيمة المضافة والتشغيل وحسابات الطاقة.</li>
 </ul>
+</section>
+<section id="حساب-الانبعاثات-في-شكل-جدول" class="slide level2 concept">
+<h2>حساب الانبعاثات في شكل جدول</h2>
+<table class="psut">
+<tbody><tr>
+<th>
+</th>
+<th class="block" colspan="4">
+الموارد: من يطلق
+</th>
+<th class="gap">
+</th>
+<th class="block">
+الاستخدامات: من يتلقى
+</th>
+</tr>
+<tr>
+<th>
+</th>
+<th>
+24 فرعًا
+</th>
+<th>
+الأسر: النقل
+</th>
+<th>
+الأسر: التدفئة والتبريد
+</th>
+<th>
+الأسر: أخرى
+</th>
+<th class="gap">
+</th>
+<th>
+البيئة
+</th>
+</tr>
+<tr>
+<td class="rowhead">
+CO2
+</td>
+<td class="er">
+الوقود، الإسمنت
+</td>
+<td class="er">
+السيارات
+</td>
+<td class="er">
+الغاز، غاز البترول المسال
+</td>
+<td>
+</td>
+<td class="gap">
+</td>
+<td class="er">
+الغلاف الجوي
+</td>
+</tr>
+<tr>
+<td class="rowhead">
+CH4
+</td>
+<td class="er">
+الماشية، المصبات، تسربات الغاز
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td class="gap">
+</td>
+<td class="er">
+الغلاف الجوي
+</td>
+</tr>
+<tr>
+<td class="rowhead">
+N2O
+</td>
+<td class="er">
+التربة، السماد
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td class="gap">
+</td>
+<td class="er">
+الغلاف الجوي
+</td>
+</tr>
+<tr>
+<td class="rowhead">
+الغازات المفلورة
+</td>
+<td class="er">
+التبريد، المعدات الكهربائية
+</td>
+<td class="er">
+تكييف السيارات
+</td>
+<td class="er">
+الثلاجات
+</td>
+<td class="er">
+الهباء الجوي
+</td>
+<td class="gap">
+</td>
+<td class="er">
+الغلاف الجوي
+</td>
+</tr>
+</tbody></table>
+<ul>
+<li>الانبعاثات <strong>بقايا</strong>، أي السطر البرتقالي في جدول الطاقة، مفصلة هنا حسب الغاز <span class="citation" data-cites="seea2014">(<a href="#/المراجع" role="doc-biblioref" onclick="">United Nations وآخرون, 2014</a>)</span>.</li>
+<li>الأعمدة هي نفسها في الحسابات القومية وحسابات الطاقة؛ و<strong>جدول ربط</strong> تحتها يقود إلى مجموع الجرد.</li>
+</ul>
+</section>
+<section id="المجموع-نفسه-وسؤال-مختلف" class="slide level2 concept">
+<h2>المجموع نفسه، وسؤال مختلف</h2>
+<div class="cell" data-reveal="true" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart LR
+  A["الجرد 1.A.3.b&lt;br/&gt;النقل البري"] --&gt; H["الحسابات: الأسر"]
+  A --&gt; T["الحسابات: 49 النقل"]
+  A --&gt; O["الحسابات: فروع أخرى"]
+  B["الجرد 1.A.4.b&lt;br/&gt;السكني"] --&gt; H
+  C["الجرد 5.A&lt;br/&gt;المصبات"] --&gt; W["الحسابات: 36 المياه والنفايات"]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p>يعاد ترتيب الأطنان نفسها. قد تذهب الفئة إلى وحدة واحدة، أو تُقسم بين عدة وحدات.</p>
 </section>
 <section id="الجرد-التونسي" class="slide level2">
 <h2>الجرد التونسي</h2>
@@ -210,7 +423,7 @@ Achille Pegoue
 <li>في 2022: <strong>45.8 مليون طن مكافئ CO2</strong> دون استخدام الأراضي، واستخدام الأراضي بالوعة صافية قدرها -10.8 مليون طن.</li>
 </ul>
 </section>
-<section id="غازات-الاحتباس-الحراري-ووحدتها-المشتركة" class="slide level2">
+<section id="غازات-الاحتباس-الحراري-ووحدتها-المشتركة" class="slide level2 concept">
 <h2>غازات الاحتباس الحراري ووحدتها المشتركة</h2>
 <table class="caption-top">
 <thead>
@@ -247,7 +460,7 @@ Achille Pegoue
 </section>
 <section id="الانبعاثات-حسب-الغاز" class="slide level2">
 <h2>الانبعاثات حسب الغاز</h2>
-<div id="8abbf051" class="cell" data-fig-height="3.8" data-fig-width="9" data-execution_count="3">
+<div id="2befea1a" class="cell" data-fig-height="3.8" data-fig-width="9" data-execution_count="3">
 <div class="cell-output cell-output-display" data-execution_count="3">
 <div>
 <figure>
@@ -257,12 +470,13 @@ Achille Pegoue
 </div>
 </div>
 </section>
-<section id="نطاق-الحسابات" class="slide level2">
+<section id="نطاق-الحسابات" class="slide level2 decision">
 <h2>نطاق الحسابات</h2>
 <ul>
-<li><strong>داخلها</strong>: ثاني أكسيد الكربون والميثان وأكسيد النيتروز والغازات المفلورة للطاقة والعمليات الصناعية والفلاحة والنفايات.</li>
-<li><strong>خارجها، في جدول الربط</strong>: استخدام الأراضي وتغيير استخدامها والحراجة <span class="citation" data-cites="eurostat2015aea">(<a href="#/المراجع" role="doc-biblioref" onclick="">Eurostat, 2015</a>، الفقرة 269)</span>.</li>
-<li><strong>بنود تذكيرية</strong>: المستودعات الدولية (‎1.D‎) وثاني أكسيد الكربون من الكتلة الحيوية (4.4 مليون طن في 2022)، الذي سُحب كربونه من الغلاف الجوي حديثًا.</li>
+<li><p><strong>داخلها</strong>: ثاني أكسيد الكربون والميثان وأكسيد النيتروز والغازات المفلورة للطاقة والعمليات الصناعية والفلاحة والنفايات.</p></li>
+<li><p><strong>خارجها، في جدول الربط</strong>: استخدام الأراضي وتغيير استخدامها والحراجة <span class="citation" data-cites="eurostat2015aea">(<a href="#/المراجع" role="doc-biblioref" onclick="">Eurostat, 2015</a>، الفقرة 269)</span>.</p></li>
+<li><p><strong>بنود تذكيرية</strong>: المستودعات الدولية (‎1.D‎) وثاني أكسيد الكربون من الكتلة الحيوية (4.4 مليون طن في 2022)، الذي سُحب كربونه من الغلاف الجوي حديثًا.</p></li>
+<li><p>يُستبعد استخدام الأراضي لأن تدفقاته ليست انبعاثات لوحدات اقتصادية، بل تغيرات في الكربون المخزن في الغابات والتربة.</p></li>
 </ul>
 </section>
 <section id="ملفا-المدخلات" class="slide level2">
@@ -295,19 +509,49 @@ Achille Pegoue
 </table>
 <p>تتطابق مجاميع القطاعات في الملفين في حدود 0.001 ألف طن.</p>
 </section>
-<section id="إعداد-الجرد" class="slide level2">
+<section id="إعداد-الجرد" class="slide level2 decision">
 <h2>إعداد الجرد</h2>
 <ul>
-<li>يأتي ثاني أكسيد الكربون والميثان وأكسيد النيتروز من <code>Data</code>، مرجحة بإمكانات احترارها.</li>
-<li>تأتي الغازات المفلورة من <code>Summary2</code>، حيث تكون بمكافئ ثاني أكسيد الكربون حسب الفئة.</li>
-<li>تتلقى كل فئة أكثر رموز أداة I2A تفصيلًا مما تنتمي إليه.</li>
-<li>يساوي المجموع، بما فيه استخدام الأراضي، المجموعَ الصافي في <code>Summary2</code> بعد احتساب فرق صغير في أكسيد النيتروز.</li>
+<li><p>يأتي ثاني أكسيد الكربون والميثان وأكسيد النيتروز من <code>Data</code>، مرجحة بإمكانات احترارها.</p></li>
+<li><p>تأتي الغازات المفلورة من <code>Summary2</code>، حيث تكون بمكافئ ثاني أكسيد الكربون حسب الفئة.</p></li>
+<li><p>تتلقى كل فئة أكثر رموز أداة I2A تفصيلًا مما تنتمي إليه.</p></li>
+<li><p>يساوي المجموع، بما فيه استخدام الأراضي، المجموعَ الصافي في <code>Summary2</code> بعد احتساب فرق صغير في أكسيد النيتروز.</p></li>
+<li><p><strong>لماذا إمكانات الاحترار من التقرير الخامس</strong>: الجرد نفسه مُبلغ بها، فتنتهي الحسابات والجرد إلى المجموع نفسه.</p></li>
 </ul>
+</section>
+<section id="الخطوتان-1-و2-في-خط-المعالجة" class="slide level2 script">
+<h2>الخطوتان 1 و2 في خط المعالجة</h2>
+<div class="columns">
+<div class="column" style="width:42%;">
+<div class="script-card">
+<div class="script-name">
+<p>scripts/extract/02 and scripts/aea/20</p>
+</div>
+<ul>
+<li><strong>يقرأ</strong> ورقتي <code>Data</code> و<code>Summary2</code> من كل مصنف CRT.</li>
+<li><strong>يفعل</strong> يأخذ CO2 وCH4 وN2O من <code>Data</code> والغازات المفلورة من <code>Summary2</code>؛ ويرجح بإمكانات التقرير الخامس؛ ويعلم النطاق وبنود التذكير؛ ويعطي كل فئة رمزها في الأداة.</li>
+<li><strong>يكتب</strong> <code>ghg_inventory.parquet</code>.</li>
+<li><strong>يختبر</strong> <code>Data</code> مقابل <code>Summary2</code>؛ والمجموع مقابل المجموع الصافي.</li>
+</ul>
+</div>
+</div><div class="column" style="width:58%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-label="1"></a><span class="co"># CO2, CH4 and N2O by category,</span></span>
+<span id="cb1-2"><a aria-label="2"></a><span class="co"># in kt and in kt CO2 eq.</span></span>
+<span id="cb1-3"><a aria-label="3"></a>emissions <span class="op">=</span> (</span>
+<span id="cb1-4"><a aria-label="4"></a>    crt.<span class="bu">filter</span>(pl.col(<span class="st">"gas"</span>).is_in(<span class="bu">list</span>(GWP_AR5)))</span>
+<span id="cb1-5"><a aria-label="5"></a>    .with_columns(crt<span class="op">=</span>fix_code(<span class="st">"crt"</span>))</span>
+<span id="cb1-6"><a aria-label="6"></a>    .group_by(<span class="st">"year"</span>, <span class="st">"crt"</span>, <span class="st">"gas"</span>)</span>
+<span id="cb1-7"><a aria-label="7"></a>    .agg(kt<span class="op">=</span>pl.col(<span class="st">"value"</span>).<span class="bu">sum</span>())</span>
+<span id="cb1-8"><a aria-label="8"></a>    .with_columns(kt_co2_eq<span class="op">=</span>pl.col(<span class="st">"kt"</span>)</span>
+<span id="cb1-9"><a aria-label="9"></a>        <span class="op">*</span> pl.col(<span class="st">"gas"</span>).replace_strict(GWP_AR5)))</span>
+<span id="cb1-10"><a aria-label="10"></a></span>
+<span id="cb1-11"><a aria-label="11"></a><span class="co"># GWP_AR5 = {"CO2": 1, "CH4": 28, "N2O": 265}</span></span></code></pre></div><button title="نسخ" class="code-copy-button"><i class="bi"></i></button></div>
+</div></div>
 </section></section>
 <section>
-<section id="من-العمليات-إلى-الوحدات-الاقتصادية" class="title-slide slide level1 center">
-<h1>من العمليات إلى الوحدات الاقتصادية</h1>
-
+<section id="الخطوة-3.-من-العمليات-إلى-الوحدات-الاقتصادية" class="title-slide slide level1 theme-section center">
+<h1>الخطوة 3. من العمليات إلى الوحدات الاقتصادية</h1>
+<p>من يشغل مصدر كل طن؟</p>
 </section>
 <section id="تصنيفان" class="slide level2 theme-content">
 <h2>تصنيفان</h2>
@@ -317,83 +561,269 @@ Achille Pegoue
 <li>تظهر الأسر بصفتها مستهلكة: سياراتها ومساكنها. أما الأسر المنتجة، كالمستغلات العائلية، فتنتمي إلى فرعها.</li>
 </ul>
 </section>
-<section id="جدول-القواعد" class="slide level2">
+<section id="المبدأ-من-يشغل-المصدر" class="slide level2 concept">
+<h2>المبدأ: من يشغل المصدر</h2>
+<div class="roadmap">
+<p><span class="done">1 · قراءة المصادر</span> <span class="done">2 · المواءمة</span> <span class="now">3 · التوزيع</span> <span>4 · التجميع</span> <span>5 · الإقامة</span> <span>6 · التدقيق والنشر</span></p>
+</div>
+<ul>
+<li>تنتمي الانبعاثات إلى <strong>الوحدة الاقتصادية التي تشغل العملية</strong>، كما تنتمي الطاقة إلى الوحدة التي تحرق الوقود <span class="citation" data-cites="eurostat2015aea">(<a href="#/المراجع" role="doc-biblioref" onclick="">Eurostat, 2015</a>)</span>.</li>
+<li>تذهب <strong>المصبات</strong> إلى من يشغل المواقع: في تونس، فرع المياه والنفايات (36) <span class="citation" data-cites="eurostat2015aea">(<a href="#/المراجع" role="doc-biblioref" onclick="">Eurostat, 2015</a>، الفقرة 270)</span>.</li>
+<li>تذهب <strong>تسربات الغاز</strong> في الأنابيب إلى مشغل الشبكة، وتسربات الآبار إلى الاستخراج.</li>
+<li>تذهب <strong>سيارات</strong> الأسر إلى الأسر، وسيارات المؤسسات وشاحناتها إلى فروعها.</li>
+</ul>
+</section>
+<section id="قرارات-شائعة-عند-توزيع-الانبعاثات" class="slide level2 decision">
+<h2>قرارات شائعة عند توزيع الانبعاثات</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">فئة الجرد</th>
+<th style="text-align: left;">تُسند إلى</th>
+<th style="text-align: left;">السبب</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">‎1.A.3.b‎ النقل البري</td>
+<td style="text-align: left;">مفتاح: الفروع والأسر</td>
+<td style="text-align: left;">مفتاح النقل البري نفسه الذي في حسابات الطاقة</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">‎1.A.4.b‎ السكني</td>
+<td style="text-align: left;">الأسر</td>
+<td style="text-align: left;">المساكن هي الأسر بصفتها مستهلكة</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">‎1.B.2.b.iv‎, v نقل الغاز وتوزيعه</td>
+<td style="text-align: left;">35 الكهرباء والغاز</td>
+<td style="text-align: left;">مشغل الشبكة</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">‎2.F.1.a‎ التبريد التجاري</td>
+<td style="text-align: left;">45 التجارة</td>
+<td style="text-align: left;">المتاجر والأسواق الكبرى تشغل المعدات</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">‎2.F.1.b‎ التبريد المنزلي</td>
+<td style="text-align: left;">الأسر</td>
+<td style="text-align: left;">الثلاجات في المساكن</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">3 الفلاحة</td>
+<td style="text-align: left;">01 الفلاحة</td>
+<td style="text-align: left;">المزارع، بما فيها العائلية، بصفتها منتجة</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5 النفايات</td>
+<td style="text-align: left;">36 المياه والنفايات</td>
+<td style="text-align: left;">مشغل المصبات ومحطات التطهير</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="جدول-القواعد" class="slide level2 concept">
 <h2>جدول القواعد</h2>
 <ul>
 <li><code>crt_to_activities.csv</code>: بادئة لرموز CRT ونشاط وسبب.</li>
 <li>تأخذ كل فئة <strong>أطول بادئة مطابقة</strong>:
 <ul>
 <li>«3» تغطي الفلاحة كلها؛</li>
-<li>«‎1.A.4.b‎» تحل محل «‎1.A.4‎» للمساكن.</li>
+<li>«‎1.B.2.b.iv‎» تحل محل «‎1.B.2.b‎» لنقل الغاز.</li>
 </ul></li>
 <li>يغطي جدول قصير الجرد كله، وتبقى الاستثناءات ظاهرة.</li>
 </ul>
 </section>
-<section id="أمثلة-على-القواعد" class="slide level2">
-<h2>أمثلة على القواعد</h2>
-<div id="4c74e182" class="cell" data-execution_count="4">
+<section id="البادئة-الأطول-تغلب" class="slide level2 example">
+<h2>البادئة الأطول تغلب</h2>
+<div id="25e2f42f" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display" data-execution_count="4">
-<div id="qgaekyyfrm" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="fjnphspwqa" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 <style>
-#qgaekyyfrm table {
+#fjnphspwqa table {
           font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', 'Fira Sans', 'Droid Sans', Arial, sans-serif;
           -webkit-font-smoothing: antialiased;
           -moz-osx-font-smoothing: grayscale;
         }
 
-#qgaekyyfrm thead, #qgaekyyfrm tbody, #qgaekyyfrm tfoot, #qgaekyyfrm tr, #qgaekyyfrm td, #qgaekyyfrm th { border-style: none; }
-#qgaekyyfrm tr { background-color: transparent; }
-#qgaekyyfrm p { margin: 0; padding: 0; }
- #qgaekyyfrm .gt_table { display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 18px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #204B92; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; }
- #qgaekyyfrm .gt_caption { padding-top: 4px; padding-bottom: 4px; }
- #qgaekyyfrm .gt_title { color: #333333; font-size: 13px; font-weight: initial; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; border-bottom-color: #FFFFFF; border-bottom-width: 0; }
- #qgaekyyfrm .gt_subtitle { color: #333333; font-size: 85%; font-weight: initial; padding-top: 3px; padding-bottom: 5px; padding-left: 5px; padding-right: 5px; border-top-color: #FFFFFF; border-top-width: 0; }
- #qgaekyyfrm .gt_heading { background-color: #FFFFFF; text-align: center; border-bottom-color: #FFFFFF; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
- #qgaekyyfrm .gt_bottom_border { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
- #qgaekyyfrm .gt_col_headings { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #204B92; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
- #qgaekyyfrm .gt_col_heading { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: bottom; padding-top: 5px; padding-bottom: 6px; padding-left: 5px; padding-right: 5px; overflow-x: hidden; }
- #qgaekyyfrm .gt_column_spanner_outer { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; padding-top: 0; padding-bottom: 0; padding-left: 4px; padding-right: 4px; }
- #qgaekyyfrm .gt_column_spanner_outer:first-child { padding-left: 0; }
- #qgaekyyfrm .gt_column_spanner_outer:last-child { padding-right: 0; }
- #qgaekyyfrm .gt_column_spanner { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #204B92; vertical-align: bottom; padding-top: 5px; padding-bottom: 5px; overflow-x: hidden; display: inline-block; width: 100%; }
- #qgaekyyfrm .gt_spanner_row { border-bottom-style: hidden; }
- #qgaekyyfrm .gt_group_heading { padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; text-align: left; }
- #qgaekyyfrm .gt_empty_group_heading { padding: 0.5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; vertical-align: middle; }
- #qgaekyyfrm .gt_from_md> :first-child { margin-top: 0; }
- #qgaekyyfrm .gt_from_md> :last-child { margin-bottom: 0; }
- #qgaekyyfrm .gt_row { padding-top: 3px; padding-bottom: 3px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #e6e6e6; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; }
- #qgaekyyfrm .gt_stub { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; }
- #qgaekyyfrm .gt_indent_1 { text-indent: 5px; }
- #qgaekyyfrm .gt_indent_2 { text-indent: calc(5px * 2); }
- #qgaekyyfrm .gt_indent_3 { text-indent: calc(5px * 3); }
- #qgaekyyfrm .gt_indent_4 { text-indent: calc(5px * 4); }
- #qgaekyyfrm .gt_indent_5 { text-indent: calc(5px * 5); }
- #qgaekyyfrm .gt_stub_row_group { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; vertical-align: top; }
- #qgaekyyfrm .gt_row_group_first td { border-top-width: 2px; }
- #qgaekyyfrm .gt_row_group_first th { border-top-width: 2px; }
- #qgaekyyfrm .gt_striped { color: #333333; background-color: #F4F4F4; }
- #qgaekyyfrm .gt_table_body { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
- #qgaekyyfrm .gt_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
- #qgaekyyfrm .gt_first_summary_row { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; }
- #qgaekyyfrm .gt_last_summary_row_top { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
- #qgaekyyfrm .gt_grand_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
- #qgaekyyfrm .gt_first_grand_summary_row_bottom { border-top-style: double; border-top-width: 6px; border-top-color: #D3D3D3; }
- #qgaekyyfrm .gt_last_grand_summary_row_top { border-bottom-style: double; border-bottom-width: 6px; border-bottom-color: #D3D3D3; }
- #qgaekyyfrm .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
- #qgaekyyfrm .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
- #qgaekyyfrm .gt_left { text-align: left; }
- #qgaekyyfrm .gt_center { text-align: center; }
- #qgaekyyfrm .gt_right { text-align: right; font-variant-numeric: tabular-nums; }
- #qgaekyyfrm .gt_font_normal { font-weight: normal; }
- #qgaekyyfrm .gt_font_bold { font-weight: bold; }
- #qgaekyyfrm .gt_font_italic { font-style: italic; }
- #qgaekyyfrm .gt_super { font-size: 65%; }
- #qgaekyyfrm .gt_footnotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
- #qgaekyyfrm .gt_footnote { margin: 0px; font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; }
- #qgaekyyfrm .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
- #qgaekyyfrm .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
- #qgaekyyfrm .gt_footnote_marks { font-size: 75%; vertical-align: 0.4em; position: initial; }
- #qgaekyyfrm .gt_asterisk { font-size: 100%; vertical-align: 0; }
+#fjnphspwqa thead, #fjnphspwqa tbody, #fjnphspwqa tfoot, #fjnphspwqa tr, #fjnphspwqa td, #fjnphspwqa th { border-style: none; }
+#fjnphspwqa tr { background-color: transparent; }
+#fjnphspwqa p { margin: 0; padding: 0; }
+ #fjnphspwqa .gt_table { display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 18px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #204B92; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; }
+ #fjnphspwqa .gt_caption { padding-top: 4px; padding-bottom: 4px; }
+ #fjnphspwqa .gt_title { color: #333333; font-size: 13px; font-weight: initial; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; border-bottom-color: #FFFFFF; border-bottom-width: 0; }
+ #fjnphspwqa .gt_subtitle { color: #333333; font-size: 85%; font-weight: initial; padding-top: 3px; padding-bottom: 5px; padding-left: 5px; padding-right: 5px; border-top-color: #FFFFFF; border-top-width: 0; }
+ #fjnphspwqa .gt_heading { background-color: #FFFFFF; text-align: center; border-bottom-color: #FFFFFF; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
+ #fjnphspwqa .gt_bottom_border { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #fjnphspwqa .gt_col_headings { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #204B92; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
+ #fjnphspwqa .gt_col_heading { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: bottom; padding-top: 5px; padding-bottom: 6px; padding-left: 5px; padding-right: 5px; overflow-x: hidden; }
+ #fjnphspwqa .gt_column_spanner_outer { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; padding-top: 0; padding-bottom: 0; padding-left: 4px; padding-right: 4px; }
+ #fjnphspwqa .gt_column_spanner_outer:first-child { padding-left: 0; }
+ #fjnphspwqa .gt_column_spanner_outer:last-child { padding-right: 0; }
+ #fjnphspwqa .gt_column_spanner { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #204B92; vertical-align: bottom; padding-top: 5px; padding-bottom: 5px; overflow-x: hidden; display: inline-block; width: 100%; }
+ #fjnphspwqa .gt_spanner_row { border-bottom-style: hidden; }
+ #fjnphspwqa .gt_group_heading { padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; text-align: left; }
+ #fjnphspwqa .gt_empty_group_heading { padding: 0.5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; vertical-align: middle; }
+ #fjnphspwqa .gt_from_md> :first-child { margin-top: 0; }
+ #fjnphspwqa .gt_from_md> :last-child { margin-bottom: 0; }
+ #fjnphspwqa .gt_row { padding-top: 3px; padding-bottom: 3px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #e6e6e6; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; }
+ #fjnphspwqa .gt_stub { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; }
+ #fjnphspwqa .gt_indent_1 { text-indent: 5px; }
+ #fjnphspwqa .gt_indent_2 { text-indent: calc(5px * 2); }
+ #fjnphspwqa .gt_indent_3 { text-indent: calc(5px * 3); }
+ #fjnphspwqa .gt_indent_4 { text-indent: calc(5px * 4); }
+ #fjnphspwqa .gt_indent_5 { text-indent: calc(5px * 5); }
+ #fjnphspwqa .gt_stub_row_group { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; vertical-align: top; }
+ #fjnphspwqa .gt_row_group_first td { border-top-width: 2px; }
+ #fjnphspwqa .gt_row_group_first th { border-top-width: 2px; }
+ #fjnphspwqa .gt_striped { color: #333333; background-color: #F4F4F4; }
+ #fjnphspwqa .gt_table_body { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #fjnphspwqa .gt_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
+ #fjnphspwqa .gt_first_summary_row { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; }
+ #fjnphspwqa .gt_last_summary_row_top { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #fjnphspwqa .gt_grand_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
+ #fjnphspwqa .gt_first_grand_summary_row_bottom { border-top-style: double; border-top-width: 6px; border-top-color: #D3D3D3; }
+ #fjnphspwqa .gt_last_grand_summary_row_top { border-bottom-style: double; border-bottom-width: 6px; border-bottom-color: #D3D3D3; }
+ #fjnphspwqa .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #fjnphspwqa .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
+ #fjnphspwqa .gt_left { text-align: left; }
+ #fjnphspwqa .gt_center { text-align: center; }
+ #fjnphspwqa .gt_right { text-align: right; font-variant-numeric: tabular-nums; }
+ #fjnphspwqa .gt_font_normal { font-weight: normal; }
+ #fjnphspwqa .gt_font_bold { font-weight: bold; }
+ #fjnphspwqa .gt_font_italic { font-style: italic; }
+ #fjnphspwqa .gt_super { font-size: 65%; }
+ #fjnphspwqa .gt_footnotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #fjnphspwqa .gt_footnote { margin: 0px; font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; }
+ #fjnphspwqa .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #fjnphspwqa .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
+ #fjnphspwqa .gt_footnote_marks { font-size: 75%; vertical-align: 0.4em; position: initial; }
+ #fjnphspwqa .gt_asterisk { font-size: 100%; vertical-align: 0; }
+ 
+</style>
+
+<table class="gt_table caption-top" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="الفئة" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="color: #666666" scope="col">الفئة</th>
+<th id="البادئات-المطابقة" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="color: #666666" scope="col">البادئات المطابقة</th>
+<th id="القاعدة-المعتمدة" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="color: #666666" scope="col">القاعدة المعتمدة</th>
+<th id="النشاط" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="color: #666666" scope="col">النشاط</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="الفئة">‎1.B.2.b.ii‎</td>
+<td class="gt_row gt_left" headers="البادئات-المطابقة">‎1.B.2.b‎</td>
+<td class="gt_row gt_left" headers="القاعدة-المعتمدة">‎1.B.2.b‎</td>
+<td class="gt_row gt_left" headers="النشاط">06</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="الفئة">‎1.B.2.b.iv‎</td>
+<td class="gt_row gt_left" headers="البادئات-المطابقة">‎1.B.2.b‎, ‎1.B.2.b.iv‎</td>
+<td class="gt_row gt_left" headers="القاعدة-المعتمدة">‎1.B.2.b.iv‎</td>
+<td class="gt_row gt_left" headers="النشاط">35</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="الفئة">‎1.A.4.b.ii‎</td>
+<td class="gt_row gt_left" headers="البادئات-المطابقة">‎1.A.4.b‎</td>
+<td class="gt_row gt_left" headers="القاعدة-المعتمدة">‎1.A.4.b‎</td>
+<td class="gt_row gt_left" headers="النشاط">HH</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="الفئة">‎3.D.1.a‎</td>
+<td class="gt_row gt_left" headers="البادئات-المطابقة">3</td>
+<td class="gt_row gt_left" headers="القاعدة-المعتمدة">3</td>
+<td class="gt_row gt_left" headers="النشاط">01</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="الفئة">‎5.A.3‎</td>
+<td class="gt_row gt_left" headers="البادئات-المطابقة">5</td>
+<td class="gt_row gt_left" headers="القاعدة-المعتمدة">5</td>
+<td class="gt_row gt_left" headers="النشاط">36</td>
+</tr>
+</tbody>
+</table>
+
+
+</div>
+</div>
+</div>
+<ul>
+<li>ترسل «‎1.B.2.b‎» تسربات الغاز الطبيعي إلى الاستخراج؛ وتحل محلها البادئة الأطول «‎1.B.2.b.iv‎» للنقل، الذي يذهب إلى مشغل الشبكة.</li>
+<li>أي فئة فرعية جديدة في جرد السنة القادمة تغطيها تلقائيًا قاعدة فئتها الأم.</li>
+</ul>
+</section>
+<section id="أمثلة-على-القواعد" class="slide level2">
+<h2>أمثلة على القواعد</h2>
+<div id="b1714e59" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display" data-execution_count="5">
+<div id="atduijuqpf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>
+#atduijuqpf table {
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', 'Fira Sans', 'Droid Sans', Arial, sans-serif;
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+        }
+
+#atduijuqpf thead, #atduijuqpf tbody, #atduijuqpf tfoot, #atduijuqpf tr, #atduijuqpf td, #atduijuqpf th { border-style: none; }
+#atduijuqpf tr { background-color: transparent; }
+#atduijuqpf p { margin: 0; padding: 0; }
+ #atduijuqpf .gt_table { display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 18px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #204B92; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; }
+ #atduijuqpf .gt_caption { padding-top: 4px; padding-bottom: 4px; }
+ #atduijuqpf .gt_title { color: #333333; font-size: 13px; font-weight: initial; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; border-bottom-color: #FFFFFF; border-bottom-width: 0; }
+ #atduijuqpf .gt_subtitle { color: #333333; font-size: 85%; font-weight: initial; padding-top: 3px; padding-bottom: 5px; padding-left: 5px; padding-right: 5px; border-top-color: #FFFFFF; border-top-width: 0; }
+ #atduijuqpf .gt_heading { background-color: #FFFFFF; text-align: center; border-bottom-color: #FFFFFF; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
+ #atduijuqpf .gt_bottom_border { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #atduijuqpf .gt_col_headings { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #204B92; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
+ #atduijuqpf .gt_col_heading { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: bottom; padding-top: 5px; padding-bottom: 6px; padding-left: 5px; padding-right: 5px; overflow-x: hidden; }
+ #atduijuqpf .gt_column_spanner_outer { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; padding-top: 0; padding-bottom: 0; padding-left: 4px; padding-right: 4px; }
+ #atduijuqpf .gt_column_spanner_outer:first-child { padding-left: 0; }
+ #atduijuqpf .gt_column_spanner_outer:last-child { padding-right: 0; }
+ #atduijuqpf .gt_column_spanner { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #204B92; vertical-align: bottom; padding-top: 5px; padding-bottom: 5px; overflow-x: hidden; display: inline-block; width: 100%; }
+ #atduijuqpf .gt_spanner_row { border-bottom-style: hidden; }
+ #atduijuqpf .gt_group_heading { padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; text-transform: inherit; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; text-align: left; }
+ #atduijuqpf .gt_empty_group_heading { padding: 0.5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: bold; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; vertical-align: middle; }
+ #atduijuqpf .gt_from_md> :first-child { margin-top: 0; }
+ #atduijuqpf .gt_from_md> :last-child { margin-bottom: 0; }
+ #atduijuqpf .gt_row { padding-top: 3px; padding-bottom: 3px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #e6e6e6; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; }
+ #atduijuqpf .gt_stub { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; }
+ #atduijuqpf .gt_indent_1 { text-indent: 5px; }
+ #atduijuqpf .gt_indent_2 { text-indent: calc(5px * 2); }
+ #atduijuqpf .gt_indent_3 { text-indent: calc(5px * 3); }
+ #atduijuqpf .gt_indent_4 { text-indent: calc(5px * 4); }
+ #atduijuqpf .gt_indent_5 { text-indent: calc(5px * 5); }
+ #atduijuqpf .gt_stub_row_group { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; vertical-align: top; }
+ #atduijuqpf .gt_row_group_first td { border-top-width: 2px; }
+ #atduijuqpf .gt_row_group_first th { border-top-width: 2px; }
+ #atduijuqpf .gt_striped { color: #333333; background-color: #F4F4F4; }
+ #atduijuqpf .gt_table_body { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #atduijuqpf .gt_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
+ #atduijuqpf .gt_first_summary_row { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; }
+ #atduijuqpf .gt_last_summary_row_top { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #atduijuqpf .gt_grand_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
+ #atduijuqpf .gt_first_grand_summary_row_bottom { border-top-style: double; border-top-width: 6px; border-top-color: #D3D3D3; }
+ #atduijuqpf .gt_last_grand_summary_row_top { border-bottom-style: double; border-bottom-width: 6px; border-bottom-color: #D3D3D3; }
+ #atduijuqpf .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #atduijuqpf .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
+ #atduijuqpf .gt_left { text-align: left; }
+ #atduijuqpf .gt_center { text-align: center; }
+ #atduijuqpf .gt_right { text-align: right; font-variant-numeric: tabular-nums; }
+ #atduijuqpf .gt_font_normal { font-weight: normal; }
+ #atduijuqpf .gt_font_bold { font-weight: bold; }
+ #atduijuqpf .gt_font_italic { font-style: italic; }
+ #atduijuqpf .gt_super { font-size: 65%; }
+ #atduijuqpf .gt_footnotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #atduijuqpf .gt_footnote { margin: 0px; font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; }
+ #atduijuqpf .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #atduijuqpf .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
+ #atduijuqpf .gt_footnote_marks { font-size: 75%; vertical-align: 0.4em; position: initial; }
+ #atduijuqpf .gt_asterisk { font-size: 100%; vertical-align: 0; }
  
 </style>
 
@@ -450,14 +880,41 @@ Achille Pegoue
 <li>في 2022، تتلقى الأسر 34% من انبعاثات النقل البري.</li>
 </ul>
 </section>
+<section id="الخطوة-3-في-خط-المعالجة" class="slide level2 script">
+<h2>الخطوة 3 في خط المعالجة</h2>
+<div class="columns">
+<div class="column" style="width:42%;">
+<div class="script-card">
+<div class="script-name">
+<p>scripts/aea/‎21_build_conversion_matrix.py‎</p>
+</div>
+<ul>
+<li><strong>يقرأ</strong> الجرد و<code>crt_to_activities.csv</code> ومفاتيح حسابات الطاقة.</li>
+<li><strong>يفعل</strong> يجد قاعدة كل فئة بالبادئة الأطول؛ تعطي القاعدة المباشرة معاملًا قدره واحد، وتعيد القاعدة ذات المفتاح استخدام مفاتيح الطاقة.</li>
+<li><strong>يكتب</strong> <code>conversion_matrix.parquet</code>، مصفوفة لكل سنة.</li>
+<li><strong>يختبر</strong> لكل فئة قاعدة؛ ومجموع المعاملات واحد.</li>
+</ul>
+</div>
+</div><div class="column" style="width:58%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-label="1"></a><span class="co"># The rule of each code is the longest prefix</span></span>
+<span id="cb2-2"><a aria-label="2"></a><span class="co"># that covers it ("3." is covered by "3").</span></span>
+<span id="cb2-3"><a aria-label="3"></a>prefixes <span class="op">=</span> mapping[<span class="st">"prefix"</span>].to_list()</span>
+<span id="cb2-4"><a aria-label="4"></a></span>
+<span id="cb2-5"><a aria-label="5"></a><span class="kw">def</span> rule(code: <span class="bu">str</span>) <span class="op">-&gt;</span> <span class="bu">str</span> <span class="op">|</span> <span class="va">None</span>:</span>
+<span id="cb2-6"><a aria-label="6"></a>    code <span class="op">=</span> code.rstrip(<span class="st">"."</span>)</span>
+<span id="cb2-7"><a aria-label="7"></a>    covering <span class="op">=</span> [p <span class="cf">for</span> p <span class="kw">in</span> prefixes</span>
+<span id="cb2-8"><a aria-label="8"></a>                <span class="cf">if</span> code <span class="op">==</span> p <span class="kw">or</span> code.startswith(p <span class="op">+</span> <span class="st">"."</span>)]</span>
+<span id="cb2-9"><a aria-label="9"></a>    <span class="cf">return</span> <span class="bu">max</span>(covering, key<span class="op">=</span><span class="bu">len</span>) <span class="cf">if</span> covering <span class="cf">else</span> <span class="va">None</span></span></code></pre></div><button title="نسخ" class="code-copy-button"><i class="bi"></i></button></div>
+</div></div>
+</section>
 <section id="من-القطاعات-إلى-الأنشطة-في-2022" class="slide level2">
 <h2>من القطاعات إلى الأنشطة في 2022</h2>
-<div id="69804e7c" class="cell" data-execution_count="5">
+<div id="8cbe4337" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div style="height:460px; width:100%;">            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
-        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="c139ec71-e1d8-46e2-8b15-b020e15a31dc" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("c139ec71-e1d8-46e2-8b15-b020e15a31dc")) {                    Plotly.newPlot(                        "c139ec71-e1d8-46e2-8b15-b020e15a31dc",                        [{"arrangement":"snap","link":{"color":["rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(244,114,48,0.45)","rgba(244,114,48,0.45)","rgba(244,114,48,0.45)","rgba(244,114,48,0.45)","rgba(244,114,48,0.45)","rgba(244,114,48,0.45)","rgba(0,138,23,0.45)","rgba(0,138,23,0.45)","rgba(0,138,23,0.45)","rgba(0,138,23,0.45)","rgba(0,184,148,0.45)","rgba(0,184,148,0.45)","rgba(0,184,148,0.45)","rgba(0,184,148,0.45)","rgba(106,76,226,0.45)"],"hovertemplate":"%{source.label} \u2192 %{target.label}: %{value:,.1f} \u0623\u0644\u0641 \u0637\u0646 \u0645\u0643\u0627\u0641\u0626 CO2\u003cextra\u003e\u003c\u002fextra\u003e","source":[0,0,0,0,0,0,0,0,0,1,1,1,1,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],"target":[17,18,19,20,21,22,23,25,24,17,18,19,20,23,19,19,19,19,24,20,17,17,17,17,21,21,21,21,23],"value":[1548.1771927729233,1100.5689388580568,6204.946936736254,8332.185188000001,159.2354628811511,483.4752961389386,2879.5945146594036,5233.094718206471,1448.6272978168017,284.116207,2646.288816,12.025813,594.8897519999999,0.874726,4886.185964,266.335335,13.59,106.552879,862.832233,8.977,2737.001988,410.085509,1481.719145,20.49216,3354.1214,0.10266900000000001,54.700585,680.4647170000001,1109.585600974]},"node":{"color":["#257de0","#257de0","#f47230","#f47230","#f47230","#f47230","#f47230","#f47230","#008a17","#008a17","#008a17","#008a17","#00b894","#00b894","#00b894","#00b894","#6a4ce2","#008a17","#f47230","#257de0","#f2a600","#00b894","#ee7fac","#6a4ce2","#ec4647","#5c5c5c"],"label":["1.A \u0627\u062d\u062a\u0631\u0627\u0642 \u0627\u0644\u0648\u0642\u0648\u062f","1.B \u0627\u0644\u0627\u0646\u0628\u0639\u0627\u062b\u0627\u062a \u0627\u0644\u0645\u062a\u0633\u0631\u0628\u0629 \u0645\u0646 \u0627\u0644\u0648\u0642\u0648\u062f","2.A \u0627\u0644\u0635\u0646\u0627\u0639\u0629 \u0627\u0644\u0645\u0639\u062f\u0646\u064a\u0629 \u063a\u064a\u0631 \u0627\u0644\u0641\u0644\u0632\u064a\u0629","2.B \u0627\u0644\u0635\u0646\u0627\u0639\u0629 \u0627\u0644\u0643\u064a\u0645\u064a\u0627\u0626\u064a\u0629","2.C \u0635\u0646\u0627\u0639\u0629 \u0627\u0644\u0645\u0639\u0627\u062f\u0646","2.D \u0627\u0644\u0645\u0646\u062a\u062c\u0627\u062a \u063a\u064a\u0631 \u0627\u0644\u0637\u0627\u0642\u0648\u064a\u0629 \u0645\u0646 \u0627\u0644\u0648\u0642\u0648\u062f \u0648\u0627\u0633\u062a\u062e\u062f\u0627\u0645 \u0627\u0644\u0645\u0630\u064a\u0628\u0627\u062a","2.F \u0627\u0633\u062a\u062e\u062f\u0627\u0645 \u0627\u0644\u0645\u0646\u062a\u062c\u0627\u062a \u0643\u0628\u062f\u0627\u0626\u0644 \u0644\u0644\u0645\u0648\u0627\u062f \u0627\u0644\u0645\u0633\u062a\u0646\u0641\u062f\u0629 \u0644\u0644\u0623\u0648\u0632\u0648\u0646","2.G \u062a\u0635\u0646\u064a\u0639 \u0648\u0627\u0633\u062a\u062e\u062f\u0627\u0645 \u0645\u0646\u062a\u062c\u0627\u062a \u0623\u062e\u0631\u0649","3.A \u0627\u0644\u062a\u062e\u0645\u0631 \u0627\u0644\u0645\u0639\u0648\u064a","3.B \u0625\u062f\u0627\u0631\u0629 \u0627\u0644\u0633\u0645\u0627\u062f \u0627\u0644\u062d\u064a\u0648\u0627\u0646\u064a","3.D \u0627\u0644\u062a\u0631\u0628\u0629 \u0627\u0644\u0641\u0644\u0627\u062d\u064a\u0629","3.F \u062d\u0631\u0642 \u0627\u0644\u0645\u062e\u0644\u0641\u0627\u062a \u0627\u0644\u0641\u0644\u0627\u062d\u064a\u0629 \u0641\u064a \u0627\u0644\u062d\u0642\u0648\u0644","5.A \u0627\u0644\u062a\u062e\u0644\u0635 \u0645\u0646 \u0627\u0644\u0646\u0641\u0627\u064a\u0627\u062a \u0627\u0644\u0635\u0644\u0628\u0629","5.B \u0627\u0644\u0645\u0639\u0627\u0644\u062c\u0629 \u0627\u0644\u0628\u064a\u0648\u0644\u0648\u062c\u064a\u0629 \u0644\u0644\u0646\u0641\u0627\u064a\u0627\u062a \u0627\u0644\u0635\u0644\u0628\u0629","5.C \u062d\u0631\u0642 \u0627\u0644\u0646\u0641\u0627\u064a\u0627\u062a \u0648\u062d\u0631\u0642\u0647\u0627 \u0641\u064a \u0627\u0644\u0647\u0648\u0627\u0621 \u0627\u0644\u0637\u0644\u0642","5.D \u0645\u0639\u0627\u0644\u062c\u0629 \u0627\u0644\u0645\u064a\u0627\u0647 \u0627\u0644\u0645\u0633\u062a\u0639\u0645\u0644\u0629 \u0648\u062a\u0635\u0631\u064a\u0641\u0647\u0627","\u0627\u0644\u0645\u0642\u064a\u0645\u0648\u0646 \u0641\u064a \u0627\u0644\u062e\u0627\u0631\u062c (\u0627\u0644\u0646\u0642\u0644 \u0627\u0644\u062c\u0648\u064a)","\u0627\u0644\u0641\u0644\u0627\u062d\u0629 \u0648\u0627\u0644\u063a\u0627\u0628\u0627\u062a \u0648\u0627\u0644\u0635\u064a\u062f \u0627\u0644\u0628\u062d\u0631\u064a","\u0627\u0644\u0635\u0646\u0627\u0639\u0627\u062a \u0627\u0644\u0627\u0633\u062a\u062e\u0631\u0627\u062c\u064a\u0629","\u0627\u0644\u0635\u0646\u0627\u0639\u0627\u062a \u0627\u0644\u062a\u062d\u0648\u064a\u0644\u064a\u0629","\u0625\u0646\u062a\u0627\u062c \u0648\u062a\u0648\u0632\u064a\u0639 \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0621 \u0648\u0627\u0644\u063a\u0627\u0632 \u0648\u0627\u0644\u0628\u062e\u0627\u0631 \u0648\u062a\u0643\u064a\u064a\u0641 \u0627\u0644\u0647\u0648\u0627\u0621","\u062a\u0648\u0632\u064a\u0639 \u0627\u0644\u0645\u064a\u0627\u0647 \u0648\u0627\u0644\u062a\u0637\u0647\u064a\u0631 \u0648\u0645\u0639\u0627\u0644\u062c\u0629 \u0627\u0644\u0646\u0641\u0627\u064a\u0627\u062a","\u0627\u0644\u0628\u0646\u0627\u0621 \u0648\u0627\u0644\u0623\u0634\u063a\u0627\u0644 \u0627\u0644\u0639\u0627\u0645\u0629","\u0627\u0644\u0646\u0642\u0644 \u0648\u0627\u0644\u062a\u062e\u0632\u064a\u0646","\u062e\u062f\u0645\u0627\u062a \u0623\u062e\u0631\u0649","\u0627\u0644\u0623\u0633\u0631"],"line":{"width":0},"pad":14,"thickness":14},"type":"sankey"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"margin":{"b":0,"l":0,"r":0,"t":30}}},"margin":{"l":10,"r":10,"t":10,"b":10},"font":{"family":"DejaVu Sans, Noto Naskh Arabic, sans-serif","size":11,"color":"#191919"},"height":460,"autosize":true},                        {"responsive": true}                    ).then(function(){
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="4499d492-d76f-41e4-b3ec-2f2db72370b2" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("4499d492-d76f-41e4-b3ec-2f2db72370b2")) {                    Plotly.newPlot(                        "4499d492-d76f-41e4-b3ec-2f2db72370b2",                        [{"arrangement":"snap","link":{"color":["rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(244,114,48,0.45)","rgba(244,114,48,0.45)","rgba(244,114,48,0.45)","rgba(244,114,48,0.45)","rgba(244,114,48,0.45)","rgba(244,114,48,0.45)","rgba(0,138,23,0.45)","rgba(0,138,23,0.45)","rgba(0,138,23,0.45)","rgba(0,138,23,0.45)","rgba(0,184,148,0.45)","rgba(0,184,148,0.45)","rgba(0,184,148,0.45)","rgba(0,184,148,0.45)","rgba(106,76,226,0.45)"],"hovertemplate":"%{source.label} \u2192 %{target.label}: %{value:,.1f} \u0623\u0644\u0641 \u0637\u0646 \u0645\u0643\u0627\u0641\u0626 CO2\u003cextra\u003e\u003c\u002fextra\u003e","source":[0,0,0,0,0,0,0,0,0,1,1,1,1,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],"target":[17,18,19,20,21,22,23,25,24,17,18,19,20,23,19,19,19,19,24,20,17,17,17,17,21,21,21,21,23],"value":[1548.1771927729233,1100.5689388580568,6204.946936736254,8332.185188000001,159.2354628811511,483.4752961389386,2879.5945146594036,5233.094718206471,1448.6272978168017,284.116207,2646.288816,12.025813,594.8897519999999,0.874726,4886.185964,266.335335,13.59,106.552879,862.832233,8.977,2737.001988,410.085509,1481.719145,20.49216,3354.1214,0.10266900000000001,54.700585,680.4647170000001,1109.585600974]},"node":{"color":["#257de0","#257de0","#f47230","#f47230","#f47230","#f47230","#f47230","#f47230","#008a17","#008a17","#008a17","#008a17","#00b894","#00b894","#00b894","#00b894","#6a4ce2","#008a17","#f47230","#257de0","#f2a600","#00b894","#ee7fac","#6a4ce2","#ec4647","#5c5c5c"],"label":["1.A \u0627\u062d\u062a\u0631\u0627\u0642 \u0627\u0644\u0648\u0642\u0648\u062f","1.B \u0627\u0644\u0627\u0646\u0628\u0639\u0627\u062b\u0627\u062a \u0627\u0644\u0645\u062a\u0633\u0631\u0628\u0629 \u0645\u0646 \u0627\u0644\u0648\u0642\u0648\u062f","2.A \u0627\u0644\u0635\u0646\u0627\u0639\u0629 \u0627\u0644\u0645\u0639\u062f\u0646\u064a\u0629 \u063a\u064a\u0631 \u0627\u0644\u0641\u0644\u0632\u064a\u0629","2.B \u0627\u0644\u0635\u0646\u0627\u0639\u0629 \u0627\u0644\u0643\u064a\u0645\u064a\u0627\u0626\u064a\u0629","2.C \u0635\u0646\u0627\u0639\u0629 \u0627\u0644\u0645\u0639\u0627\u062f\u0646","2.D \u0627\u0644\u0645\u0646\u062a\u062c\u0627\u062a \u063a\u064a\u0631 \u0627\u0644\u0637\u0627\u0642\u0648\u064a\u0629 \u0645\u0646 \u0627\u0644\u0648\u0642\u0648\u062f \u0648\u0627\u0633\u062a\u062e\u062f\u0627\u0645 \u0627\u0644\u0645\u0630\u064a\u0628\u0627\u062a","2.F \u0627\u0633\u062a\u062e\u062f\u0627\u0645 \u0627\u0644\u0645\u0646\u062a\u062c\u0627\u062a \u0643\u0628\u062f\u0627\u0626\u0644 \u0644\u0644\u0645\u0648\u0627\u062f \u0627\u0644\u0645\u0633\u062a\u0646\u0641\u062f\u0629 \u0644\u0644\u0623\u0648\u0632\u0648\u0646","2.G \u062a\u0635\u0646\u064a\u0639 \u0648\u0627\u0633\u062a\u062e\u062f\u0627\u0645 \u0645\u0646\u062a\u062c\u0627\u062a \u0623\u062e\u0631\u0649","3.A \u0627\u0644\u062a\u062e\u0645\u0631 \u0627\u0644\u0645\u0639\u0648\u064a","3.B \u0625\u062f\u0627\u0631\u0629 \u0627\u0644\u0633\u0645\u0627\u062f \u0627\u0644\u062d\u064a\u0648\u0627\u0646\u064a","3.D \u0627\u0644\u062a\u0631\u0628\u0629 \u0627\u0644\u0641\u0644\u0627\u062d\u064a\u0629","3.F \u062d\u0631\u0642 \u0627\u0644\u0645\u062e\u0644\u0641\u0627\u062a \u0627\u0644\u0641\u0644\u0627\u062d\u064a\u0629 \u0641\u064a \u0627\u0644\u062d\u0642\u0648\u0644","5.A \u0627\u0644\u062a\u062e\u0644\u0635 \u0645\u0646 \u0627\u0644\u0646\u0641\u0627\u064a\u0627\u062a \u0627\u0644\u0635\u0644\u0628\u0629","5.B \u0627\u0644\u0645\u0639\u0627\u0644\u062c\u0629 \u0627\u0644\u0628\u064a\u0648\u0644\u0648\u062c\u064a\u0629 \u0644\u0644\u0646\u0641\u0627\u064a\u0627\u062a \u0627\u0644\u0635\u0644\u0628\u0629","5.C \u062d\u0631\u0642 \u0627\u0644\u0646\u0641\u0627\u064a\u0627\u062a \u0648\u062d\u0631\u0642\u0647\u0627 \u0641\u064a \u0627\u0644\u0647\u0648\u0627\u0621 \u0627\u0644\u0637\u0644\u0642","5.D \u0645\u0639\u0627\u0644\u062c\u0629 \u0627\u0644\u0645\u064a\u0627\u0647 \u0627\u0644\u0645\u0633\u062a\u0639\u0645\u0644\u0629 \u0648\u062a\u0635\u0631\u064a\u0641\u0647\u0627","\u0627\u0644\u0645\u0642\u064a\u0645\u0648\u0646 \u0641\u064a \u0627\u0644\u062e\u0627\u0631\u062c (\u0627\u0644\u0646\u0642\u0644 \u0627\u0644\u062c\u0648\u064a)","\u0627\u0644\u0641\u0644\u0627\u062d\u0629 \u0648\u0627\u0644\u063a\u0627\u0628\u0627\u062a \u0648\u0627\u0644\u0635\u064a\u062f \u0627\u0644\u0628\u062d\u0631\u064a","\u0627\u0644\u0635\u0646\u0627\u0639\u0627\u062a \u0627\u0644\u0627\u0633\u062a\u062e\u0631\u0627\u062c\u064a\u0629","\u0627\u0644\u0635\u0646\u0627\u0639\u0627\u062a \u0627\u0644\u062a\u062d\u0648\u064a\u0644\u064a\u0629","\u0625\u0646\u062a\u0627\u062c \u0648\u062a\u0648\u0632\u064a\u0639 \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0621 \u0648\u0627\u0644\u063a\u0627\u0632 \u0648\u0627\u0644\u0628\u062e\u0627\u0631 \u0648\u062a\u0643\u064a\u064a\u0641 \u0627\u0644\u0647\u0648\u0627\u0621","\u062a\u0648\u0632\u064a\u0639 \u0627\u0644\u0645\u064a\u0627\u0647 \u0648\u0627\u0644\u062a\u0637\u0647\u064a\u0631 \u0648\u0645\u0639\u0627\u0644\u062c\u0629 \u0627\u0644\u0646\u0641\u0627\u064a\u0627\u062a","\u0627\u0644\u0628\u0646\u0627\u0621 \u0648\u0627\u0644\u0623\u0634\u063a\u0627\u0644 \u0627\u0644\u0639\u0627\u0645\u0629","\u0627\u0644\u0646\u0642\u0644 \u0648\u0627\u0644\u062a\u062e\u0632\u064a\u0646","\u062e\u062f\u0645\u0627\u062a \u0623\u062e\u0631\u0649","\u0627\u0644\u0623\u0633\u0631"],"line":{"width":0},"pad":14,"thickness":14},"type":"sankey"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"margin":{"b":0,"l":0,"r":0,"t":30}}},"margin":{"l":10,"r":10,"t":10,"b":10},"font":{"family":"DejaVu Sans, Noto Naskh Arabic, sans-serif","size":11,"color":"#191919"},"height":460,"autosize":true},                        {"responsive": true}                    ).then(function(){
                             
-var gd = document.getElementById('c139ec71-e1d8-46e2-8b15-b020e15a31dc');
+var gd = document.getElementById('4499d492-d76f-41e4-b3ec-2f2db72370b2');
 var x = new MutationObserver(function (mutations, observer) {{
         var display = window.getComputedStyle(gd).display;
         if (!display || display === 'none') {{
@@ -515,6 +972,9 @@ Intergovernmental Panel on Climate Change. (2006). <em>2006 <span>IPCC</span> Gu
 </div>
 <div id="ref-ipcc2014ar5" class="csl-entry" role="listitem">
 Intergovernmental Panel on Climate Change. (2013). <em>Climate Change 2013: The Physical Science Basis. Contribution of Working Group <span>I</span> to the Fifth Assessment Report of the Intergovernmental Panel on Climate Change</em>. Cambridge University Press.
+</div>
+<div id="ref-seea2014" class="csl-entry" role="listitem">
+United Nations, European Commission, Food and Agriculture Organization of the United Nations, International Monetary Fund, Organisation for Economic Co-operation and Development, &amp; World Bank. (2014). <em>System of Environmental-Economic Accounting 2012: Central Framework</em>. United Nations.
 </div>
 </div>
 

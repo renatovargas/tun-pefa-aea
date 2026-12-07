@@ -38,6 +38,9 @@ hh_total = sum(hh.values())
 e_last = energy.filter(pl.col("year") == LAST)
 e_gap = energy.group_by("year").agg(pl.col("energy_first_kt", "main_kt").sum()).with_columns(g=(pl.col("energy_first_kt") / pl.col("main_kt") - 1).abs())["g"].max()
 legacy = review.filter(pl.col("status") == "correct")
+alt_m = read("alt_conversion_matrix").filter(pl.col("year") == LAST, pl.col("tool_code") == "1.A.4.a.i")
+main_m = read("aea_conversion_matrix").filter(pl.col("year") == LAST, pl.col("tool_code") == "1.A.4.a.i").select("activity", main="factor")
+svc = alt_m.join(main_m, on="activity", how="full", coalesce=True).fill_null(0).sort("factor", descending=True)
 ```
 
 ## Ce que couvre cette présentation {.theme-content}
@@ -46,7 +49,9 @@ legacy = review.filter(pl.col("status") == "correct")
 2. Des facteurs de répartition tirés des tableaux des ressources et des emplois, guidés par le document d'inventaire national.
 3. Les résultats comparés aux comptes principaux, et un contrôle croisé « énergie d'abord ».
 
-# Pourquoi une alternative ?
+# Pourquoi une alternative ? {.theme-section}
+
+La répartition est une décision. À quel point les comptes y sont-ils sensibles ?
 
 ## Des comptes des émissions de gaz à effet de serre
 
@@ -54,44 +59,90 @@ legacy = review.filter(pl.col("status") == "correct")
 - Ce sont des comptes des émissions de gaz à effet de serre, compilés dans le cadre SCEE des comptes des émissions atmosphériques [@seea2014; @eurostat2015aea].
 - Les polluants atmosphériques (SO2, NOx, particules) ne sont pas couverts.
 
-## L'étape qui dépend le plus du jugement
+## L'étape qui dépend le plus du jugement {.concept}
 
 - Passer des **procédés** (catégories CRT) aux **unités qui émettent** (branches et ménages).
 - Comptes principaux : une courte table de règles, une branche par catégorie, deux clés des comptes de l'énergie.
 - Alternative : un facteur pour **chaque** catégorie, tiré des tableaux des ressources et des emplois [@oecd2026aea].
 - Les deux sont compilées ; les comptes principaux ne changent pas.
 
-# La méthode alternative
+# La méthode alternative {.theme-section}
 
-## Quatre étapes par catégorie
+Des facteurs de répartition pour chaque catégorie, tirés des TRE et du document national d'inventaire
+
+## Quatre étapes par catégorie {.concept}
 
 1. La correspondance d'Eurostat et le **document d'inventaire national (NID)** désignent les produits nationaux [@eurostat2015annex1; @tunisia2024nid].
 2. Un **inducteur** : la production par défaut, la consommation intermédiaire pour l'utilisation d'un produit.
 3. La ligne complète de l'inducteur pour les 24 branches, plus la consommation des ménages quand ils émettent directement.
 4. La part de chaque bénéficiaire dans le total est son facteur ; les facteurs font un.
 
-## Une branche par produit
+## Une branche par produit {.decision}
 
 - Le tableau des ressources tunisien donne la production **par produit seulement**, avec les mêmes 24 codes que les branches.
 - La production par produit et par branche est construite comme une matrice **diagonale**.
 - Conséquence : une catégorie à un seul produit va à une seule branche, **comme dans les comptes principaux**.
 - Les écarts viennent seulement de plusieurs produits, de la consommation intermédiaire ou des ménages.
 
-## Ce qu'apporte le NID
+## Deux variables de répartition pour la même catégorie {.example}
+
+```{python}
+top, rest = svc.head(6), svc.slice(6)
+rows = [["Branche", "Production (millions de TND)", "Alternative : part de la production", "Principale : part des achats d'énergie"]]
+rows += [[activity(a), num(v), f"{f:.3f}", f"{m:.3f}"] for a, v, f, m in top.select("activity", "value", "factor", "main").iter_rows()]
+rows += [["Autres services", num(rest["value"].sum()), f"{rest['factor'].sum():.3f}", f"{rest['main'].sum():.3f}"]]
+excel(rows, formula="=B2/B$9", hit=(1, 2), cell="C2", total=["Total", num(svc["value"].sum()), "1.000", "1.000"])
+```
+
+Combustion du commerce et des services publics (1.A.4.a.i) : la production donne de grandes parts à des services qui brûlent peu de combustible pour leur production ; les achats d'énergie suivent le combustible.
+
+## Ce qu'apporte le NID {.concept}
 
 - Les opérateurs nationaux : la société d'électricité, la raffinerie, les champs de pétrole et de gaz, l'opérateur du gazoduc, l'office de l'assainissement.
 - Les autres industries de l'énergie sont déclarées comme **combustibles solides** (1.A.1.c.i) ; le NID décrit l'**extraction de pétrole et de gaz**.
 - Le transport du gaz va au **transport par conduites**, son opérateur.
 - Aucune des `{python} legacy.height` erreurs de code relevées dans le texte du NID ne figure dans les tableaux CRT utilisés.
 
-## Les ménages par fonction
+## Les ménages par fonction {.concept}
 
 - **HH04** logement, chauffage et cuisson : combustion résidentielle, réfrigération domestique.
 - **HH07** transport : transport routier, climatisation des véhicules ; pas les poids lourds ni les autobus.
 - **HH-NS** autres : brûlage des déchets, solvants, aérosols.
 - Les trois fonctions du questionnaire d'Eurostat [@eurostat2015aea].
 
-# Résultats
+## L'alternative dans le pipeline {.script}
+
+:::: {.columns}
+::: {.column width="42%"}
+::: {.script-card}
+::: {.script-name}
+scripts/aea/25_alternative_allocation.py
+:::
+- **Lit** l'inventaire, les TRE, `crt_allocation_rules.csv`.
+- **Fait** pour chaque catégorie, prend la ligne de sa variable (production, consommation intermédiaire, consommation des ménages) et la divise par son total.
+- **Écrit** `alt_conversion_matrix`, `alt_emissions`, `alt_comparison`.
+- **Contrôle** dénominateurs positifs ; aucune valeur négative ; même total que les comptes principaux.
+:::
+:::
+::: {.column width="58%"}
+```python
+# Factors by year: industry values and household
+# values share one denominator.
+values = (pl.concat([by_output, by_ic, by_household, whole])
+          .group_by("year", "tool_code", "activity")
+          .agg(pl.col("value").sum()))
+denominators = values.group_by("year", "tool_code") \
+    .agg(denominator=pl.col("value").sum())
+matrix = (values.join(denominators, on=["year", "tool_code"])
+    .with_columns(factor=pl.col("value")
+                  / pl.col("denominator")))
+```
+:::
+::::
+
+# Résultats {.theme-section}
+
+Même total, autre répartition : où, et pourquoi ?
 
 ## Même total, `{python} pct(moved_last / total_last)` déplacés
 
@@ -120,9 +171,11 @@ gt(by_source.head(7).select(pl.col("source").alias("Catégorie"), pl.col("main")
 - Autres : `{python} pct(hh.get("HH-NS", 0) / hh_total)`.
 - Total de `{python} mt(hh_total, 2)` millions de tonnes, proche des comptes principaux.
 
-# Un contrôle croisé « énergie d'abord »
+# Un contrôle croisé « énergie d'abord » {.theme-section}
 
-## Combustible brûlé fois facteur d'émission
+Une troisième voie vers les mêmes nombres : combustible brûlé fois facteur d'émission
+
+## Combustible brûlé fois facteur d'émission {.concept}
 
 - Les comptes de l'énergie donnent le combustible fossile **brûlé** par chaque activité, centrales comprises.
 - Multiplié par le facteur de CO2 implicite de l'inventaire, par combustible et par année.
@@ -148,9 +201,11 @@ plt.show()
 - Les données physiques et les achats d'énergie soutiennent la méthode **principale** pour la combustion.
 - Là où les comptes de l'énergie utilisent les mêmes clés (route, commerce), la concordance est acquise par construction.
 
-# Appréciation
+# Appréciation {.theme-section}
 
-## Ce qu'il faut garder de chaque méthode
+Que doivent garder les comptes principaux de chaque méthode ?
+
+## Ce qu'il faut garder de chaque méthode {.decision}
 
 - **Combustion** : garder les clés fondées sur les achats d'énergie et le bilan énergétique.
 - **Hors combustion** : adopter les opérateurs nommés par le NID (transport du gaz, brûlage des déchets, eaux usées industrielles).

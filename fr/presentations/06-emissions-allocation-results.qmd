@@ -15,9 +15,9 @@ Cliquez dans les diapositives et utilisez les flèches pour avancer. Appuyez sur
 
 ## Dans cette présentation
 
-- La matrice de conversion et les écarts tunisiens au défaut
-- Ajustement de résidence avec les données de l'OCDE et tableau de passage
-- Facteurs d'émission implicites, premiers résultats et diffusion
+- Étape 4, compiler : la matrice de conversion, une lacune du défaut, et la matrice appliquée aux services
+- Étape 5, résidence : quelles données pour le transport international, l'ajustement de l'OCDE et le tableau de passage
+- Étape 6 et résultats : concordance avec l'outil et les comptes de l'énergie, qui émet, et l'intensité d'émission
 
 ## Document associé
 

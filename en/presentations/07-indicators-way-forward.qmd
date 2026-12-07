@@ -15,9 +15,9 @@ Click inside the slides and use the arrow keys to move. Press `F` for full scree
 
 ## In this presentation
 
-- Users, core indicators and dissemination formats
-- Energy and emissions together, and the place of households
-- An annual production cycle, roles and priorities
+- Indicators as ratios of two accounts, and who uses them
+- Energy and emissions together, the place of households, and dissemination
+- A new year, by hand and with the pipeline; roles and priorities
 
 ## Related document
 

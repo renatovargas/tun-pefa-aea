@@ -15,9 +15,9 @@ Click inside the slides and use the arrow keys to move. Press `F` for full scree
 
 ## In this presentation
 
-- The conversion matrix and where Tunisia departs from the default
-- Residence adjustment with OECD data and the bridge table
-- Implied emission factors, first results and dissemination
+- Step 4, compile: the conversion matrix, a gap in the default, and the matrix applied to services
+- Step 5, residence: which data for international transport, the OECD adjustment and the bridge table
+- Step 6 and results: agreement with the tool and the energy accounts, who emits, and emission intensity
 
 ## Related document
 

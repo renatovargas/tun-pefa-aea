@@ -28,15 +28,59 @@ format:
 pefa_gap = read("pefa_tool_agreement")["max_gap_pj"].drop_nulls().max()
 aea_gap = read("aea_tool_agreement")["max_gap_kt"].max()
 chk = read("checks")
+road = read("energy_balance_iea").filter(pl.col("year") == LAST, pl.col("iea_flow") == "Road", pl.col("flow") == "TRA_ROAD")
+diesel = road.filter(pl.col("product") == "GASOIL")["tj"].sum()
+hh_key = read("pefa_activity_keys").filter(pl.col("year") == LAST, pl.col("iea_flow") == "Road", pl.col("activity") == "HH")["factor"].sum()
 ```
 
 ## What this presentation covers {.theme-content}
 
-1. The two IMF tools: what they take in, what they do, what they give back.
-2. Why the same logic was rewritten as an open, reproducible pipeline.
-3. How the pipeline is organised, how it checks itself, and how to run it.
+1. What compiling an account involves, and where its decisions hide.
+2. The two IMF tools: what they take in, what they do, what they give back.
+3. Why the same logic was rewritten as an open, reproducible pipeline.
+4. How the pipeline is organised, how it checks itself, and how to run it.
 
-# The IMF tools
+# How accounts are compiled {.theme-section}
+
+Before any software: what does a compiler do with a balance and an inventory?
+
+## A chain of correspondences {.concept}
+
+::: {.roadmap .chain}
+[A cell of the source<small>diesel, road transport, ktoe</small>]{.end} [Which item?<small>the international classification</small>]{} [Which unit?<small>ktoe to TJ</small>]{} [Which users?<small>one industry, or shares</small>]{} [Resident?<small>territory or residence</small>]{} [Cells of the account<small>households, transport, TJ</small>]{.end}
+:::
+
+- Every number of the accounts is a number of a source that has passed through a few **correspondences**.
+- Most are simple: one row of the balance, one industry.
+- A few require **judgement**: a share, a key, an assumption about residence.
+
+## Where decisions hide in a workbook {.example}
+
+```{python}
+share = f"{hh_key:.4f}"
+excel([["Flow", "Product", "Energy (TJ)", "Share", "Households (TJ)"],
+       ["Road", "Gas/diesel oil", num(diesel), share, num(diesel * hh_key)]],
+      formula=f"=Balance!F42*Shares!C7", hit=(1, 4), cell="E2")
+```
+
+- In a workbook, the share of road diesel used by households, `{python} pct(hh_key)` in `{python} LAST`, is a number in another sheet.
+- The formula shows **where** the number is, not **why** it is that number, nor where it came from.
+- Next year, the rows move, the formula is copied, and the reason is lost.
+
+## Four risks of compiling by hand {.concept}
+
+| Risk | What happens | What prevents it |
+|:--|:--|:--|
+| **Invisible choices** | Shares and exceptions sit in cells without explanation | Every choice written down with its reason |
+| **Fragile layout** | A new column in the source shifts every formula | Reading sources by label, not position |
+| **Hard to repeat** | Each year is rebuilt by copy and paste | The same steps run again on new files |
+| **Unchecked** | Totals are checked when someone remembers | Checks that run every time |
+
+The IMF tools address the first two risks inside Excel; the pipeline addresses all four.
+
+# The IMF tools {.theme-section}
+
+What do the PEFA Converter and I2A do, and what do they leave to the country?
 
 ## Why tools?
 
@@ -64,7 +108,7 @@ chk = read("checks")
   - OECD estimates of air and maritime transport emissions, for residence.
 - Output: emissions by gas, category and activity, with totals and bridging items.
 
-## How the tools work
+## How the tools work {.concept}
 
 ```{mermaid}
 flowchart LR
@@ -75,7 +119,32 @@ flowchart LR
   CVM --> AEA["Accounts and<br/>bridge table"]
 ```
 
-# From workbook to pipeline
+## What the tools fix, and what they leave to the country {.decision}
+
+:::: {.columns}
+::: {.column width="48%"}
+**Fixed by the tools**
+
+- The sequence of steps and the layout of the tables.
+- The international conventions: signs, natural inputs, residuals, bridge items.
+- A default matrix that allocates each flow or category to an ISIC section.
+:::
+::: {.column width="4%"}
+:::
+::: {.column width="48%"}
+**Left to the country**
+
+- The **correspondence** between national rows and the template.
+- The **industries** to use, and the **keys** for lines shared by several users.
+- The **residence** data: fuel bought abroad by residents, and here by non-residents.
+:::
+::::
+
+These country decisions are the subject of the following presentations.
+
+# From workbook to pipeline {.theme-section}
+
+Why write the same logic again, and how is it organised?
 
 ## Why rewrite the logic?
 
@@ -111,7 +180,7 @@ flowchart LR
 | `data/intermediate/` | Working tables | The pipeline |
 | `data/outputs/` | Excel accounts, tables, labels, checks | The pipeline |
 
-## A lookup table
+## A decision as a row of a table {.concept}
 
 ```{python}
 m = lookup("balance_to_activities").filter(pl.col("method") == "direct").select(
@@ -119,7 +188,54 @@ m = lookup("balance_to_activities").filter(pl.col("method") == "direct").select(
 gt(m)
 ```
 
-To change an allocation, edit one row and run the pipeline again.
+Each row says **what** goes **where**, and **why**. To change an allocation, edit one row and run the pipeline again.
+
+## Anatomy of a script {.script}
+
+:::: {.columns}
+::: {.column width="45%"}
+::: {.script-card}
+::: {.script-name}
+scripts/pefa/11_build_activity_keys.py
+:::
+- **Why** the balance gives sectors; the accounts need industries.
+- **Reads** the balance, the supply and use tables, `balance_to_activities.csv`.
+- **Does** one industry per line, or a key from the national accounts.
+- **Writes** `activity_keys.parquet`.
+- **Checks** the factors of each flow add up to one.
+:::
+
+Every numbered script opens with this header, and stops if a check fails.
+:::
+::: {.column width="55%"}
+```python
+# Keyed flows: shares of the key product
+# used by each listed activity.
+keyed = mapping.filter(pl.col("method") == "key")
+split = (keyed.join(weights, on=["activity", "key_product"])
+         .with_columns(factor=pl.col("value")
+             / pl.col("value").sum()
+                 .over("year", "iea_flow", "iea_product")))
+
+checks.add("factors_sum_to_one",
+           (sums["factor"] - 1).abs().max(), 1e-9, "share",
+           "Factors of each flow add up to one")
+```
+:::
+::::
+
+## From decisions to products {.concept}
+
+```{mermaid}
+flowchart LR
+  S["data/sources/<br/>files as received"] --> P(["Numbered scripts<br/>01 to 30"])
+  L["data/lookups/<br/>decisions and reasons"] --> P
+  P --> C["data/outputs/checks/<br/>a result per check"]
+  P --> O["data/outputs/<br/>accounts, tables, labels"]
+  O --> W["Documents, slides,<br/>data explorer"]
+```
+
+Compilers change **lookups**, never the sources and never the results by hand.
 
 ## Checks at every step
 

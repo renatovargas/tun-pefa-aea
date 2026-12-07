@@ -35,6 +35,72 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
     /* CSS for citations */
     div.csl-bib-body { }
     div.csl-entry {
@@ -55,7 +121,7 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-25ef1c95f2d01d0720450c85343e7e14.css">
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-7838209868fe4ae8690cd88677d03fe6.css">
   <link href="../../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -182,9 +248,9 @@ Achille Pegoue
 </ol>
 </section>
 <section>
-<section id="indicators-and-dissemination" class="title-slide slide level1 center">
+<section id="indicators-and-dissemination" class="title-slide slide level1 theme-section center">
 <h1>Indicators and dissemination</h1>
-
+<p>What can be learnt from the accounts that no single source could tell?</p>
 </section>
 <section id="who-uses-the-accounts" class="slide level2">
 <h2>Who uses the accounts</h2>
@@ -193,6 +259,54 @@ Achille Pegoue
 <li><strong>Economic planning</strong>: the energy and emission content of growth.</li>
 <li><strong>Modelling</strong>: input-output and general equilibrium models need energy and emissions by industry.</li>
 <li><strong>International reporting</strong>: SEEA, Eurostat and OECD formats, and comparison with other countries.</li>
+</ul>
+</section>
+<section id="an-indicator-is-a-ratio-of-two-accounts" class="slide level2 concept">
+<h2>An indicator is a ratio of two accounts</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Numerator, from the energy or emissions accounts</th>
+<th style="text-align: left;">Denominator</th>
+<th style="text-align: left;">Indicator</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Energy use of an industry (TJ)</td>
+<td style="text-align: left;">Its value added (million TND)</td>
+<td style="text-align: left;">Energy intensity</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Emissions of an industry (t CO2 eq)</td>
+<td style="text-align: left;">Its value added (million TND)</td>
+<td style="text-align: left;">Emission intensity</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Household emissions (t CO2 eq)</td>
+<td style="text-align: left;">Household consumption (million TND)</td>
+<td style="text-align: left;">Emissions per dinar spent</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CO2 from fuel of an industry (t)</td>
+<td style="text-align: left;">Its fossil energy use (TJ)</td>
+<td style="text-align: left;">Implied emission factor</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Energy use of the economy (TJ), over time</td>
+<td style="text-align: left;">GDP at constant prices, over time</td>
+<td style="text-align: left;">Decoupling</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The numerator and the denominator share the <strong>same industries and the same residence</strong>: the ratio needs no further correspondence.</li>
+<li>With a balance and an inventory alone, each of these ratios would need its own, undocumented, matching.</li>
 </ul>
 </section>
 <section id="core-indicators" class="slide level2">
@@ -246,7 +360,7 @@ Achille Pegoue
 </section>
 <section id="energy-and-emissions-move-together" class="slide level2">
 <h2>Energy and emissions move together</h2>
-<div id="1957fa6a" class="cell" data-fig-height="4.4" data-fig-width="10" data-execution_count="3">
+<div id="31976cce" class="cell" data-fig-height="4.4" data-fig-width="10" data-execution_count="3">
 <div class="cell-output cell-output-display" data-execution_count="3">
 <div>
 <figure>
@@ -290,9 +404,9 @@ Achille Pegoue
 </ul>
 </section></section>
 <section>
-<section id="the-way-forward" class="title-slide slide level1 center">
+<section id="the-way-forward" class="title-slide slide level1 theme-section center">
 <h1>The way forward</h1>
-
+<p>How do the accounts become a regular statistical product?</p>
 </section>
 <section id="what-exists-now" class="slide level2 theme-content">
 <h2>What exists now</h2>
@@ -322,6 +436,86 @@ Achille Pegoue
 </div>
 </div>
 </div>
+</section>
+<section id="a-new-year-then-and-now" class="slide level2 concept">
+<h2>A new year, then and now</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Task</th>
+<th style="text-align: left;">Compiling by hand</th>
+<th style="text-align: left;">With the pipeline</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Bring in the new balance</td>
+<td style="text-align: left;">Paste, then repair the formulas of rows that moved</td>
+<td style="text-align: left;">Copy the file to <code>data/sources/</code>; labels are read</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A new row or label appears</td>
+<td style="text-align: left;">Found later, if at all</td>
+<td style="text-align: left;">The run stops and names it; one row is added to a lookup</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Update the keys</td>
+<td style="text-align: left;">Copy the new supply and use table, relink</td>
+<td style="text-align: left;">Read automatically for the new year</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Check the result</td>
+<td style="text-align: left;">By eye</td>
+<td style="text-align: left;">Every check, every time</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Revise past years</td>
+<td style="text-align: left;">Redo each workbook</td>
+<td style="text-align: left;">Rerun the whole series</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Produce three languages</td>
+<td style="text-align: left;">Translate each table</td>
+<td style="text-align: left;">Written by the same code</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="a-new-year-in-the-pipeline" class="slide level2 script">
+<h2>A new year in the pipeline</h2>
+<div class="columns">
+<div class="column" style="width:42%;">
+<div class="script-card">
+<div class="script-name">
+<p>scripts/run_pipeline.py</p>
+</div>
+<ul>
+<li><strong>Runs</strong> the stages in order: extract, energy, emissions, alternative, report.</li>
+<li><strong>Stops</strong> at the first failed check, naming the script and the check.</li>
+<li><strong>Takes</strong> about 20 seconds for the whole series.</li>
+<li><strong>Then</strong> <code>scripts/render.sh</code> rewrites documents, slides and the data explorer from the new tables.</li>
+</ul>
+</div>
+</div><div class="column" style="width:58%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-label="1"></a>PIPELINE <span class="op">=</span> {</span>
+<span id="cb1-2"><a aria-label="2"></a>    <span class="st">"extract"</span>: [<span class="st">"extract/01_extract_energy_balances"</span>,</span>
+<span id="cb1-3"><a aria-label="3"></a>                <span class="st">"extract/02_extract_crt_inventory"</span>,</span>
+<span id="cb1-4"><a aria-label="4"></a>                <span class="st">"extract/03_extract_supply_use_tables"</span>],</span>
+<span id="cb1-5"><a aria-label="5"></a>    <span class="st">"pefa"</span>: [<span class="st">"pefa/10_map_balance_to_iea_template"</span>,</span>
+<span id="cb1-6"><a aria-label="6"></a>             <span class="st">"pefa/11_build_activity_keys"</span>, ...,</span>
+<span id="cb1-7"><a aria-label="7"></a>             <span class="st">"pefa/15_export_pefa"</span>],</span>
+<span id="cb1-8"><a aria-label="8"></a>    <span class="st">"aea"</span>: [<span class="st">"aea/20_prepare_ghg_inventory"</span>, ...,</span>
+<span id="cb1-9"><a aria-label="9"></a>            <span class="st">"aea/24_export_aea"</span>],</span>
+<span id="cb1-10"><a aria-label="10"></a>    <span class="st">"alternative"</span>: [<span class="st">"aea/25_alternative_allocation"</span>,</span>
+<span id="cb1-11"><a aria-label="11"></a>                    <span class="st">"aea/26_energy_first_check"</span>],</span>
+<span id="cb1-12"><a aria-label="12"></a>    <span class="st">"report"</span>: [<span class="st">"report/30_publish_tables"</span>],</span>
+<span id="cb1-13"><a aria-label="13"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></div>
 </section>
 <section id="roles" class="slide level2">
 <h2>Roles</h2>

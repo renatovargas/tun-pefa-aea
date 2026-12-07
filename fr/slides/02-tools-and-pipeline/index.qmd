@@ -28,15 +28,59 @@ format:
 pefa_gap = read("pefa_tool_agreement")["max_gap_pj"].drop_nulls().max()
 aea_gap = read("aea_tool_agreement")["max_gap_kt"].max()
 chk = read("checks")
+road = read("energy_balance_iea").filter(pl.col("year") == LAST, pl.col("iea_flow") == "Road", pl.col("flow") == "TRA_ROAD")
+diesel = road.filter(pl.col("product") == "GASOIL")["tj"].sum()
+hh_key = read("pefa_activity_keys").filter(pl.col("year") == LAST, pl.col("iea_flow") == "Road", pl.col("activity") == "HH")["factor"].sum()
 ```
 
 ## Contenu de cette présentation {.theme-content}
 
-1. Les deux outils du FMI : ce qu'ils reçoivent, ce qu'ils font, ce qu'ils produisent.
-2. Pourquoi la même logique a été réécrite sous forme de pipeline ouvert et reproductible.
-3. Comment le pipeline est organisé, comment il se contrôle et comment l'exécuter.
+1. Ce qu'implique la compilation d'un compte, et où se cachent ses décisions.
+2. Les deux outils du FMI : ce qu'ils reçoivent, ce qu'ils font, ce qu'ils produisent.
+3. Pourquoi la même logique a été réécrite sous forme de pipeline ouvert et reproductible.
+4. Comment le pipeline est organisé, comment il se contrôle et comment l'exécuter.
 
-# Les outils du FMI
+# Comment on compile des comptes {.theme-section}
+
+Avant tout logiciel : que fait un comptable avec un bilan et un inventaire ?
+
+## Une chaîne de correspondances {.concept}
+
+::: {.roadmap .chain}
+[Une cellule de la source<small>gazole, transport routier, ktep</small>]{.end} [Quel élément ?<small>la nomenclature internationale</small>]{} [Quelle unité ?<small>de ktep en TJ</small>]{} [Quels utilisateurs ?<small>une branche, ou des parts</small>]{} [Résident ?<small>territoire ou résidence</small>]{} [Cellules du compte<small>ménages, transport, TJ</small>]{.end}
+:::
+
+- Chaque nombre des comptes est un nombre d'une source passé par quelques **correspondances**.
+- La plupart sont simples : une ligne du bilan, une branche.
+- Quelques-unes demandent du **jugement** : une part, une clé, une hypothèse sur la résidence.
+
+## Où se cachent les décisions dans un classeur {.example}
+
+```{python}
+share = f"{hh_key:.4f}"
+excel([["Flux", "Produit", "Énergie (TJ)", "Part", "Ménages (TJ)"],
+       ["Routier", "Gazole", num(diesel), share, num(diesel * hh_key)]],
+      formula=f"=Balance!F42*Shares!C7", hit=(1, 4), cell="E2")
+```
+
+- Dans un classeur, la part du gazole routier utilisée par les ménages, `{python} pct(hh_key)` en `{python} LAST`, est un nombre dans une autre feuille.
+- La formule montre **où** se trouve le nombre, pas **pourquoi** il vaut ce nombre, ni d'où il vient.
+- L'année suivante, les lignes bougent, la formule est recopiée, et la raison se perd.
+
+## Quatre risques de la compilation à la main {.concept}
+
+| Risque | Ce qui se passe | Ce qui l'évite |
+|:--|:--|:--|
+| **Choix invisibles** | Parts et exceptions dans des cellules, sans explication | Chaque choix écrit avec sa raison |
+| **Présentation fragile** | Une nouvelle colonne dans la source décale toutes les formules | Lire les sources par libellé, pas par position |
+| **Difficile à refaire** | Chaque année est reconstruite par copier-coller | Les mêmes étapes s'exécutent sur les nouveaux fichiers |
+| **Non contrôlé** | Les totaux sont vérifiés quand on y pense | Des contrôles qui s'exécutent à chaque fois |
+
+Les outils du FMI traitent les deux premiers risques dans Excel ; le pipeline traite les quatre.
+
+# Les outils du FMI {.theme-section}
+
+Que font le PEFA Converter et I2A, et que laissent-ils au pays ?
 
 ## Pourquoi des outils ?
 
@@ -64,7 +108,7 @@ chk = read("checks")
   - les estimations de l'OCDE des émissions du transport aérien et maritime, pour la résidence.
 - Résultat : émissions par gaz, catégorie et activité, avec totaux et éléments de passage.
 
-## Le fonctionnement des outils
+## Le fonctionnement des outils {.concept}
 
 ```{mermaid}
 flowchart LR
@@ -75,7 +119,32 @@ flowchart LR
   CVM --> AEA["Comptes et tableau<br/>de passage"]
 ```
 
-# Du classeur au pipeline
+## Ce que les outils fixent, et ce qu'ils laissent au pays {.decision}
+
+:::: {.columns}
+::: {.column width="48%"}
+**Fixé par les outils**
+
+- La suite des étapes et la présentation des tableaux.
+- Les conventions internationales : signes, ressources naturelles, résidus, éléments de passage.
+- Une matrice par défaut qui affecte chaque flux ou catégorie à une section de la CITI.
+:::
+::: {.column width="4%"}
+:::
+::: {.column width="48%"}
+**Laissé au pays**
+
+- La **correspondance** entre les lignes nationales et le modèle.
+- Les **branches** à utiliser, et les **clés** des lignes partagées entre plusieurs utilisateurs.
+- Les données de **résidence** : carburant acheté à l'étranger par les résidents, et ici par les non-résidents.
+:::
+::::
+
+Ces décisions nationales sont l'objet des présentations suivantes.
+
+# Du classeur au pipeline {.theme-section}
+
+Pourquoi réécrire la même logique, et comment est-elle organisée ?
 
 ## Pourquoi réécrire la logique ?
 
@@ -111,7 +180,7 @@ flowchart LR
 | `data/intermediate/` | Tableaux de travail | Le pipeline |
 | `data/outputs/` | Comptes Excel, tableaux, libellés, contrôles | Le pipeline |
 
-## Une table de correspondance
+## Une décision comme ligne d'une table {.concept}
 
 ```{python}
 m = lookup("balance_to_activities").filter(pl.col("method") == "direct").select(
@@ -119,7 +188,54 @@ m = lookup("balance_to_activities").filter(pl.col("method") == "direct").select(
 gt(m)
 ```
 
-Pour changer une répartition, on modifie une ligne et on réexécute le pipeline.
+Chaque ligne dit **quoi** va **où**, et **pourquoi**. Pour changer une répartition, on modifie une ligne et on réexécute le pipeline.
+
+## Anatomie d'un script {.script}
+
+:::: {.columns}
+::: {.column width="45%"}
+::: {.script-card}
+::: {.script-name}
+scripts/pefa/11_build_activity_keys.py
+:::
+- **Pourquoi** le bilan donne des secteurs ; les comptes ont besoin de branches.
+- **Lit** le bilan, les TRE, `balance_to_activities.csv`.
+- **Fait** une branche par ligne, ou une clé tirée des comptes nationaux.
+- **Écrit** `activity_keys.parquet`.
+- **Contrôle** les facteurs de chaque flux somment à un.
+:::
+
+Chaque script numéroté commence par cet en-tête, et s'arrête si un contrôle échoue.
+:::
+::: {.column width="55%"}
+```python
+# Keyed flows: shares of the key product
+# used by each listed activity.
+keyed = mapping.filter(pl.col("method") == "key")
+split = (keyed.join(weights, on=["activity", "key_product"])
+         .with_columns(factor=pl.col("value")
+             / pl.col("value").sum()
+                 .over("year", "iea_flow", "iea_product")))
+
+checks.add("factors_sum_to_one",
+           (sums["factor"] - 1).abs().max(), 1e-9, "share",
+           "Factors of each flow add up to one")
+```
+:::
+::::
+
+## Des décisions aux produits {.concept}
+
+```{mermaid}
+flowchart LR
+  S["data/sources/<br/>fichiers tels que reçus"] --> P(["Scripts numérotés<br/>01 à 30"])
+  L["data/lookups/<br/>décisions et raisons"] --> P
+  P --> C["data/outputs/checks/<br/>un résultat par contrôle"]
+  P --> O["data/outputs/<br/>comptes, tableaux, libellés"]
+  O --> W["Documents, diapositives,<br/>explorateur de données"]
+```
+
+Les comptables modifient les **tables de correspondance**, jamais les sources ni les résultats à la main.
 
 ## Des contrôles à chaque étape
 

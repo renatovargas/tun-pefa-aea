@@ -15,9 +15,10 @@ Click inside the slides and use the arrow keys to move. Press `F` for full scree
 
 ## In this presentation
 
-- Why energy and emissions statistics need accounts
-- The SEEA: energy flows, supply and use tables, territory and residence
-- The energy balance, the supply and use tables and the inventory
+- Why statistics on energy and emissions need accounts, and what an account is
+- The SEEA: energy flows, the physical supply and use table, territory and residence
+- The six steps from statistics to accounts, and the decisions each involves
+- The energy balance, the supply and use tables and the inventory, and how they are read
 
 ## Related document
 

@@ -30,22 +30,55 @@ scope = dict(inv.group_by("scope").agg(pl.col("kt_co2_eq").sum()).iter_rows())
 bio = inv.filter(pl.col("gas") == "CO2bio")["kt"].sum()
 road = aea.filter(pl.col("year") == LAST, pl.col("gas") == "GHG", pl.col("source").str.starts_with("1.A.3.b"), pl.col("activity").is_in(ACTS))
 road_hh = road.filter(pl.col("activity") == "HH")["kt_co2_eq"].sum() / road["kt_co2_eq"].sum()
+rules = lookup("crt_to_activities")
+prefixes = rules["prefix"].to_list()
+def covering(code):
+    return [p for p in prefixes if code == p or code.startswith(p + ".")]
 ```
 
 ## What this presentation covers {.theme-content}
 
 1. What air emissions accounts are, and how they relate to the inventory.
-2. The Tunisian inventory: gases, scope and files.
-3. How inventory categories become industries and households.
+2. **Read and harmonise**: the Tunisian inventory, its gases, scope and files.
+3. **Allocate**: how inventory categories become industries and households, and the decisions involved.
 
-# Accounts and inventory
+# Accounts and inventory {.theme-section}
 
-## Why air emissions accounts?
+The inventory already counts every tonne. What do the accounts add?
+
+## Why air emissions accounts? {.concept}
 
 - The inventory classifies emissions by **process**: combustion in energy industries, road transport, enteric fermentation, landfills [@ipcc2006].
 - It does not say **which economic units** emit.
 - The accounts reorganise the same emissions by **industry** and **households**, as in the national accounts [@eurostat2015aea].
 - Emissions can then sit beside output, value added, employment and the energy accounts.
+
+## The emissions account as a table {.concept}
+
+<table class="psut">
+<tr><th></th><th class="block" colspan="4">Supply: who emits</th><th class="gap"></th><th class="block">Use: who receives</th></tr>
+<tr><th></th><th>24 industries</th><th>Households: transport</th><th>Households: heating and cooling</th><th>Households: other</th><th class="gap"></th><th>Environment</th></tr>
+<tr><td class="rowhead">CO2</td><td class="er">Fuels, cement</td><td class="er">Cars</td><td class="er">Gas, LPG</td><td></td><td class="gap"></td><td class="er">The atmosphere</td></tr>
+<tr><td class="rowhead">CH4</td><td class="er">Livestock, landfills, gas leaks</td><td></td><td></td><td></td><td class="gap"></td><td class="er">The atmosphere</td></tr>
+<tr><td class="rowhead">N2O</td><td class="er">Soils, manure</td><td></td><td></td><td></td><td class="gap"></td><td class="er">The atmosphere</td></tr>
+<tr><td class="rowhead">Fluorinated gases</td><td class="er">Refrigeration, switchgear</td><td class="er">Car air conditioning</td><td class="er">Refrigerators</td><td class="er">Aerosols</td><td class="gap"></td><td class="er">The atmosphere</td></tr>
+</table>
+
+- Emissions are **residuals**, the orange row of the energy table, here split by gas [@seea2014].
+- The columns are the same as in the national accounts and the energy accounts; a **bridge table** below them leads to the inventory total.
+
+## Same total, different question {.concept}
+
+```{mermaid}
+flowchart LR
+  A["Inventory 1.A.3.b<br/>Road transport"] --> H["Accounts: households"]
+  A --> T["Accounts: 49 Transport"]
+  A --> O["Accounts: other industries"]
+  B["Inventory 1.A.4.b<br/>Residential"] --> H
+  C["Inventory 5.A<br/>Landfills"] --> W["Accounts: 36 Water and waste"]
+```
+
+The same tonnes are re-sorted. A category may go to one unit, or be shared among several.
 
 ## The Tunisian inventory
 
@@ -53,7 +86,7 @@ road_hh = road.filter(pl.col("activity") == "HH")["kt_co2_eq"].sum() / road["kt_
 - IPCC 2006 guidelines, reported in the Common Reporting Tables (CRT) of the UNFCCC.
 - In `{python} LAST`: **`{python} mt(scope["inventory"])` Mt CO2 eq** excluding land use; land use is a net sink of `{python} mt(scope["lulucf"])` Mt.
 
-## Greenhouse gases and their common unit
+## Greenhouse gases and their common unit {.concept}
 
 | Gas | Main sources | GWP (AR5) |
 |:--|:--|--:|
@@ -72,11 +105,12 @@ Each gas is weighted by its 100-year global warming potential [@ipcc2014ar5].
 charts.emissions_by_gas(figsize=(9, 3.8))
 ```
 
-## Scope of the accounts
+## Scope of the accounts {.decision}
 
 - **Inside**: CO2, CH4, N2O and fluorinated gases of energy, industrial processes, agriculture and waste.
 - **Outside, in the bridge table**: land use, land-use change and forestry [@eurostat2015aea, para 269].
 - **Memo items**: international bunkers (1.D) and CO2 from biomass (`{python} mt(bio)` Mt in `{python} LAST`), whose carbon was recently taken from the atmosphere.
+- Land use is excluded because its flows are not emissions of economic units: they are changes in the carbon stored in forests and soils.
 
 ## Two input files
 
@@ -87,14 +121,48 @@ charts.emissions_by_gas(figsize=(9, 3.8))
 
 Sector totals of the two agree to within `{python} num(check("20_prepare_ghg_inventory", "prepared_file_sectors")["value"], 3)` kt.
 
-## Preparing the inventory
+## Preparing the inventory {.decision}
 
 - CO2, CH4 and N2O come from `Data`, weighted by their warming potentials.
 - Fluorinated gases come from `Summary2`, where they are in CO2 equivalent by category.
 - Each category receives the most detailed code of the I2A tool to which it belongs.
 - The total including land use equals the net total of `Summary2`, once a small N2O difference is accounted for.
+- **Why AR5 potentials**: the inventory itself is reported with AR5, so the accounts and the inventory add up to the same total.
 
-# From processes to economic units
+## Steps 1 and 2 in the pipeline {.script}
+
+:::: {.columns}
+::: {.column width="42%"}
+::: {.script-card}
+::: {.script-name}
+scripts/extract/02 and scripts/aea/20
+:::
+- **Reads** the `Data` and `Summary2` sheets of each CRT workbook.
+- **Does** keeps CO2, CH4 and N2O from `Data`, fluorinated gases from `Summary2`; weights by AR5; marks scope and memo items; gives each category its tool code.
+- **Writes** `ghg_inventory.parquet`.
+- **Checks** `Data` against `Summary2`; the total against the net total.
+:::
+:::
+::: {.column width="58%"}
+```python
+# CO2, CH4 and N2O by category,
+# in kt and in kt CO2 eq.
+emissions = (
+    crt.filter(pl.col("gas").is_in(list(GWP_AR5)))
+    .with_columns(crt=fix_code("crt"))
+    .group_by("year", "crt", "gas")
+    .agg(kt=pl.col("value").sum())
+    .with_columns(kt_co2_eq=pl.col("kt")
+        * pl.col("gas").replace_strict(GWP_AR5)))
+
+# GWP_AR5 = {"CO2": 1, "CH4": 28, "N2O": 265}
+```
+:::
+::::
+
+# Step 3. From processes to economic units {.theme-section}
+
+Who operates the source of each tonne?
 
 ## Two classifications {.theme-content}
 
@@ -102,13 +170,49 @@ Sector totals of the two agree to within `{python} num(check("20_prepare_ghg_inv
 - **Accounts**: who emits. *Households driving their cars, trucks of the food industry, buses of the transport industry.*
 - Households appear as consumers: their cars and their homes. Households as producers, such as family farms, belong to their industry.
 
-## The rule table
+## The principle: whoever operates the source {.concept}
+
+::: {.roadmap}
+[1 · Read the sources]{.done} [2 · Harmonise]{.done} [3 · Allocate]{.now} [4 · Compile]{} [5 · Residence]{} [6 · Check and publish]{}
+:::
+
+- Emissions belong to the **economic unit that operates the process**, as energy use belongs to the unit that burns the fuel [@eurostat2015aea].
+- **Landfills** go to whoever runs the sites: in Tunisia, the waste and water industry (36) [@eurostat2015aea, para 270].
+- **Gas leaks** in pipelines go to whoever operates the network; leaks at the wellhead to extraction.
+- **Cars** of households go to households; cars and trucks of firms go to their industry.
+
+## Common decisions when allocating emissions {.decision}
+
+| Inventory category | Allocated to | Reason |
+|:--|:--|:--|
+| 1.A.3.b Road transport | Key: industries and households | Same road key as the energy accounts |
+| 1.A.4.b Residential | Households | Homes are households as consumers |
+| 1.B.2.b.iv, v Gas transmission and distribution | 35 Electricity and gas | The operator of the network |
+| 2.F.1.a Commercial refrigeration | 45 Trade | Shops and supermarkets run the equipment |
+| 2.F.1.b Domestic refrigeration | Households | Refrigerators in homes |
+| 3 Agriculture | 01 Agriculture | Farms, including family farms as producers |
+| 5 Waste | 36 Water and waste | The operator of landfills and wastewater plants |
+
+## The rule table {.concept}
 
 - `crt_to_activities.csv`: a prefix of CRT codes, an activity and a reason.
 - Each category takes the **longest matching prefix**:
   - "3" covers all of agriculture;
-  - "1.A.4.b" overrides "1.A.4" for homes.
+  - "1.B.2.b.iv" overrides "1.B.2.b" for gas transmission.
 - A short table covers the whole inventory, and exceptions stay visible.
+
+## Longest prefix wins {.example}
+
+```{python}
+codes = ["1.B.2.b.ii", "1.B.2.b.iv", "1.A.4.b.ii", "3.D.1.a", "5.A.3"]
+act = dict(zip(rules["prefix"], rules["activity"].fill_null("key")))
+t = pl.DataFrame([{"Category": c, "Prefixes that match": ", ".join(sorted(covering(c), key=len)),
+                   "Rule used": max(covering(c), key=len), "Activity": act[max(covering(c), key=len)]} for c in codes])
+gt(t)
+```
+
+- "1.B.2.b" sends natural gas leaks to extraction; the longer "1.B.2.b.iv" overrides it for transmission, which goes to the network operator.
+- A new sub-category in next year's inventory is covered automatically by its parent's rule.
 
 ## Examples of rules
 
@@ -124,6 +228,35 @@ gt(m.filter(pl.col("prefix").is_in(["1.A.1.a", "1.A.2.f", "1.A.3.b", "1.A.4.b", 
 - Combustion in commerce and public services (1.A.4.a) is split among service industries with the **tertiary key**.
 - Both accounts therefore split these sectors **the same way**.
 - In `{python} LAST`, households receive `{python} pct(road_hh)` of road transport emissions.
+
+## Step 3 in the pipeline {.script}
+
+:::: {.columns}
+::: {.column width="42%"}
+::: {.script-card}
+::: {.script-name}
+scripts/aea/21_build_conversion_matrix.py
+:::
+- **Reads** the inventory, `crt_to_activities.csv`, the keys of the energy accounts.
+- **Does** finds the rule of each category by the longest prefix; direct rules give a factor of one, keyed rules reuse the energy keys.
+- **Writes** `conversion_matrix.parquet`, one per year.
+- **Checks** every category has a rule; factors add up to one.
+:::
+:::
+::: {.column width="58%"}
+```python
+# The rule of each code is the longest prefix
+# that covers it ("3." is covered by "3").
+prefixes = mapping["prefix"].to_list()
+
+def rule(code: str) -> str | None:
+    code = code.rstrip(".")
+    covering = [p for p in prefixes
+                if code == p or code.startswith(p + ".")]
+    return max(covering, key=len) if covering else None
+```
+:::
+::::
 
 ## From sectors to activities in `{python} LAST`
 

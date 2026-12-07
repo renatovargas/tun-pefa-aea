@@ -15,9 +15,9 @@ Cliquez dans les diapositives et utilisez les flèches pour avancer. Appuyez sur
 
 ## Dans cette présentation
 
-- Des facteurs de répartition tirés des tableaux des ressources et des emplois, guidés par le document d'inventaire national
-- Les ménages ventilés par fonction : logement, transport et autres
-- Les résultats comparés aux comptes principaux, et un contrôle croisé « énergie d'abord »
+- Pourquoi la répartition mérite une seconde méthode, et les quatre étapes de l'alternative
+- Deux variables de répartition pour la même catégorie, calculées ; les ménages par fonction
+- Comparaison avec les comptes principaux, contrôle croisé « énergie d'abord », et ce qu'il faut garder
 
 ## Document associé
 

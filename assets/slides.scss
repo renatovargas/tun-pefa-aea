@@ -372,3 +372,202 @@ $code-block-font-size: 0.5em;
     padding-left: 2em;
   }
 }
+
+// ---------------------------------------------------------------------------
+// Teaching devices: section dividers, step badges, road map, schematic accounts,
+// spreadsheet mock-ups and script cards.
+// Dispositifs pédagogiques : intercalaires, badges d'étape, feuille de route, comptes
+// schématiques, maquettes de tableur et fiches de script.
+// ---------------------------------------------------------------------------
+
+// Section dividers: dark blue panel, white title and the question the section answers.
+// Intercalaires : panneau bleu foncé, titre blanc et la question à laquelle répond la section.
+.theme-section {
+  &:is(.slide-background) {
+    background-color: $theme-IMFblue;
+    background-image: linear-gradient(to right, $theme-IMFblue 0%, $theme-IMFblue 97%, $theme-IMFlightblue 97%);
+  }
+  h1 {
+    color: white;
+    font-size: 2.3em;
+    text-align: left;
+    margin-left: 6%;
+    width: 85%;
+  }
+  p {
+    color: $theme-IMFyellow;
+    font-size: 1.15em;
+    text-align: left;
+    margin-left: 6%;
+    width: 80%;
+  }
+}
+
+// Step badges, set by a slide class; the label follows the language of the page.
+// Badges d'étape, posés par une classe de diapositive ; le libellé suit la langue de la page.
+@mixin badge($color) {
+  display: inline-block;
+  margin-right: 0.6em;
+  padding: 0.12em 0.55em;
+  border-radius: 4px;
+  background-color: $color;
+  color: white;
+  font-family: $presentation-font-family;
+  font-size: 0.42em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+.reveal section.concept > h2::before { @include badge($theme-IMFblue); content: "Concept"; }
+.reveal section.decision > h2::before { @include badge($theme-orange); content: "Decision"; }
+.reveal section.example > h2::before { @include badge(#2E7D32); content: "Worked example"; }
+.reveal section.script > h2::before { @include badge($theme-darkteal); content: "In the pipeline"; }
+html:lang(fr) .reveal section.decision > h2::before { content: "Décision"; }
+html:lang(fr) .reveal section.example > h2::before { content: "Exemple chiffré"; }
+html:lang(fr) .reveal section.script > h2::before { content: "Dans le pipeline"; }
+html:lang(ar) .reveal section.concept > h2::before { content: "المفهوم"; margin-right: 0; margin-left: 0.6em; }
+html:lang(ar) .reveal section.decision > h2::before { content: "القرار"; margin-right: 0; margin-left: 0.6em; }
+html:lang(ar) .reveal section.example > h2::before { content: "مثال تطبيقي"; margin-right: 0; margin-left: 0.6em; }
+html:lang(ar) .reveal section.script > h2::before { content: "في خط المعالجة"; margin-right: 0; margin-left: 0.6em; }
+.reveal section.decision > h2 { border-bottom-color: $theme-orange; }
+.reveal section.example > h2 { border-bottom-color: #2E7D32; }
+.reveal section.script > h2 { border-bottom-color: $theme-darkteal; }
+
+// Road map of the compilation: one box per step, the current step highlighted.
+// Feuille de route de la compilation : une case par étape, l'étape en cours mise en évidence.
+.reveal .roadmap {
+  margin: 0.6em 0 0.8em 0;
+  p {
+    display: flex;
+    gap: 0.35em;
+    margin: 0;
+  }
+  span {
+    flex: 1;
+    padding: 0.55em 0.4em;
+    border-radius: 6px;
+    background-color: #E6ECF5;
+    color: $theme-IMFblue;
+    font-size: 0.68em;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+  }
+  span.done { background-color: #C9D6EA; }
+  span.now { background-color: $theme-orange; color: white; }
+  // A chain: arrows between the boxes.
+  // Une chaîne : des flèches entre les cases.
+  &.chain span:not(:last-child)::after {
+    content: "→";
+    position: relative;
+    float: right;
+    margin-right: -0.75em;
+    color: $theme-IMFblue;
+  }
+  &.chain span.end { background-color: $theme-IMFblue; color: white; }
+  span small, span em { display: block; font-size: 0.8em; font-weight: 400; font-style: normal; opacity: 0.85; }
+}
+
+// Schematic supply and use tables: grey labels, coloured cells where entries exist.
+// Tableaux schématiques des ressources et des emplois : cellules colorées là où il y a des écritures.
+.reveal table.psut {
+  margin: 0.2em auto;
+  border-collapse: separate;
+  border-spacing: 4px;
+  font-size: 0.6em;
+  text-align: center;
+  th, td {
+    border: none;
+    padding: 0.35em 0.4em;
+    vertical-align: middle;
+  }
+  th { color: $theme-IMFgrey; font-weight: 600; }
+  th.block { color: $theme-IMFblue; font-size: 1.25em; font-weight: 700; }
+  td { border-radius: 5px; background-color: #F3F3F3; color: #999; min-width: 6.2em; height: 2.4em; }
+  td.rowhead { background: none; color: black; font-weight: 700; text-align: left; min-width: 8em; }
+  td.ni { background-color: #B5E6A2; color: black; }
+  td.ep { background-color: #A6C9EC; color: black; }
+  td.er { background-color: #F7C7AC; color: black; }
+  td.gap { background: none; min-width: 1em; }
+}
+
+// Territory and residence: a two by two grid.
+// Territoire et résidence : une grille à deux lignes et deux colonnes.
+.reveal table.residence {
+  margin: 0.3em auto;
+  border-collapse: separate;
+  border-spacing: 6px;
+  font-size: 0.78em;
+  th, td { border: none; padding: 0.5em 0.7em; vertical-align: middle; }
+  th { color: $theme-IMFblue; font-weight: 700; }
+  td { border-radius: 6px; width: 15em; height: 4.2em; text-align: left; }
+  td b { display: block; margin-bottom: 0.2em; }
+  td.both { background-color: #B5E6A2; }
+  td.accounts { background-color: #A6C9EC; }
+  td.territory { background-color: #FFD0A6; }
+  td.none { background-color: #F3F3F3; color: #777; }
+}
+
+// Spreadsheet mock-up: column letters, row numbers, a formula bar and a highlighted cell.
+// Maquette de tableur : lettres de colonnes, numéros de lignes, barre de formule et cellule mise en évidence.
+.reveal .excel {
+  margin: 0.3em auto;
+  width: fit-content;
+  font-family: "Roboto", sans-serif;
+  font-size: 0.8em;
+  direction: ltr;
+  .fx {
+    margin-bottom: 4px;
+    padding: 0.3em 0.6em;
+    border: 1px solid #BBB;
+    background: white;
+    font-family: $font-family-monospace;
+    b { color: #217346; margin-right: 0.8em; }
+  }
+  table { border-collapse: collapse; }
+  th, td { border: 1px solid #D0D0D0; padding: 0.25em 0.6em; }
+  th { background-color: #EFEFEF; color: #555; font-weight: 400; text-align: center; }
+  td { text-align: right; min-width: 5em; }
+  td.text { text-align: left; }
+  td.hd { background-color: #E2EFDA; font-weight: 700; text-align: center; }
+  td.hit { outline: 2px solid #217346; outline-offset: -2px; background-color: #F2FAF0; font-weight: 700; }
+  tr.total td { font-weight: 700; border-top: 2px solid #888; }
+}
+
+// Script card: the name of the script, then what it reads, does, writes and checks.
+// Fiche de script : le nom du script, puis ce qu'il lit, fait, écrit et contrôle.
+.reveal .script-card {
+  border-left: 6px solid $theme-darkteal;
+  background-color: #EEF5F5;
+  padding: 0.5em 0.8em;
+  font-size: 0.72em;
+  .script-name {
+    font-family: $font-family-monospace;
+    color: $theme-darkteal;
+    font-weight: 700;
+    margin-bottom: 0.4em;
+    overflow-wrap: anywhere;
+  }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { margin: 0.25em 0; }
+  strong { color: $theme-darkteal; display: inline-block; min-width: 4.5em; }
+}
+.reveal.rtl .script-card { border-left: none; border-right: 6px solid $theme-darkteal; }
+
+// A short statement that answers "why", in a box.
+// Une phrase qui répond à « pourquoi », dans un encadré.
+.reveal .why {
+  margin-top: 0.6em;
+  padding: 0.5em 0.8em;
+  border-left: 6px solid $theme-IMFyellow;
+  background-color: #FFF8E6;
+  font-size: 0.85em;
+}
+.reveal.rtl .why { border-left: none; border-right: 6px solid $theme-IMFyellow; }
+
+// Smaller code in the two-column layout of script slides.
+// Code plus petit dans la mise en page en deux colonnes des diapositives de script.
+.reveal section.script div.sourceCode,
+.reveal section.script pre { font-size: 0.78em !important; }
+.reveal section.script pre code { max-height: 480px; line-height: 1.35; }

@@ -15,9 +15,9 @@ Click inside the slides and use the arrow keys to move. Press `F` for full scree
 
 ## In this presentation
 
-- Accounts and inventory: gases, scope and files
-- From emitting processes to emitting units
-- The rule table and the keys shared with the energy accounts
+- Accounts and inventory: the emissions account as a table, and the same tonnes sorted by emitting unit
+- Reading and harmonising the inventory: gases, scope and warming potentials
+- Step 3, allocate: whoever operates the source, common decisions, and the longest-prefix rule worked through
 
 ## Related document
 

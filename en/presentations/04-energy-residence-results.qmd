@@ -15,8 +15,8 @@ Click inside the slides and use the arrow keys to move. Press `F` for full scree
 
 ## In this presentation
 
-- Territory, residence and the bridge to the balance
-- Identities, agreement with the tool and plausibility
+- Step 5, residence: territory and residence, the bridge table, and what to record without residence data
+- Step 6, check: identities, tolerances and plausibility, and how the pipeline stops on a failed check
 - First results: who uses energy, and energy intensity
 
 ## Related document

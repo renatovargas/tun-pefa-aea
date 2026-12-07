@@ -38,6 +38,9 @@ hh_total = sum(hh.values())
 e_last = energy.filter(pl.col("year") == LAST)
 e_gap = energy.group_by("year").agg(pl.col("energy_first_kt", "main_kt").sum()).with_columns(g=(pl.col("energy_first_kt") / pl.col("main_kt") - 1).abs())["g"].max()
 legacy = review.filter(pl.col("status") == "correct")
+alt_m = read("alt_conversion_matrix").filter(pl.col("year") == LAST, pl.col("tool_code") == "1.A.4.a.i")
+main_m = read("aea_conversion_matrix").filter(pl.col("year") == LAST, pl.col("tool_code") == "1.A.4.a.i").select("activity", main="factor")
+svc = alt_m.join(main_m, on="activity", how="full", coalesce=True).fill_null(0).sort("factor", descending=True)
 ```
 
 ## What this presentation covers {.theme-content}
@@ -46,7 +49,9 @@ legacy = review.filter(pl.col("status") == "correct")
 2. Allocation factors from the supply and use tables, guided by the national inventory document.
 3. Results compared with the main accounts, and an energy-first cross-check.
 
-# Why an alternative?
+# Why an alternative? {.theme-section}
+
+Allocation is a decision. How sensitive are the accounts to it?
 
 ## Greenhouse gas emissions accounts
 
@@ -54,44 +59,90 @@ legacy = review.filter(pl.col("status") == "correct")
 - They are greenhouse gas emissions accounts, compiled in the SEEA framework of air emissions accounts [@seea2014; @eurostat2015aea].
 - Air pollutants (SO2, NOx, particles) are not covered.
 
-## The step that depends most on judgement
+## The step that depends most on judgement {.concept}
 
 - Moving emissions from **processes** (CRT categories) to **emitting units** (industries and households).
 - Main accounts: a short rule table, one industry per category, two keys from the energy accounts.
 - Alternative: a factor for **every** category from the supply and use tables [@oecd2026aea].
 - Both are compiled; the main accounts do not change.
 
-# The alternative method
+# The alternative method {.theme-section}
 
-## Four steps for each category
+Allocation factors for every category, from the supply and use tables and the national inventory document
+
+## Four steps for each category {.concept}
 
 1. The Eurostat correspondence and the **national inventory document (NID)** identify the national products [@eurostat2015annex1; @tunisia2024nid].
 2. A **driver**: output by default, intermediate consumption for the use of a product.
 3. The complete row of the driver across all 24 industries, plus household consumption when households emit directly.
 4. Each recipient's share of the total is its factor; factors add up to one.
 
-## One industry per product
+## One industry per product {.decision}
 
 - The Tunisian supply table gives output **by product only**, with the same 24 codes as the industries.
 - Output by product and industry is built as a **diagonal** matrix.
 - Consequence: a category with one product goes to one industry, **as in the main accounts**.
 - Differences arise only with several products, intermediate consumption or households.
 
-## What the NID adds
+## Two drivers for the same category {.example}
+
+```{python}
+top, rest = svc.head(6), svc.slice(6)
+rows = [["Activity", "Output (million TND)", "Alternative: share of output", "Main: share of energy purchases"]]
+rows += [[activity(a), num(v), f"{f:.3f}", f"{m:.3f}"] for a, v, f, m in top.select("activity", "value", "factor", "main").iter_rows()]
+rows += [["Other services", num(rest["value"].sum()), f"{rest['factor'].sum():.3f}", f"{rest['main'].sum():.3f}"]]
+excel(rows, formula="=B2/B$9", hit=(1, 2), cell="C2", total=["Total", num(svc["value"].sum()), "1.000", "1.000"])
+```
+
+Combustion in commerce and public services (1.A.4.a.i): output gives large shares to services that burn little fuel for their output; energy purchases follow the fuel.
+
+## What the NID adds {.concept}
 
 - National operators: the electricity company, the refinery, the oil and gas fields, the gas pipeline operator, the wastewater office.
 - Other energy industries are reported as **solid fuels** (1.A.1.c.i); the NID describes **oil and gas extraction**.
 - Gas transmission goes to **pipeline transport**, its operator.
 - None of the `{python} legacy.height` code errors found in the NID text appears in the CRT tables used.
 
-## Households by purpose
+## Households by purpose {.concept}
 
 - **HH04** housing, heating and cooking: residential combustion, domestic refrigeration.
 - **HH07** transport: road transport, mobile air conditioning; not heavy trucks and buses.
 - **HH-NS** other: open burning of waste, solvents, aerosols.
 - The three purposes of the Eurostat questionnaire [@eurostat2015aea].
 
-# Results
+## The alternative in the pipeline {.script}
+
+:::: {.columns}
+::: {.column width="42%"}
+::: {.script-card}
+::: {.script-name}
+scripts/aea/25_alternative_allocation.py
+:::
+- **Reads** the inventory, the supply and use tables, `crt_allocation_rules.csv`.
+- **Does** for each category, takes the row of its driver (output, intermediate consumption, household consumption) and divides by its total.
+- **Writes** `alt_conversion_matrix`, `alt_emissions`, `alt_comparison`.
+- **Checks** positive denominators; no negative driver values; same total as the main accounts.
+:::
+:::
+::: {.column width="58%"}
+```python
+# Factors by year: industry values and household
+# values share one denominator.
+values = (pl.concat([by_output, by_ic, by_household, whole])
+          .group_by("year", "tool_code", "activity")
+          .agg(pl.col("value").sum()))
+denominators = values.group_by("year", "tool_code") \
+    .agg(denominator=pl.col("value").sum())
+matrix = (values.join(denominators, on=["year", "tool_code"])
+    .with_columns(factor=pl.col("value")
+                  / pl.col("denominator")))
+```
+:::
+::::
+
+# Results {.theme-section}
+
+Same total, a different distribution: where and why?
 
 ## Same total, `{python} pct(moved_last / total_last)` moved
 
@@ -120,9 +171,11 @@ gt(by_source.head(7).select(pl.col("source").alias("Category"), pl.col("main").a
 - Other: `{python} pct(hh.get("HH-NS", 0) / hh_total)`.
 - Total `{python} mt(hh_total, 2)` million tonnes, close to the main accounts.
 
-# An energy-first cross-check
+# An energy-first cross-check {.theme-section}
 
-## Fuel burnt times emission factor
+A third route to the same numbers: fuel burnt times emission factor
+
+## Fuel burnt times emission factor {.concept}
 
 - The energy accounts give the fossil fuel **burnt** by each activity, power plants included.
 - Times the CO2 factor implied by the inventory, by fuel and year.
@@ -148,9 +201,11 @@ plt.show()
 - Physical data and energy purchases support the **main** method for combustion.
 - Where the energy accounts use the same keys (road, commerce), agreement is by construction.
 
-# Assessment
+# Assessment {.theme-section}
 
-## What to keep from each method
+What should the main accounts keep from each method?
+
+## What to keep from each method {.decision}
 
 - **Combustion**: keep the keys based on energy purchases and the energy balance.
 - **Non-combustion**: adopt the operators named in the NID (gas transmission, open burning, industrial wastewater).

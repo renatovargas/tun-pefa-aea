@@ -29,44 +29,71 @@ keys = read("pefa_activity_keys").filter(pl.col("method") == "key", pl.col("year
 hh_road = keys.filter(pl.col("iea_flow") == "Road", pl.col("activity") == "HH")["factor"].sum()
 tr_road = keys.filter(pl.col("iea_flow") == "Road", pl.col("activity") == "49")["factor"].sum()
 changes = read("pefa_concordance_changes")
+iea = read("energy_balance_iea").filter(pl.col("year") == LAST)
+road_total = iea.filter(pl.col("iea_flow") == "Road")["tj"].sum()
+purchases = read("sut_energy_purchases").filter(pl.col("year") == LAST, pl.col("row") == "19")
+road_keys = (keys.filter(pl.col("iea_flow") == "Road").join(purchases, on="activity", how="left")
+             .sort("factor", descending=True))
+plant = iea.filter(pl.col("iea_flow") == "Main activity producer electricity plants (transf.)")
+plant_in = -plant.filter(pl.col("tj") < 0)["tj"].sum()
+plant_out = plant.filter(pl.col("tj") > 0)["tj"].sum()
 ```
 
 ## What this presentation covers {.theme-content}
 
-1. The rows and columns of the energy accounts: products, flows and activities.
-2. How each line of the balance finds its industry, and the two lines that need keys.
-3. The concordance matrix, and what the converter does with it.
+1. **Harmonise**: the rows and columns of the energy accounts, and how the balance is put in the international template.
+2. **Allocate**: how each line of the balance finds its industry, and the two lines that need keys.
+3. **Compile**: the concordance matrix, and what the converter does with it.
 
-# Classifications
+For each step: the concept, the decisions it involves, and the script that carries it out.
 
-## Rows and columns of the accounts
+# Step 2. Harmonise the balance {.theme-section}
+
+Which item of the international template is each row and each column of the ONEM balance?
+
+## Rows and columns of the accounts {.concept}
+
+::: {.roadmap}
+[1 · Read the sources]{.done} [2 · Harmonise]{.now} [3 · Allocate]{} [4 · Compile]{} [5 · Residence]{} [6 · Check and publish]{}
+:::
+
 
 - **Rows**: energy from natural inputs, energy products by group of the Standard International Energy Product Classification (SIEC), energy residuals [@ires2018].
 - **Columns**: industries, households, accumulation, rest of the world, environment.
 - The IMF tool reports industries by **ISIC section** (A, B, C, D, E, F, H, other).
 - Tunisia uses the **24 industries** of its supply and use tables, which add up to those sections.
 
-## Products: from the balance to SIEC groups
+## Products: from the balance to SIEC groups {.concept}
 
 ```{python}
 p = lookup("balance_products").filter(pl.col("iea_product").is_not_null())
 gt(p.select(pl.col("en").alias("Product of the balance"), pl.col("fr").alias("Label in the balance"), pl.col("iea_product").alias("Product of the IEA template")).head(12))
 ```
 
-## Units
+## Units {.concept}
 
 - The balance is in **thousand tonnes of oil equivalent** (ktoe).
 - The accounts are in **terajoules** (TJ): 1 ktoe = 41.868 TJ [@ires2018].
 - The IMF tool reports in **petajoules** (PJ): 1 PJ = 1,000 TJ.
 - The joule makes electricity, gas and oil additive by their energy content.
 
-## Flows: the balance in the IEA template
+## Flows: the balance in the IEA template {.concept}
 
 - The converter reads the balance in the layout of the International Energy Agency: a fixed list of flows, in a fixed order.
 - Each Tunisian flow goes to one flow of the template; a few cells are exceptions.
 - Signs follow the IEA: exports, bunkers, transformation inputs and own use are negative.
 
-## Exceptions to the default correspondence
+## Common decisions when harmonising {.decision}
+
+| What the balance shows | Decision | Why |
+|:--|:--|:--|
+| Wind, solar and hydro power in a line of **transfers between products** | Inputs to power plants | In the IEA layout, primary electricity enters through transformation |
+| Charcoal kiln output in the **biomass** column | Charcoal | The product changes in the kiln; it must change in the template |
+| **Bunkers** in one line | Jet fuel to aviation, the rest to navigation | The template separates the two |
+| **Totals** and subtotals | Left out | The tool rebuilds them; keeping them would count energy twice |
+| Exports, bunkers, inputs as **positive** numbers | IEA signs | The converter reads the sign to tell supply from use |
+
+## Exceptions to the default correspondence {.decision}
 
 ```{python}
 exc = lookup("balance_template_exceptions")
@@ -74,7 +101,52 @@ gt(exc.select(pl.col("flow").alias("Flow"), pl.col("product").alias("Product"),
               pl.coalesce("iea_flow", "iea_product").alias("Destination"), pl.col("rationale_en").alias("Reason")).head(6))
 ```
 
-## Activities: most lines have one industry
+## Step 2 in the pipeline {.script}
+
+:::: {.columns}
+::: {.column width="42%"}
+::: {.script-card}
+::: {.script-name}
+scripts/pefa/10_map_balance_to_iea_template.py
+:::
+- **Reads** the balance (script 01), `balance_flows.csv`, `balance_products.csv`, `balance_template_exceptions.csv`.
+- **Does** gives each cell its IEA flow and product, applies the exceptions and the signs, converts to TJ.
+- **Writes** `balance_iea.parquet`.
+- **Checks** no energy is lost in the move; net supply equals final consumption for each product.
+:::
+:::
+::: {.column width="58%"}
+```python
+# Exceptions replace the flow, the product
+# or the sign of specific cells.
+return (
+    default.join(rules, on=["flow", "product"], how="left")
+    .with_columns(
+        iea_flow=pl.coalesce("flow_x", "iea_flow"),
+        iea_product=pl.coalesce("product_x", "iea_product"),
+        iea_sign=pl.coalesce("sign_x", "iea_sign"))
+    .with_columns(tj=pl.col("tj") * pl.col("iea_sign"))
+)
+```
+:::
+::::
+
+# Step 3. Allocate to industries {.theme-section}
+
+Which industry, or which household, uses each line of the balance?
+
+## Technical sectors and industries {.concept}
+
+::: {.roadmap}
+[1 · Read the sources]{.done} [2 · Harmonise]{.done} [3 · Allocate]{.now} [4 · Compile]{} [5 · Residence]{} [6 · Check and publish]{}
+:::
+
+- The balance groups energy users by **technology or purpose**: "transport", "industry", "residential".
+- The national accounts group producers by **principal activity** (ISIC): a firm whose main activity is transport belongs to the transport industry, whatever the fuel.
+- A cement plant's trucks burn diesel in "road transport" in the balance, but belong to **building materials** in the accounts.
+- Households appear as **consumers** (homes, cars). Family farms and shops are producers and belong to their industry.
+
+## Activities: most lines have one industry {.concept}
 
 ```{python}
 m = lookup("balance_to_activities").filter(pl.col("method") == "direct").select(
@@ -83,6 +155,19 @@ gt(m.filter(pl.col("Flow of the balance").is_in(["Iron and steel", "Chemical and
                                                  "Oil refineries (transf.)", "Charcoal production plants (transf.)"])))
 ```
 
+## Common decisions when allocating {.decision}
+
+| Line of the balance | Allocated to | Reason |
+|:--|:--|:--|
+| Own use of refineries, extraction, power plants | 19, 06, 35 | The industry that operates the plant |
+| Electricity autoproducers | 20 Chemicals | Mainly chemical plants that recover process heat (assumption) |
+| Production of fuelwood | 01 Agriculture and forestry | Fuelwood is harvested by forestry |
+| Solar heat | Households | Mainly household water heaters |
+| Non-energy use (bitumen) | 41 Construction | Bitumen is used to build roads (assumption) |
+| Aviation and marine bunkers | 49 Transport | Resident carriers, as in the IMF tool, until residence data exist |
+
+Each line is one row of `balance_to_activities.csv`, with its reason in three languages.
+
 ## Two lines need keys {.theme-content}
 
 - **Road transport** is given by mode, not by user: trucks, buses, taxis and private cars belong to many industries and to households.
@@ -90,6 +175,20 @@ gt(m.filter(pl.col("Flow of the balance").is_in(["Iron and steel", "Chemical and
 - Both are split with **keys** from the supply and use tables of the same year:
   - road: purchases of refined petroleum products (product 19);
   - tertiary: purchases of electricity and gas (product 35).
+
+## How a key works: road transport in `{python} LAST` {.example}
+
+```{python}
+top = road_keys.head(6)
+rest = road_keys.slice(6)
+rows = [["Activity", "Purchases of 19 (million TND)", "Share", "Road energy (TJ)"]]
+rows += [[activity(a), num(v), f"{f:.3f}", num(f * road_total)] for a, v, f in top.select("activity", "value", "factor").iter_rows()]
+rows += [["Other activities", num(rest["value"].sum()), f"{rest['factor'].sum():.3f}", num(rest["factor"].sum() * road_total)]]
+total = ["Total", num(road_keys["value"].sum()), "1.000", num(road_total)]
+excel(rows, formula="=B2/B$9", hit=(1, 2), cell="C2", total=total)
+```
+
+Each user's share of the purchases of refined products, times the `{python} pj(road_total)` PJ of road transport in the balance.
 
 ## The keys in `{python} LAST`
 
@@ -106,7 +205,50 @@ charts.activity_keys(LAST, figsize=(10, 4.4))
 - Keys change every year with the national accounts.
 - They assume a similar price per unit of energy for every user: the best available information, but an assumption.
 
-# The concordance matrix
+## Why a key from the national accounts? {.decision}
+
+| Option | Strength | Weakness |
+|:--|:--|:--|
+| Survey of fuel use by vehicle and owner | Measures litres directly | Not available every year |
+| Vehicle fleet times typical consumption | Physical | Needs registers by owner and mileage |
+| **Purchases in the supply and use tables** | Every year, same industries as the accounts | Money, not litres: users who pay more per litre get a larger share |
+
+A decision was made to use purchases, because they exist every year and share the classification of the accounts. A survey would replace the key, row by row, without changing the rest of the pipeline.
+
+## Step 3 in the pipeline {.script}
+
+:::: {.columns}
+::: {.column width="42%"}
+::: {.script-card}
+::: {.script-name}
+scripts/pefa/11_build_activity_keys.py
+:::
+- **Reads** `balance_iea.parquet`, the supply and use tables, `balance_to_activities.csv`.
+- **Does** a direct line goes in full to its industry; a keyed line is split by the purchases of the key product.
+- **Writes** `activity_keys.parquet`, one factor per year, flow and activity.
+- **Checks** every flow has a rule; the factors of each flow add up to one.
+:::
+:::
+::: {.column width="58%"}
+```python
+# Direct flows: factor one, every year.
+direct = mapping.filter(pl.col("method") == "direct") \
+    .join(years, how="cross") \
+    .with_columns(factor=pl.lit(1.0))
+
+# Keyed flows: shares of the key product
+# used by each listed activity.
+split = (keyed.join(weights, on=["activity", "key_product"])
+    .with_columns(factor=pl.col("value")
+        / pl.col("value").sum()
+            .over("year", "iea_flow", "iea_product")))
+```
+:::
+::::
+
+# Step 4. Compile the tables {.theme-section}
+
+How do a balance and a set of decisions become supply and use tables?
 
 ## What the matrix says {.theme-content}
 
@@ -117,14 +259,19 @@ For each **flow** and **product** of the balance:
 - for which **activity**,
 - with which **share**; the shares of a flow add up to one.
 
-## Default and Tunisian matrices
+## Default and Tunisian matrices {.concept}
+
+::: {.roadmap}
+[1 · Read the sources]{.done} [2 · Harmonise]{.done} [3 · Allocate]{.done} [4 · Compile]{.now} [5 · Residence]{} [6 · Check and publish]{}
+:::
+
 
 - The default matrix of the tool allocates each flow to an **ISIC section**.
 - The Tunisian matrix replaces the rows of covered flows with **one row per industry**, with the factor of the key.
 - One matrix per year, because the keys change every year.
 - Imports, exports and stock changes keep the default rows.
 
-## Where Tunisia departs from the default
+## Where Tunisia departs from the default {.decision}
 
 ```{python}
 gt(changes.filter(pl.col("changed")).select(pl.col("iea_flow").alias("Flow"), pl.col("default_sections").alias("Default"),
@@ -133,13 +280,59 @@ gt(changes.filter(pl.col("changed")).select(pl.col("iea_flow").alias("Flow"), pl
 
 `{python} changes.filter(pl.col("changed"))["iea_flow"].n_unique()` flows move to another section; all others only gain detail.
 
-## What the converter does
+## What the converter does {.concept}
 
 1. Gives each flow its heading (supply, transformation, own use, final consumption).
 2. Records primary production as a **natural input** from the environment, used by the extracting industry.
 3. Multiplies each value of the balance by its factors.
 4. Turns transformation outputs into **supply** of energy products.
 5. Creates, for every use of energy, a **residual** of the same size returned to the environment.
+
+## Energy is conserved: a power plant in `{python} LAST` {.example}
+
+```{python}
+rows = [["Product", "Input (TJ)", "Output (TJ)"]]
+rows += [[p, num(-t), ""] for p, t in plant.filter(pl.col("tj") < 0).sort("tj").select("iea_product", "tj").iter_rows()]
+rows += [["Electricity", "", num(plant_out)]]
+n = len(rows)
+excel(rows, formula=f"=SUM(B2:B{n - 1})", hit=(n, 1), cell=f"B{n + 1}",
+      total=["Total", num(plant_in), num(plant_out)])
+```
+
+Power plants turn `{python} pj(plant_in)` PJ of fuels into `{python} pj(plant_out)` PJ of electricity: an efficiency of `{python} pct(plant_out / plant_in)`. The converter records the difference as an **energy residual** returned to the environment.
+
+## Step 4 in the pipeline {.script}
+
+:::: {.columns}
+::: {.column width="42%"}
+::: {.script-card}
+::: {.script-name}
+scripts/pefa/12 and 13
+:::
+- **Reads** the keys, the template balance and the default matrix of the PEFA Converter.
+- **Does** 12 replaces the rows of covered flows, one matrix per year; 13 multiplies the balance by the matrix and writes the residuals.
+- **Writes** `concordance_matrix.parquet`, `pefa.parquet`.
+- **Checks** factors add up to one; the explicit layer equals the tool to 1e-9 PJ.
+:::
+:::
+::: {.column width="58%"}
+```python
+# Every use of energy generates an energy residual
+# supplied by the user and absorbed by the environment;
+# non-energy use ends in accumulation.
+residuals = downstream.with_columns(
+    PEFA_Target_Product=pl.when(non_energy)
+        .then(pl.lit("Residuals from end-use for non-energy purposes"))
+        .when(end_use).then(pl.lit("Energy residuals from end-use"))
+        .otherwise(pl.lit("Energy residuals from losses")),
+    PEFA_Quadrant=pl.lit("Supply"))
+absorption = residuals.with_columns(
+    PEFA_Quadrant=pl.lit("Use"),
+    PEFA_Target_Activity=pl.when(non_energy)
+        .then(pl.lit("Acc")).otherwise(pl.lit("Env")))
+```
+:::
+::::
 
 ## From origin to use in `{python} LAST`
 
