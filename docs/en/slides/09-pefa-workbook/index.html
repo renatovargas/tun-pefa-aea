@@ -56,7 +56,7 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-72c40afe7874311677fb9839a75a2712.css">
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-590604e9165374d7a63576a94e9a6ea8.css">
   <link href="../../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -181,31 +181,39 @@ Achille Pegoue
 </div>
 
 </section>
-<section id="what-this-presentation-covers" class="slide level2 theme-content">
-<h2>What this presentation covers</h2>
+<section id="the-story-of-this-presentation" class="slide level2 theme-content">
+<h2>The story of this presentation</h2>
 <ol type="1">
-<li>What the energy accounts are, the words they use and the questions they answer.</li>
-<li>Why the energy balance must go through several steps to become accounts.</li>
-<li>How to download, open and read the workbook of 2022.</li>
-<li>The workbook tab by tab, from the balance as received to the checks.</li>
+<li>We start from a question that the energy balance cannot answer.</li>
+<li>We look at the energy accounts, which answer it, so that we know where we are going.</li>
+<li>We put the balance and the accounts side by side. Each difference between them becomes one step.</li>
+<li>We take the six steps one by one in the workbook of 2022, and see how each formula does what its step needs.</li>
 </ol>
 </section>
 <section>
-<section id="what-the-energy-accounts-are" class="title-slide slide level1 theme-section center">
-<h1>What the energy accounts are</h1>
-<p>The questions they answer, and the words they use</p>
+<section id="where-we-want-to-arrive" class="title-slide slide level1 theme-section center">
+<h1>Where we want to arrive</h1>
+<p>A question, and the accounts that answer it</p>
 </section>
-<section id="why-energy-accounts" class="slide level2 concept">
-<h2>Why energy accounts?</h2>
+<section id="a-question-the-balance-cannot-answer" class="slide level2 concept">
+<h2>A question the balance cannot answer</h2>
 <ul>
-<li>The energy balance answers questions about <strong>energy</strong>: how much gasoil the country imports, how much electricity the power plants produce, how much fuel road transport burns.</li>
-<li>Economic and climate policy asks questions about <strong>economic activities</strong>: how much energy each industry needs to produce one dinar of value added, which industries depend on imported fuel, how much energy households use.</li>
-<li>The energy accounts answer these questions. They record energy for the <strong>industries and households</strong> of the national accounts <span class="citation" data-cites="seeaenergy2019 eurostat2014pefa">(<a href="#/references" role="doc-biblioref" onclick="">Eurostat, 2014</a>; <a href="#/references" role="doc-biblioref" onclick="">United Nations, 2019</a>)</span>.</li>
-<li>They follow the System of Environmental-Economic Accounting (SEEA), an international statistical standard adopted by the United Nations <span class="citation" data-cites="seea2014">(<a href="#/references" role="doc-biblioref" onclick="">United Nations et al., 2014</a>)</span>.</li>
+<li>The energy balance of 2022 says that road transport burned 1,580 thousand tonnes of oil equivalent (ktoe) of diesel.</li>
+<li>Road transport, however, is a use of energy. The trucks of farmers, the buses of transport companies and the cars of families all burn that diesel.</li>
+<li>So the balance cannot tell how much energy agriculture uses, or households, and we cannot set energy beside value added or household income.</li>
+<li>What we aim for is to <strong>express the information of the energy balance in the terms of the national accounts</strong>: by industry, and for households <span class="citation" data-cites="seeaenergy2019">(<a href="#/references" role="doc-biblioref" onclick="">United Nations, 2019</a>)</span>.</li>
 </ul>
 </section>
-<section id="words-of-the-economy" class="slide level2 concept">
-<h2>Words of the economy</h2>
+<section id="two-vocabularies" class="slide level2 concept">
+<h2>Two vocabularies</h2>
+<ul>
+<li>To translate the balance, we need the words of both sides.</li>
+<li>The national accounts describe <strong>who</strong> acts in the economy. The energy balance describes <strong>what</strong> flows and how.</li>
+<li>The next two slides give each vocabulary. The accounts will use the words of the first slide to describe the flows of the second.</li>
+</ul>
+</section>
+<section id="the-words-of-the-national-accounts" class="slide level2 concept">
+<h2>The words of the national accounts</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 25%">
@@ -220,7 +228,7 @@ Achille Pegoue
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><strong>Industry</strong></td>
-<td style="text-align: left;">A group of producers with the same main activity, coded with the International Standard Industrial Classification (ISIC). Agriculture, petroleum refining, electricity and transport are industries.</td>
+<td style="text-align: left;">A group of producers with the same main activity, coded with the International Standard Industrial Classification (ISIC). Agriculture, oil refining, electricity and transport are industries.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Household</strong></td>
@@ -228,7 +236,7 @@ Achille Pegoue
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>Rest of the world</strong></td>
-<td style="text-align: left;">Units outside Tunisia. They supply imports and receive exports.</td>
+<td style="text-align: left;">Units outside Tunisia. They provide the imports and receive the exports.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Resident</strong></td>
@@ -241,8 +249,8 @@ Achille Pegoue
 </tbody>
 </table>
 </section>
-<section id="words-of-energy" class="slide level2 concept">
-<h2>Words of energy</h2>
+<section id="the-words-of-energy" class="slide level2 concept">
+<h2>The words of energy</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 25%">
@@ -261,15 +269,15 @@ Achille Pegoue
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Energy product</strong></td>
-<td style="text-align: left;">A product used for its energy: crude oil, gasoil, natural gas, electricity, wood.</td>
+<td style="text-align: left;">A product used for its energy: crude oil, diesel, natural gas, electricity, wood.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>Natural input</strong></td>
-<td style="text-align: left;">Energy taken from the environment: oil and gas extracted from the ground, sun, wind, biomass.</td>
+<td style="text-align: left;">Energy taken from the environment: oil and gas from the ground, sun, wind, biomass.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Energy residual</strong></td>
-<td style="text-align: left;">Energy that goes back to the environment: heat from burning fuels, electricity lost in the grid.</td>
+<td style="text-align: left;">Energy that returns to the environment: heat from burning, electricity lost in the grid.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>ktoe and TJ</strong></td>
@@ -278,16 +286,18 @@ Achille Pegoue
 </tbody>
 </table>
 </section>
-<section id="three-kinds-of-energy-flows" class="slide level2 concept">
-<h2>Three kinds of energy flows</h2>
+<section id="energy-on-its-journey" class="slide level2 concept">
+<h2>Energy on its journey</h2>
 <ul>
-<li><strong>Energy from natural inputs</strong> flows from the environment into the economy: crude oil and gas when extracted, sun, wind, biomass.</li>
-<li><strong>Energy products</strong> circulate within the economy. They are produced, traded, transformed and used: natural gas, gasoil, electricity.</li>
-<li><strong>Energy residuals</strong> flow back to the environment: heat from burning fuels, electricity lost in the grid, gas flared at the well.</li>
+<li>With both vocabularies, we can follow energy from where it enters the economy to where it leaves.</li>
+<li>It <strong>enters</strong> as natural inputs: crude oil and gas when they are extracted, sun, wind, biomass. Imports also bring energy in from the rest of the world.</li>
+<li>It <strong>circulates</strong> as energy products. Industries produce them, trade them, transform them and use them; households use them too.</li>
+<li>It <strong>leaves</strong> as residuals: the heat of combustion, the electricity lost in the grid, the gas flared at the well.</li>
+<li>The next slide draws this journey. The accounts are the record of every arrow in it.</li>
 </ul>
 </section>
-<section id="the-flows-in-a-picture" class="slide level2 concept">
-<h2>The flows in a picture</h2>
+<section id="the-journey-in-a-picture" class="slide level2 concept">
+<h2>The journey in a picture</h2>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
@@ -295,7 +305,7 @@ Achille Pegoue
 <div>
 <svg id="mermaid-figure-1" width="960" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" class="flowchart" style="; display: block; margin: auto auto auto auto" viewbox="0 -1 1060.609375 228" role="graphics-document document" aria-roledescription="flowchart-v2" height="480">
 <style>#mermaid-figure-1{font-size:15px;fill:#191919;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mermaid-figure-1 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mermaid-figure-1 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mermaid-figure-1 .error-icon{fill:hsl(36, 42.8571428571%, 98.137254902%);}#mermaid-figure-1 .error-text{fill:rgb(2.7142857142, 4.3428571428, 6.7857142856);stroke:rgb(2.7142857142, 4.3428571428, 6.7857142856);}#mermaid-figure-1 .edge-thickness-normal{stroke-width:1px;}#mermaid-figure-1 .edge-thickness-thick{stroke-width:3.5px;}#mermaid-figure-1 .edge-pattern-solid{stroke-dasharray:0;}#mermaid-figure-1 .edge-thickness-invisible{stroke-width:0;fill:none;}#mermaid-figure-1 .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-figure-1 .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-figure-1 .marker{fill:#204B92;stroke:#204B92;}#mermaid-figure-1 .marker.cross{stroke:#204B92;}#mermaid-figure-1 svg{font-size:15px;}#mermaid-figure-1 p{margin:0;}#mermaid-figure-1 .label{color:#191919;}#mermaid-figure-1 .cluster-label text{fill:rgb(2.7142857142, 4.3428571428, 6.7857142856);}#mermaid-figure-1 .cluster-label span{color:rgb(2.7142857142, 4.3428571428, 6.7857142856);}#mermaid-figure-1 .cluster-label span p{background-color:transparent;}#mermaid-figure-1 .label text,#mermaid-figure-1 span{fill:#191919;color:#191919;}#mermaid-figure-1 .node rect,#mermaid-figure-1 .node circle,#mermaid-figure-1 .node ellipse,#mermaid-figure-1 .node polygon,#mermaid-figure-1 .node path{fill:#E6ECF5;stroke:#204B92;stroke-width:1px;}#mermaid-figure-1 .rough-node .label text,#mermaid-figure-1 .node .label text,#mermaid-figure-1 .image-shape .label,#mermaid-figure-1 .icon-shape .label{text-anchor:middle;}#mermaid-figure-1 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mermaid-figure-1 .rough-node .label,#mermaid-figure-1 .node .label,#mermaid-figure-1 .image-shape .label,#mermaid-figure-1 .icon-shape .label{text-align:center;}#mermaid-figure-1 .node.clickable{cursor:pointer;}#mermaid-figure-1 .root .anchor path{fill:#204B92!important;stroke-width:0;stroke:#204B92;}#mermaid-figure-1 .arrowheadPath{fill:#0b0b0b;}#mermaid-figure-1 .edgePath .path{stroke:#204B92;stroke-width:2.0px;}#mermaid-figure-1 .flowchart-link{stroke:#204B92;fill:none;}#mermaid-figure-1 .edgeLabel{background-color:hsl(96, 42.8571428571%, 93.137254902%);text-align:center;}#mermaid-figure-1 .edgeLabel p{background-color:hsl(96, 42.8571428571%, 93.137254902%);}#mermaid-figure-1 .edgeLabel rect{opacity:0.5;background-color:hsl(96, 42.8571428571%, 93.137254902%);fill:hsl(96, 42.8571428571%, 93.137254902%);}#mermaid-figure-1 .labelBkg{background-color:rgba(236.0000000001, 245, 230.0000000002, 0.5);}#mermaid-figure-1 .cluster rect{fill:hsl(36, 42.8571428571%, 98.137254902%);stroke:hsl(36, 2.8571428571%, 88.137254902%);stroke-width:1px;}#mermaid-figure-1 .cluster text{fill:rgb(2.7142857142, 4.3428571428, 6.7857142856);}#mermaid-figure-1 .cluster span{color:rgb(2.7142857142, 4.3428571428, 6.7857142856);}#mermaid-figure-1 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-size:12px;background:hsl(36, 42.8571428571%, 98.137254902%);border:1px solid hsl(36, 2.8571428571%, 88.137254902%);border-radius:2px;pointer-events:none;z-index:100;}#mermaid-figure-1 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#191919;}#mermaid-figure-1 rect.text{fill:none;stroke-width:0;}#mermaid-figure-1 .icon-shape,#mermaid-figure-1 .image-shape{background-color:hsl(96, 42.8571428571%, 93.137254902%);text-align:center;}#mermaid-figure-1 .icon-shape p,#mermaid-figure-1 .image-shape p{background-color:hsl(96, 42.8571428571%, 93.137254902%);padding:2px;}#mermaid-figure-1 .icon-shape rect,#mermaid-figure-1 .image-shape rect{opacity:0.5;background-color:hsl(96, 42.8571428571%, 93.137254902%);fill:hsl(96, 42.8571428571%, 93.137254902%);}#mermaid-figure-1 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#mermaid-figure-1 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#mermaid-figure-1 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}#mermaid-figure-1 .env rect{fill:#B5E6A2!important;stroke:#2E7D32!important;color:#191919!important;}#mermaid-figure-1 .env polygon{fill:#B5E6A2!important;stroke:#2E7D32!important;color:#191919!important;}#mermaid-figure-1 .env ellipse{fill:#B5E6A2!important;stroke:#2E7D32!important;color:#191919!important;}#mermaid-figure-1 .env circle{fill:#B5E6A2!important;stroke:#2E7D32!important;color:#191919!important;}#mermaid-figure-1 .env path{fill:#B5E6A2!important;stroke:#2E7D32!important;color:#191919!important;}#mermaid-figure-1 .env tspan{fill:#191919!important;}#mermaid-figure-1 .eco rect{fill:#A6C9EC!important;stroke:#204B92!important;color:#191919!important;}#mermaid-figure-1 .eco polygon{fill:#A6C9EC!important;stroke:#204B92!important;color:#191919!important;}#mermaid-figure-1 .eco ellipse{fill:#A6C9EC!important;stroke:#204B92!important;color:#191919!important;}#mermaid-figure-1 .eco circle{fill:#A6C9EC!important;stroke:#204B92!important;color:#191919!important;}#mermaid-figure-1 .eco path{fill:#A6C9EC!important;stroke:#204B92!important;color:#191919!important;}#mermaid-figure-1 .eco tspan{fill:#191919!important;}#mermaid-figure-1 .hh rect{fill:#E4DFEC!important;stroke:#6A4CE2!important;color:#191919!important;}#mermaid-figure-1 .hh polygon{fill:#E4DFEC!important;stroke:#6A4CE2!important;color:#191919!important;}#mermaid-figure-1 .hh ellipse{fill:#E4DFEC!important;stroke:#6A4CE2!important;color:#191919!important;}#mermaid-figure-1 .hh circle{fill:#E4DFEC!important;stroke:#6A4CE2!important;color:#191919!important;}#mermaid-figure-1 .hh path{fill:#E4DFEC!important;stroke:#6A4CE2!important;color:#191919!important;}#mermaid-figure-1 .hh tspan{fill:#191919!important;}#mermaid-figure-1 .row rect{fill:#E7E6E6!important;stroke:#666666!important;color:#191919!important;}#mermaid-figure-1 .row polygon{fill:#E7E6E6!important;stroke:#666666!important;color:#191919!important;}#mermaid-figure-1 .row ellipse{fill:#E7E6E6!important;stroke:#666666!important;color:#191919!important;}#mermaid-figure-1 .row circle{fill:#E7E6E6!important;stroke:#666666!important;color:#191919!important;}#mermaid-figure-1 .row path{fill:#E7E6E6!important;stroke:#666666!important;color:#191919!important;}#mermaid-figure-1 .row tspan{fill:#191919!important;}</style>
-<g><marker id="mermaid-1796674942241_flowchart-v2-pointEnd" class="marker flowchart-v2" viewbox="0 0 10 10" refx="5" refy="5" markerunits="userSpaceOnUse" markerwidth="8" markerheight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1796674942241_flowchart-v2-pointStart" class="marker flowchart-v2" viewbox="0 0 10 10" refx="4.5" refy="5" markerunits="userSpaceOnUse" markerwidth="8" markerheight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1796674942241_flowchart-v2-circleEnd" class="marker flowchart-v2" viewbox="0 0 10 10" refx="11" refy="5" markerunits="userSpaceOnUse" markerwidth="11" markerheight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1796674942241_flowchart-v2-circleStart" class="marker flowchart-v2" viewbox="0 0 10 10" refx="-1" refy="5" markerunits="userSpaceOnUse" markerwidth="11" markerheight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1796674942241_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewbox="0 0 11 11" refx="12" refy="5.2" markerunits="userSpaceOnUse" markerwidth="11" markerheight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1796674942241_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewbox="0 0 11 11" refx="-1" refy="5.2" markerunits="userSpaceOnUse" markerwidth="11" markerheight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M168.172,54.375L183.076,54.375C197.979,54.375,227.786,54.375,254.373,57.443C280.96,60.511,304.327,66.646,316.01,69.714L327.694,72.782" id="L_ENV1_IND_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_ENV1_IND_0" data-points="W3sieCI6MTY4LjE3MTg3NSwieSI6NTQuMzc1fSx7IngiOjI1Ny41OTM3NSwieSI6NTQuMzc1fSx7IngiOjMzMS41NjI1LCJ5Ijo3My43OTc3MTg0MzU0OTg2Mn1d" marker-end="url(#mermaid-1796674942241_flowchart-v2-pointEnd)"></path><path d="M183.625,156.875L195.953,156.875C208.281,156.875,232.938,156.875,258.466,150.438C283.994,144.001,310.394,131.127,323.594,124.69L336.794,118.253" id="L_ROW1_IND_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_ROW1_IND_0" data-points="W3sieCI6MTgzLjYyNSwieSI6MTU2Ljg3NX0seyJ4IjoyNTcuNTkzNzUsInkiOjE1Ni44NzV9LHsieCI6MzQwLjM4OTAxMjY2NDE2NTEsInkiOjExNi41fV0=" marker-end="url(#mermaid-1796674942241_flowchart-v2-pointEnd)"></path><path d="M431.021,116.5L448.838,129.208C466.654,141.917,502.288,167.333,536.296,180.042C570.305,192.75,602.688,192.75,618.879,192.75L635.07,192.75" id="L_IND_HH_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_IND_HH_0" data-points="W3sieCI6NDMxLjAyMDc2OTgxNzA3MzIsInkiOjExNi41fSx7IngiOjUzNy45MjE4NzUsInkiOjE5Mi43NX0seyJ4Ijo2MzkuMDcwMzEyNSwieSI6MTkyLjc1fV0=" marker-end="url(#mermaid-1796674942241_flowchart-v2-pointEnd)"></path><path d="M456.875,90.25L470.383,90.25C483.891,90.25,510.906,90.25,537.255,90.25C563.604,90.25,589.286,90.25,602.128,90.25L614.969,90.25" id="L_IND_ROW2_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_IND_ROW2_0" data-points="W3sieCI6NDU2Ljg3NSwieSI6OTAuMjV9LHsieCI6NTM3LjkyMTg3NSwieSI6OTAuMjV9LHsieCI6NjE4Ljk2ODc1LCJ5Ijo5MC4yNX1d" marker-end="url(#mermaid-1796674942241_flowchart-v2-pointEnd)"></path><path d="M446.793,64L461.981,56.417C477.169,48.833,507.546,33.667,550.877,26.083C594.208,18.5,650.495,18.5,702.715,18.5C754.935,18.5,803.089,18.5,841.636,28.273C880.184,38.045,909.125,57.591,923.596,67.364L938.066,77.136" id="L_IND_ENV2_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_IND_ENV2_0" data-points="W3sieCI6NDQ2Ljc5MzA2NDAyNDM5MDIsInkiOjY0fSx7IngiOjUzNy45MjE4NzUsInkiOjE4LjV9LHsieCI6NzA2Ljc4MTI1LCJ5IjoxOC41fSx7IngiOjg1MS4yNDIxODc1LCJ5IjoxOC41fSx7IngiOjk0MS4zODEwNzUxNDM0NzIsInkiOjc5LjM3NX1d" marker-end="url(#mermaid-1796674942241_flowchart-v2-pointEnd)"></path><path d="M774.492,192.75L787.284,192.75C800.076,192.75,825.659,192.75,852.921,182.977C880.184,173.205,909.125,153.659,923.596,143.886L938.066,134.114" id="L_HH_ENV2_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_HH_ENV2_0" data-points="W3sieCI6Nzc0LjQ5MjE4NzUsInkiOjE5Mi43NX0seyJ4Ijo4NTEuMjQyMTg3NSwieSI6MTkyLjc1fSx7IngiOjk0MS4zODEwNzUxNDM0NzIsInkiOjEzMS44NzV9XQ==" marker-end="url(#mermaid-1796674942241_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel" transform="translate(257.59375, 54.375)"><g class="label" data-id="L_ENV1_IND_0" transform="translate(-48.96875, -10.5)"><g><rect class="background" style="" x="-2" y="-1" width="97.9375" height="21"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">natural</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> inputs</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(257.59375, 156.875)"><g class="label" data-id="L_ROW1_IND_0" transform="translate(-27.4921875, -10.5)"><g><rect class="background" style="" x="-2" y="-1" width="54.984375" height="21"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">imports</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(537.921875, 192.75)"><g class="label" data-id="L_IND_HH_0" transform="translate(-56.046875, -10.5)"><g><rect class="background" style="" x="-2" y="-1" width="112.09375" height="21"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">energy</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> products</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(537.921875, 90.25)"><g class="label" data-id="L_IND_ROW2_0" transform="translate(-26.9765625, -10.5)"><g><rect class="background" style="" x="-2" y="-1" width="53.953125" height="21"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">exports</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(706.78125, 18.5)"><g class="label" data-id="L_IND_ENV2_0" transform="translate(-31.6484375, -10.5)"><g><rect class="background" style="" x="-2" y="-1" width="63.296875" height="21"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">residuals</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(851.2421875, 192.75)"><g class="label" data-id="L_HH_ENV2_0" transform="translate(-31.6484375, -10.5)"><g><rect class="background" style="" x="-2" y="-1" width="63.296875" height="21"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">residuals</tspan></tspan></text></g></g></g></g><g class="nodes"><g class="node default env" id="flowchart-ENV1-0" transform="translate(95.8125, 54.375)"><rect class="basic label-container" style="fill:#B5E6A2 !important;stroke:#2E7D32 !important" x="-72.359375" y="-26.25" width="144.71875" height="52.5"></rect><g class="label" style="color:#191919 !important" transform="translate(-42.359375, -11.25)"><rect></rect><foreignobject width="84.71875" height="22.5">
+<g><marker id="mermaid-1796677133587_flowchart-v2-pointEnd" class="marker flowchart-v2" viewbox="0 0 10 10" refx="5" refy="5" markerunits="userSpaceOnUse" markerwidth="8" markerheight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1796677133587_flowchart-v2-pointStart" class="marker flowchart-v2" viewbox="0 0 10 10" refx="4.5" refy="5" markerunits="userSpaceOnUse" markerwidth="8" markerheight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1796677133587_flowchart-v2-circleEnd" class="marker flowchart-v2" viewbox="0 0 10 10" refx="11" refy="5" markerunits="userSpaceOnUse" markerwidth="11" markerheight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1796677133587_flowchart-v2-circleStart" class="marker flowchart-v2" viewbox="0 0 10 10" refx="-1" refy="5" markerunits="userSpaceOnUse" markerwidth="11" markerheight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1796677133587_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewbox="0 0 11 11" refx="12" refy="5.2" markerunits="userSpaceOnUse" markerwidth="11" markerheight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1796677133587_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewbox="0 0 11 11" refx="-1" refy="5.2" markerunits="userSpaceOnUse" markerwidth="11" markerheight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M168.172,54.375L183.076,54.375C197.979,54.375,227.786,54.375,254.373,57.443C280.96,60.511,304.327,66.646,316.01,69.714L327.694,72.782" id="L_ENV1_IND_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_ENV1_IND_0" data-points="W3sieCI6MTY4LjE3MTg3NSwieSI6NTQuMzc1fSx7IngiOjI1Ny41OTM3NSwieSI6NTQuMzc1fSx7IngiOjMzMS41NjI1LCJ5Ijo3My43OTc3MTg0MzU0OTg2Mn1d" marker-end="url(#mermaid-1796677133587_flowchart-v2-pointEnd)"></path><path d="M183.625,156.875L195.953,156.875C208.281,156.875,232.938,156.875,258.466,150.438C283.994,144.001,310.394,131.127,323.594,124.69L336.794,118.253" id="L_ROW1_IND_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_ROW1_IND_0" data-points="W3sieCI6MTgzLjYyNSwieSI6MTU2Ljg3NX0seyJ4IjoyNTcuNTkzNzUsInkiOjE1Ni44NzV9LHsieCI6MzQwLjM4OTAxMjY2NDE2NTEsInkiOjExNi41fV0=" marker-end="url(#mermaid-1796677133587_flowchart-v2-pointEnd)"></path><path d="M431.021,116.5L448.838,129.208C466.654,141.917,502.288,167.333,536.296,180.042C570.305,192.75,602.688,192.75,618.879,192.75L635.07,192.75" id="L_IND_HH_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_IND_HH_0" data-points="W3sieCI6NDMxLjAyMDc2OTgxNzA3MzIsInkiOjExNi41fSx7IngiOjUzNy45MjE4NzUsInkiOjE5Mi43NX0seyJ4Ijo2MzkuMDcwMzEyNSwieSI6MTkyLjc1fV0=" marker-end="url(#mermaid-1796677133587_flowchart-v2-pointEnd)"></path><path d="M456.875,90.25L470.383,90.25C483.891,90.25,510.906,90.25,537.255,90.25C563.604,90.25,589.286,90.25,602.128,90.25L614.969,90.25" id="L_IND_ROW2_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_IND_ROW2_0" data-points="W3sieCI6NDU2Ljg3NSwieSI6OTAuMjV9LHsieCI6NTM3LjkyMTg3NSwieSI6OTAuMjV9LHsieCI6NjE4Ljk2ODc1LCJ5Ijo5MC4yNX1d" marker-end="url(#mermaid-1796677133587_flowchart-v2-pointEnd)"></path><path d="M446.793,64L461.981,56.417C477.169,48.833,507.546,33.667,550.877,26.083C594.208,18.5,650.495,18.5,702.715,18.5C754.935,18.5,803.089,18.5,841.636,28.273C880.184,38.045,909.125,57.591,923.596,67.364L938.066,77.136" id="L_IND_ENV2_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_IND_ENV2_0" data-points="W3sieCI6NDQ2Ljc5MzA2NDAyNDM5MDIsInkiOjY0fSx7IngiOjUzNy45MjE4NzUsInkiOjE4LjV9LHsieCI6NzA2Ljc4MTI1LCJ5IjoxOC41fSx7IngiOjg1MS4yNDIxODc1LCJ5IjoxOC41fSx7IngiOjk0MS4zODEwNzUxNDM0NzIsInkiOjc5LjM3NX1d" marker-end="url(#mermaid-1796677133587_flowchart-v2-pointEnd)"></path><path d="M774.492,192.75L787.284,192.75C800.076,192.75,825.659,192.75,852.921,182.977C880.184,173.205,909.125,153.659,923.596,143.886L938.066,134.114" id="L_HH_ENV2_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_HH_ENV2_0" data-points="W3sieCI6Nzc0LjQ5MjE4NzUsInkiOjE5Mi43NX0seyJ4Ijo4NTEuMjQyMTg3NSwieSI6MTkyLjc1fSx7IngiOjk0MS4zODEwNzUxNDM0NzIsInkiOjEzMS44NzV9XQ==" marker-end="url(#mermaid-1796677133587_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel" transform="translate(257.59375, 54.375)"><g class="label" data-id="L_ENV1_IND_0" transform="translate(-48.96875, -10.5)"><g><rect class="background" style="" x="-2" y="-1" width="97.9375" height="21"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">natural</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> inputs</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(257.59375, 156.875)"><g class="label" data-id="L_ROW1_IND_0" transform="translate(-27.4921875, -10.5)"><g><rect class="background" style="" x="-2" y="-1" width="54.984375" height="21"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">imports</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(537.921875, 192.75)"><g class="label" data-id="L_IND_HH_0" transform="translate(-56.046875, -10.5)"><g><rect class="background" style="" x="-2" y="-1" width="112.09375" height="21"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">energy</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> products</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(537.921875, 90.25)"><g class="label" data-id="L_IND_ROW2_0" transform="translate(-26.9765625, -10.5)"><g><rect class="background" style="" x="-2" y="-1" width="53.953125" height="21"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">exports</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(706.78125, 18.5)"><g class="label" data-id="L_IND_ENV2_0" transform="translate(-31.6484375, -10.5)"><g><rect class="background" style="" x="-2" y="-1" width="63.296875" height="21"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">residuals</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(851.2421875, 192.75)"><g class="label" data-id="L_HH_ENV2_0" transform="translate(-31.6484375, -10.5)"><g><rect class="background" style="" x="-2" y="-1" width="63.296875" height="21"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">residuals</tspan></tspan></text></g></g></g></g><g class="nodes"><g class="node default env" id="flowchart-ENV1-0" transform="translate(95.8125, 54.375)"><rect class="basic label-container" style="fill:#B5E6A2 !important;stroke:#2E7D32 !important" x="-72.359375" y="-26.25" width="144.71875" height="52.5"></rect><g class="label" style="color:#191919 !important" transform="translate(-42.359375, -11.25)"><rect></rect><foreignobject width="84.71875" height="22.5">
 <div style="color: rgb(25, 25, 25) !important; display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" data-xmlns="http://www.w3.org/1999/xhtml">
 <span style="color:#191919 !important" class="nodeLabel">
 <p>
@@ -350,10 +360,10 @@ Environment
 </div>
 </div>
 </div>
-<p>Energy enters from the environment (green) and from abroad (grey). Industries (blue) transform it and pass it on to other industries and to households (purple). In the end, all of it returns to the environment as residuals.</p>
+<p>Energy enters from the environment (green) and from abroad (grey). Industries (blue) transform it and pass it to other industries and to households (purple). In the end all of it returns to the environment as residuals. To record these arrows, the accounts use a table.</p>
 </section>
-<section id="the-physical-supply-and-use-table" class="slide level2 concept">
-<h2>The physical supply and use table</h2>
+<section id="every-arrow-becomes-a-cell" class="slide level2 concept">
+<h2>Every arrow becomes a cell</h2>
 <table class="psut">
 <tbody><tr>
 <th>
@@ -402,7 +412,7 @@ Oil, gas, sun, wind, wood
 Energy products
 </td>
 <td class="ep">
-Output
+Production
 </td>
 <td>
 </td>
@@ -486,7 +496,7 @@ Intermediate consumption
 Final consumption
 </td>
 <td class="ep">
-Stock changes
+Changes in stocks
 </td>
 <td class="ep">
 Exports
@@ -512,28 +522,28 @@ Heat, losses, flaring
 </td>
 </tr>
 </tbody></table>
-<p>For every row, <strong>supply equals use</strong> <span class="citation" data-cites="seeaenergy2019 eurostat2014pefa">(<a href="#/references" role="doc-biblioref" onclick="">Eurostat, 2014</a>; <a href="#/references" role="doc-biblioref" onclick="">United Nations, 2019</a>)</span>.</p>
+<p>The columns are the units of the national accounts; the rows are the three kinds of flows. This is the <strong>physical supply and use table</strong> <span class="citation" data-cites="seeaenergy2019 eurostat2014pefa">(<a href="#/references" role="doc-biblioref" onclick="">Eurostat, 2014</a>; <a href="#/references" role="doc-biblioref" onclick="">United Nations, 2019</a>)</span>.</p>
 </section>
-<section id="reading-the-table" class="slide level2 concept">
-<h2>Reading the table</h2>
+<section id="how-to-read-the-table" class="slide level2 concept">
+<h2>How to read the table</h2>
 <ul>
-<li><strong>Green</strong>: the environment supplies natural inputs, and the industry that extracts them receives them.</li>
-<li><strong>Blue</strong>: energy products are produced or imported, then consumed, stored or exported, as in the supply and use tables in dinars.</li>
-<li><strong>Orange</strong>: every use of energy returns to the environment as a residual, or stays in products such as bitumen.</li>
-<li>A grey cell is a flow that the framework rules out. Each coloured cell is a number that the workbook finds in the sources.</li>
+<li>Read each coloured cell as a sentence. <strong>Green</strong>: the environment supplies natural inputs, and the industry that extracts them uses them.</li>
+<li><strong>Blue</strong>: industries and imports supply energy products; industries, households, stocks and exports use them. These are the same columns as in the supply and use table in dinars.</li>
+<li><strong>Orange</strong>: every use of energy comes back as a residual, which the environment receives.</li>
+<li>For each row, <strong>supply equals use</strong>. Every orange cell follows from one simple law of physics.</li>
 </ul>
 </section>
-<section id="energy-is-conserved" class="slide level2 concept">
-<h2>Energy is conserved</h2>
+<section id="why-residuals-energy-is-conserved" class="slide level2 concept">
+<h2>Why residuals: energy is conserved</h2>
 <ul>
-<li>Energy is neither created nor destroyed; it changes form <span class="citation" data-cites="seeaenergy2019">(<a href="#/references" role="doc-biblioref" onclick="">United Nations, 2019</a>)</span>.</li>
-<li>A power plant burns gas. Part of the energy becomes <strong>electricity</strong>, a product; the rest is lost as <strong>heat</strong>, a residual.</li>
-<li>A household uses that electricity, and its energy also ends as <strong>residual heat</strong>.</li>
-<li>Every use of energy therefore has a matching residual. This is why the totals of the tables are larger than the energy actually consumed.</li>
+<li>Energy is neither created nor destroyed; it only changes form <span class="citation" data-cites="seeaenergy2019">(<a href="#/references" role="doc-biblioref" onclick="">United Nations, 2019</a>)</span>.</li>
+<li>A power plant burns gas. Part of the energy becomes <strong>electricity</strong>, a product. The rest escapes as <strong>heat</strong>, a residual.</li>
+<li>A household then uses that electricity, and its energy also ends as <strong>heat</strong>.</li>
+<li>So every use of energy has a matching residual. That is why the accounts record residuals, and why their totals are larger than the energy actually consumed.</li>
 </ul>
 </section>
-<section id="territory-and-residence" class="slide level2 concept">
-<h2>Territory and residence</h2>
+<section id="who-counts-territory-and-residence" class="slide level2 concept">
+<h2>Who counts: territory and residence</h2>
 <table class="residence">
 <tbody><tr>
 <th>
@@ -550,10 +560,10 @@ Abroad
 Resident unit
 </th>
 <td class="both">
-<b>Balance and accounts</b>A Tunisian truck refuelling in Sfax
+<b>Balance and accounts</b>A Tunisian truck filling up in Sfax
 </td>
 <td class="accounts">
-<b>Accounts only</b>A Tunisian airline refuelling in Paris
+<b>Accounts only</b>A Tunisian airline filling up in Paris
 </td>
 </tr>
 <tr>
@@ -561,26 +571,26 @@ Resident unit
 Non-resident unit
 </th>
 <td class="territory">
-<b>Balance only</b>A foreign ship refuelling in Radès
+<b>Balance only</b>A foreign ship filling up in Radès
 </td>
 <td class="none">
-<b>Neither</b>A foreign airline refuelling in Lyon
+<b>Neither</b>A foreign airline filling up in Lyon
 </td>
 </tr>
 </tbody></table>
 <ul>
-<li>The energy balance follows the <strong>territory</strong>; the accounts follow <strong>residence</strong>, as the national accounts do <span class="citation" data-cites="eurostat2014pefa">(<a href="#/references" role="doc-biblioref" onclick="">Eurostat, 2014</a>)</span>.</li>
-<li>In the workbook, fuel sold for international transport (bunkers) goes to the transport industry (49). This assumes that resident carriers buy it.</li>
+<li>The table has one more rule. Because the accounts speak the language of the national accounts, they follow <strong>residence</strong>, while the balance follows the <strong>territory</strong> <span class="citation" data-cites="eurostat2014pefa">(<a href="#/references" role="doc-biblioref" onclick="">Eurostat, 2014</a>)</span>.</li>
+<li>The workbook keeps this simple. It assigns fuel sold to international transport (bunkers) to transport (49), on the assumption that resident carriers buy it.</li>
 </ul>
 </section>
-<section id="the-accounts-of-2022-in-one-picture" class="slide level2">
-<h2>The accounts of 2022 in one picture</h2>
-<div id="bb20f218" class="cell" data-execution_count="3">
+<section id="where-we-are-heading" class="slide level2">
+<h2>Where we are heading</h2>
+<div id="8c2755a9" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div style="height:460px; width:100%;">            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
-        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="e22a758f-e12c-43f4-bdd4-fb8e7c9f09af" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("e22a758f-e12c-43f4-bdd4-fb8e7c9f09af")) {                    Plotly.newPlot(                        "e22a758f-e12c-43f4-bdd4-fb8e7c9f09af",                        [{"arrangement":"snap","link":{"color":["rgba(242,166,0,0.45)","rgba(37,125,224,0.45)","rgba(244,114,48,0.45)","rgba(0,138,23,0.45)","rgba(242,166,0,0.45)","rgba(236,70,71,0.45)","rgba(37,125,224,0.45)","rgba(244,114,48,0.45)","rgba(0,138,23,0.45)","rgba(0,138,23,0.45)","rgba(0,138,23,0.45)","rgba(0,138,23,0.45)","rgba(0,138,23,0.45)","rgba(242,166,0,0.45)","rgba(242,166,0,0.45)","rgba(242,166,0,0.45)","rgba(242,166,0,0.45)","rgba(242,166,0,0.45)","rgba(242,166,0,0.45)","rgba(242,166,0,0.45)","rgba(242,166,0,0.45)","rgba(242,166,0,0.45)","rgba(242,166,0,0.45)","rgba(242,166,0,0.45)","rgba(236,70,71,0.45)","rgba(236,70,71,0.45)","rgba(236,70,71,0.45)","rgba(236,70,71,0.45)","rgba(236,70,71,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(244,114,48,0.45)","rgba(244,114,48,0.45)","rgba(244,114,48,0.45)","rgba(244,114,48,0.45)","rgba(244,114,48,0.45)","rgba(244,114,48,0.45)","rgba(244,114,48,0.45)","rgba(244,114,48,0.45)","rgba(244,114,48,0.45)","rgba(244,114,48,0.45)","rgba(244,114,48,0.45)"],"hovertemplate":"%{source.label} \u2192 %{target.label}: %{value:,.1f} PJ\u003cextra\u003e\u003c\u002fextra\u003e","source":[1,1,1,0,0,0,0,0,5,5,5,5,5,4,4,4,4,4,4,4,4,4,4,4,6,6,6,6,6,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3],"target":[4,2,3,5,4,6,2,3,11,13,8,16,7,9,10,11,12,13,17,15,8,16,18,7,11,13,8,16,7,9,10,11,13,15,8,16,18,7,9,10,11,13,17,14,15,8,16,18,7],"value":[9.797112000000002,142.85361600000002,186.98248800000002,54.26092800000001,79.4947716,5.8615200000000005,88.425216,137.84201640000003,0.586152,0.13231203670748803,35.37846,0.579443963292512,17.584560000000003,5.37082704,1.1304360000000002,20.054772,19.594224,3.3000178567044074,0.544284,0.20934000000000003,21.980700000000002,14.452014143295594,0.293076,2.3613552,0.004186800000000001,0.024905795144938927,2.595816,0.10907180485506109,3.1401000000000003,1.5072480000000001,7.326899999999999,35.336592,1.556612196558683,13.774572000000001,11.513700000000002,6.816987803441318,1.297908,152.19018000000003,18.79444679202985,5.680079687893349,46.802178403716134,0.9669394774459278,80.972712,13.599138519731614,37.392238466077636,60.967367765293645,14.306359287811855,0.9210960000000001,63.3839652]},"node":{"color":["#204B92","#8c8c8c","#257de0","#f47230","#f2a600","#008a17","#ec4647","#8c8c8c","#5c5c5c","#008a17","#f47230","#257de0","#f2a600","#00b894","#ee7fac","#6a4ce2","#ec4647","#8c8c8c","#8c8c8c"],"label":["Domestic production","Imports","Natural gas","Oil","Electricity","Biofuels","Heat","Transformation into other energy products","Households","Agriculture, forestry and fishing","Mining and quarrying","Manufacturing","Electricity, gas, steam and air conditioning supply","Water supply, sewerage, waste management and remediation","Construction","Transportation and storage","Other services","Exports and bunkers","Statistical difference"],"line":{"width":0},"pad":14,"thickness":14},"type":"sankey"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"margin":{"b":0,"l":0,"r":0,"t":30}}},"margin":{"l":10,"r":10,"t":10,"b":10},"font":{"family":"DejaVu Sans, Noto Naskh Arabic, sans-serif","size":11,"color":"#191919"},"height":460,"autosize":true},                        {"responsive": true}                    ).then(function(){
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="b4eb04fe-0527-45cf-828a-3a62fc12fe08" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("b4eb04fe-0527-45cf-828a-3a62fc12fe08")) {                    Plotly.newPlot(                        "b4eb04fe-0527-45cf-828a-3a62fc12fe08",                        [{"arrangement":"snap","link":{"color":["rgba(242,166,0,0.45)","rgba(37,125,224,0.45)","rgba(244,114,48,0.45)","rgba(0,138,23,0.45)","rgba(242,166,0,0.45)","rgba(236,70,71,0.45)","rgba(37,125,224,0.45)","rgba(244,114,48,0.45)","rgba(0,138,23,0.45)","rgba(0,138,23,0.45)","rgba(0,138,23,0.45)","rgba(0,138,23,0.45)","rgba(0,138,23,0.45)","rgba(242,166,0,0.45)","rgba(242,166,0,0.45)","rgba(242,166,0,0.45)","rgba(242,166,0,0.45)","rgba(242,166,0,0.45)","rgba(242,166,0,0.45)","rgba(242,166,0,0.45)","rgba(242,166,0,0.45)","rgba(242,166,0,0.45)","rgba(242,166,0,0.45)","rgba(242,166,0,0.45)","rgba(236,70,71,0.45)","rgba(236,70,71,0.45)","rgba(236,70,71,0.45)","rgba(236,70,71,0.45)","rgba(236,70,71,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(37,125,224,0.45)","rgba(244,114,48,0.45)","rgba(244,114,48,0.45)","rgba(244,114,48,0.45)","rgba(244,114,48,0.45)","rgba(244,114,48,0.45)","rgba(244,114,48,0.45)","rgba(244,114,48,0.45)","rgba(244,114,48,0.45)","rgba(244,114,48,0.45)","rgba(244,114,48,0.45)","rgba(244,114,48,0.45)"],"hovertemplate":"%{source.label} \u2192 %{target.label}: %{value:,.1f} PJ\u003cextra\u003e\u003c\u002fextra\u003e","source":[1,1,1,0,0,0,0,0,5,5,5,5,5,4,4,4,4,4,4,4,4,4,4,4,6,6,6,6,6,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3],"target":[4,2,3,5,4,6,2,3,11,13,8,16,7,9,10,11,12,13,17,15,8,16,18,7,11,13,8,16,7,9,10,11,13,15,8,16,18,7,9,10,11,13,17,14,15,8,16,18,7],"value":[9.797112000000002,142.85361600000002,186.98248800000002,54.26092800000001,79.4947716,5.8615200000000005,88.425216,137.84201640000003,0.586152,0.13231203670748803,35.37846,0.579443963292512,17.584560000000003,5.37082704,1.1304360000000002,20.054772,19.594224,3.3000178567044074,0.544284,0.20934000000000003,21.980700000000002,14.452014143295594,0.293076,2.3613552,0.004186800000000001,0.024905795144938927,2.595816,0.10907180485506109,3.1401000000000003,1.5072480000000001,7.326899999999999,35.336592,1.556612196558683,13.774572000000001,11.513700000000002,6.816987803441318,1.297908,152.19018000000003,18.79444679202985,5.680079687893349,46.802178403716134,0.9669394774459278,80.972712,13.599138519731614,37.392238466077636,60.967367765293645,14.306359287811855,0.9210960000000001,63.3839652]},"node":{"color":["#204B92","#8c8c8c","#257de0","#f47230","#f2a600","#008a17","#ec4647","#8c8c8c","#5c5c5c","#008a17","#f47230","#257de0","#f2a600","#00b894","#ee7fac","#6a4ce2","#ec4647","#8c8c8c","#8c8c8c"],"label":["Domestic production","Imports","Natural gas","Oil","Electricity","Biofuels","Heat","Transformation into other energy products","Households","Agriculture, forestry and fishing","Mining and quarrying","Manufacturing","Electricity, gas, steam and air conditioning supply","Water supply, sewerage, waste management and remediation","Construction","Transportation and storage","Other services","Exports and bunkers","Statistical difference"],"line":{"width":0},"pad":14,"thickness":14},"type":"sankey"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"margin":{"b":0,"l":0,"r":0,"t":30}}},"margin":{"l":10,"r":10,"t":10,"b":10},"font":{"family":"DejaVu Sans, Noto Naskh Arabic, sans-serif","size":11,"color":"#191919"},"height":460,"autosize":true},                        {"responsive": true}                    ).then(function(){
                             
-var gd = document.getElementById('e22a758f-e12c-43f4-bdd4-fb8e7c9f09af');
+var gd = document.getElementById('b4eb04fe-0527-45cf-828a-3a62fc12fe08');
 var x = new MutationObserver(function (mutations, observer) {{
         var display = window.getComputedStyle(gd).display;
         if (!display || display === 'none') {{
@@ -605,15 +615,16 @@ if (outputEl) {{
                         })                };            </script>        </div>
 </div>
 </div>
-<p>Read from left to right: natural inputs and imports enter, transformation turns them into products, users take them, and residuals leave. The workbook builds every flow of this picture.</p>
+<p>This picture is the result for 2022. Natural inputs and imports enter on the left, transformation turns them into products, users take them, and residuals leave. The workbook builds every flow of this picture from the balance.</p>
 </section></section>
 <section>
 <section id="from-the-balance-to-the-accounts" class="title-slide slide level1 theme-section center">
 <h1>From the balance to the accounts</h1>
-<p>Why each step is needed</p>
+<p>What has to change, and in which order</p>
 </section>
-<section id="same-energy-two-tables" class="slide level2 concept">
-<h2>Same energy, two tables</h2>
+<section id="the-same-energy-two-tables" class="slide level2 concept">
+<h2>The same energy, two tables</h2>
+<p>Now we can compare what we have, the balance, with what we want, the accounts.</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 18%">
@@ -641,7 +652,7 @@ if (outputEl) {{
 <tr class="odd">
 <td style="text-align: left;"><strong>Users</strong></td>
 <td style="text-align: left;">Technical sectors: road transport, industry, residential</td>
-<td style="text-align: left;">Industries of the national accounts and households</td>
+<td style="text-align: left;">Industries of the national accounts, and households</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Layout</strong></td>
@@ -650,19 +661,20 @@ if (outputEl) {{
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>Residuals</strong></td>
-<td style="text-align: left;">Not shown</td>
-<td style="text-align: left;">Shown, so that energy is conserved</td>
+<td style="text-align: left;">Absent</td>
+<td style="text-align: left;">Present, so that energy is conserved</td>
 </tr>
 </tbody>
 </table>
-<p>Each difference in this table is one step of the workbook.</p>
+<p>Each row of this table is a gap between the two. The workbook closes the gaps one at a time.</p>
 </section>
 <section id="six-questions-six-steps" class="slide level2 concept">
 <h2>Six questions, six steps</h2>
+<p>Each gap raises a question, and each question is answered by one step.</p>
 <table class="caption-top">
 <colgroup>
-<col style="width: 38%">
-<col style="width: 47%">
+<col style="width: 36%">
+<col style="width: 49%">
 <col style="width: 15%">
 </colgroup>
 <thead>
@@ -674,42 +686,51 @@ if (outputEl) {{
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Is the source complete and does it add up?</td>
-<td style="text-align: left;">Copy the balance and check its columns</td>
-<td style="text-align: left;">1 and 3</td>
+<td style="text-align: left;">Is the source complete, in the right unit, and does it add up?</td>
+<td style="text-align: left;">1. Copy the balance, convert it to terajoules and check its columns</td>
+<td style="text-align: left;">1, 2 and 3</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">In which unit?</td>
-<td style="text-align: left;">Convert thousand tonnes of oil equivalent to terajoules</td>
-<td style="text-align: left;">2</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Which product of the accounts?</td>
-<td style="text-align: left;">Match each column of the balance with a product</td>
+<td style="text-align: left;">Which product of the accounts is each column?</td>
+<td style="text-align: left;">2. Match each column of the balance to a product</td>
 <td style="text-align: left;">4 and 5</td>
 </tr>
-<tr class="even">
-<td style="text-align: left;">Which industry?</td>
-<td style="text-align: left;">Match each line of the balance with an industry</td>
+<tr class="odd">
+<td style="text-align: left;">Which industry is each line?</td>
+<td style="text-align: left;">3. Match each line of the balance to an industry</td>
 <td style="text-align: left;">6</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">What if a line covers several industries?</td>
-<td style="text-align: left;">Split it with shares from the supply and use tables</td>
+<td style="text-align: left;">4. Split it with shares from the supply and use table in dinars</td>
 <td style="text-align: left;">7, 8 and 9</td>
 </tr>
-<tr class="even">
-<td style="text-align: left;">Who supplies, who uses, where does energy go?</td>
-<td style="text-align: left;">Fill the supply table, the use table and the residuals</td>
+<tr class="odd">
+<td style="text-align: left;">Who provides, who uses, where does energy go?</td>
+<td style="text-align: left;">5. Fill the supply table, the use table and the residuals</td>
 <td style="text-align: left;">10, 11 and 12</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Does everything add up?</td>
-<td style="text-align: left;">Compare supply with use for every product</td>
+<td style="text-align: left;">6. Compare supply and use for each product</td>
 <td style="text-align: left;">13</td>
 </tr>
 </tbody>
 </table>
+</section>
+<section id="why-this-order" class="slide level2 concept">
+<h2>Why this order</h2>
+<div id="9e5e6cef" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display" data-execution_count="4">
+<div class="roadmap chain"><p><span class="">1 Read, convert, check</span><span class="">2 Products</span><span class="">3 Industries</span><span class="">4 Shares</span><span class="">5 Supply and use</span><span class="">6 Checks</span></p></div>
+</div>
+</div>
+<ul>
+<li>Step 1 comes first because every later step reads the balance. An error left there would travel through the whole workbook.</li>
+<li>Steps 2 and 3 translate the two edges of the balance: its columns become products, its lines become industries.</li>
+<li>Step 4 is needed only for the few lines that step 3 cannot give to a single industry.</li>
+<li>Step 5 can then place every number in its cell, and step 6 confirms that nothing was lost on the way.</li>
+</ul>
 </section></section>
 <section>
 <section id="the-workbook" class="title-slide slide level1 theme-section center">
@@ -718,8 +739,8 @@ if (outputEl) {{
 </section>
 <section id="get-the-workbook" class="slide level2">
 <h2>Get the workbook</h2>
-<div id="1bf10f17" class="cell" data-execution_count="4">
-<div class="cell-output cell-output-display" data-execution_count="4">
+<div id="b989d80f" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display" data-execution_count="5">
 <table class="downloads caption-top">
 <tbody>
 <tr class="odd">
@@ -737,8 +758,8 @@ if (outputEl) {{
 <li>The three languages hold the same numbers; only labels change. Arabic tabs read from right to left, while the tabs copied from the sources keep the layout of the files received.</li>
 </ul>
 </section>
-<section id="the-workbook-at-a-glance" class="slide level2 concept">
-<h2>The workbook at a glance</h2>
+<section id="one-tab-per-step" class="slide level2 concept">
+<h2>One tab per step</h2>
 <div class="roadmap chain">
 <p><span>1 Balance</span> <span>2 TJ</span> <span>3 Balance check</span> <span>4 Products</span> <span>5 Grouped</span> <span>6 Activities</span> <span>7 SUT 2022</span></p>
 </div>
@@ -746,14 +767,15 @@ if (outputEl) {{
 <p><span>8 Shares</span> <span>9 Split</span> <span>10 Supply</span> <span>11 Use</span> <span>12 Residuals</span> <span class="end">13 Checks</span></p>
 </div>
 <ul>
-<li>The first tab, <strong>Guide</strong>, lists every tab and the meaning of each colour.</li>
-<li>Blue tabs are files received from the country; each later tab is one step and reads only earlier tabs. The red tabs check.</li>
+<li>The workbook follows the same six steps, from left to right. Each tab reads only from the tabs before it.</li>
+<li>So, to find where a number comes from, you always look to the left.</li>
+<li>The first tab, <strong>Guide</strong>, lists every tab and the meaning of each colour. Blue tabs hold files received; red tabs hold checks.</li>
 </ul>
 </section>
 <section id="three-kinds-of-numbers" class="slide level2 concept">
 <h2>Three kinds of numbers</h2>
-<div id="035cab5c" class="cell" data-execution_count="5">
-<div class="cell-output cell-output-display" data-execution_count="5">
+<div id="78accd4a" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-display" data-execution_count="6">
 <table class="legend caption-top">
 <tbody>
 <tr class="odd">
@@ -793,14 +815,14 @@ if (outputEl) {{
 </div>
 </div>
 <div class="why">
-<p>A number is a <strong>copy</strong> of a source, a <strong>decision</strong> of the compiler (yellow), or a <strong>formula</strong> that points to an earlier tab.</p>
+<p>The colour of a cell tells you what it is: a <strong>copy</strong> of a source (blue), a <strong>decision</strong> of the compiler (yellow) or a <strong>formula</strong> that points to an earlier tab (white).</p>
 </div>
 </section>
 <section id="nothing-is-pasted" class="slide level2 decision">
 <h2>Nothing is pasted</h2>
 <ul>
 <li>Every number after the source tabs is an <strong>Excel formula</strong>. No result is typed or pasted.</li>
-<li>Changing a yellow cell changes every later tab, just as a decision travels through the accounts.</li>
+<li>This has two consequences. You can follow any number back to the balance, and a change in a yellow cell travels through every later tab.</li>
 <li>Each time the workbook is built, it is compared with the published accounts: 6 of 6 comparisons agree.</li>
 </ul>
 </section>
@@ -821,18 +843,31 @@ if (outputEl) {{
 <li>Use <strong>Formulas › Trace Precedents</strong> to draw arrows from the cells that a formula reads.</li>
 <li>Use <strong>Formulas › Show Formulas</strong> (Ctrl + `) to see every formula of a tab instead of its values.</li>
 </ol>
+<p>With these four tools we can now walk through the six steps.</p>
 </section></section>
 <section>
-<section id="start-from-the-balance" class="title-slide slide level1 theme-section center">
-<h1>Start from the balance</h1>
+<section id="step-1-read-convert-and-check-the-balance" class="title-slide slide level1 theme-section center">
+<h1>Step 1: read, convert and check the balance</h1>
 <p>Tabs 1 Balance, 2 TJ and 3 Balance check</p>
+</section>
+<section id="start-from-the-official-numbers" class="slide level2 concept">
+<h2>Start from the official numbers</h2>
+<div id="8e911b8c" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display" data-execution_count="7">
+<div class="roadmap chain"><p><span class="now">1 Read, convert, check</span><span class="">2 Products</span><span class="">3 Industries</span><span class="">4 Shares</span><span class="">5 Supply and use</span><span class="">6 Checks</span></p></div>
+</div>
+</div>
+<ul>
+<li>Every number of the accounts must be traceable to the published balance. So the first tab holds the balance <strong>exactly as received</strong>.</li>
+<li>We never edit this copy. Any change happens in a later tab, through a formula that anyone can read.</li>
+</ul>
 </section>
 <section id="tab-1-the-balance-as-received" class="slide level2 example">
 <h2>Tab 1: the balance as received</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
-<div id="065964c7" class="cell" data-execution_count="6">
-<div class="cell-output cell-output-display" data-execution_count="6">
+<div id="d7405efe" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display" data-execution_count="8">
 <div class="excel"><div class="tabname">1 Balance</div><div class="fx"><b>L47</b>fx&nbsp;&nbsp;1580</div>
 <table class="caption-top">
 <tbody>
@@ -873,27 +908,28 @@ if (outputEl) {{
 </div>
 </div><div class="column" style="width:55%;">
 <ol type="1">
-<li>Open tab 1. It is the national energy balance of 2022, copied cell by cell with nothing changed.</li>
+<li>Open tab 1. It is the national energy balance of 2022, copied cell by cell without any change.</li>
 <li>Find row 47. It is road transport, written “Routes” in column A.</li>
-<li>Click cell L47, in the gasoil column. It holds 1,580 thousand tonnes of oil equivalent.</li>
-<li>Look at the formula bar. It shows a plain number and no formula, because this cell is a source.</li>
+<li>Click cell L47, in the column of diesel. It holds 1,580 thousand tonnes of oil equivalent, the number of our opening question.</li>
+<li>Look at the formula bar. It shows a plain number with no formula, because this cell is a source.</li>
 </ol>
 </div></div>
 </section>
-<section id="why-terajoules" class="slide level2 concept">
-<h2>Why terajoules?</h2>
+<section id="the-first-gap-the-unit" class="slide level2 concept">
+<h2>The first gap: the unit</h2>
 <ul>
-<li>The SEEA measures energy in <strong>joules</strong>, so that energy from all sources adds up and compares across countries <span class="citation" data-cites="seea2014">(<a href="#/references" role="doc-biblioref" onclick="">United Nations et al., 2014</a>)</span>.</li>
-<li>One tonne of oil equivalent is 41.868 gigajoules. One thousand tonnes are therefore 41.868 terajoules (TJ).</li>
-<li>The factor is a <strong>decision</strong>. It sits in one yellow cell, and every other cell reads it from there.</li>
+<li>The balance counts energy in tonnes of oil equivalent, a unit based on one fuel.</li>
+<li>The SEEA counts energy in <strong>joules</strong>, so that energy from every source adds up and compares across countries <span class="citation" data-cites="seea2014">(<a href="#/references" role="doc-biblioref" onclick="">United Nations et al., 2014</a>)</span>.</li>
+<li>One tonne of oil equivalent is 41.868 gigajoules, so one thousand tonnes are 41.868 terajoules (TJ).</li>
+<li>So tab 2 multiplies every cell of tab 1 by this factor. The factor is a <strong>decision</strong>, so it sits in one yellow cell, and every formula reads it from there.</li>
 </ul>
 </section>
 <section id="tab-2-the-same-grid-in-terajoules" class="slide level2 example">
 <h2>Tab 2: the same grid in terajoules</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
-<div id="4293db9c" class="cell" data-execution_count="7">
-<div class="cell-output cell-output-display" data-execution_count="7">
+<div id="cfa43465" class="cell" data-execution_count="9">
+<div class="cell-output cell-output-display" data-execution_count="9">
 <div class="excel"><div class="tabname">2 TJ</div><div class="fx"><b>L47</b>fx&nbsp;&nbsp;='1 Balance'!L47*$Z$4</div>
 <table class="caption-top">
 <tbody>
@@ -937,7 +973,7 @@ if (outputEl) {{
 <li>Go to tab 2 and click the same cell, L47.</li>
 <li>Read the formula bar. The formula takes cell L47 of tab 1 and multiplies it by cell Z4.</li>
 <li>Scroll right to column Z. Cell Z4 is yellow and holds the factor, 41.868.</li>
-<li>Compare with tab 1. The layout is identical; only the unit has changed. The dollar signs in $Z$4 keep the formula pointing at Z4 when it is copied to other cells.</li>
+<li>Notice the dollar signs in $Z$4. They keep the reference fixed on Z4 when the formula is copied to every other cell, so the whole grid uses the same factor.</li>
 </ol>
 </div></div>
 </section>
@@ -945,29 +981,29 @@ if (outputEl) {{
 <h2>Try it: change a decision</h2>
 <ol type="1">
 <li>In tab 2, type 1 in the yellow cell Z4 and press Enter.</li>
-<li>Look at tabs 10 and 11. Every table is now in thousand tonnes of oil equivalent instead of terajoules.</li>
-<li>Open tab 13. The checks still say <strong>OK</strong>, because the conversion does not change whether the accounts balance.</li>
+<li>Look at tabs 10 and 11. All tables are now in thousand tonnes of oil equivalent instead of terajoules.</li>
+<li>Open tab 13. The checks still say <strong>OK</strong>, because converting units does not change the balance of the accounts.</li>
 <li>Press <strong>Ctrl + Z</strong> to put back 41.868.</li>
 </ol>
 <div class="why">
-<p>A decision sits in one cell, and every later step reads it from there. This keeps each decision visible and easy to change.</p>
+<p>A decision sits in one cell, and every later step reads it from there. This is how the workbook keeps each decision visible and easy to change.</p>
 </div>
 </section>
-<section id="does-the-balance-add-up" class="slide level2 concept">
-<h2>Does the balance add up?</h2>
+<section id="before-building-on-it-does-the-balance-add-up" class="slide level2 concept">
+<h2>Before building on it: does the balance add up?</h2>
 <ul>
-<li>In each column of the balance, supply (production, imports) equals uses (exports, transformation, consumption), up to rounding.</li>
-<li>The balance shows all flows as positive numbers. Its reader knows which lines are supply and which are uses.</li>
-<li>The workbook makes this knowledge explicit: it repeats every cell with a <strong>sign</strong>, +1 for supply and −1 for uses. Each column then adds up to zero.</li>
-<li>Totals of the balance are left out (grey), since they would count each flow twice.</li>
+<li>In each column of the balance, supply (production, imports) equals use (exports, transformation, consumption), up to rounding.</li>
+<li>The balance, however, writes every flow as a positive number. A reader knows which rows are supply and which are use; Excel does not.</li>
+<li>So tab 3 makes this knowledge explicit. It repeats each cell with a <strong>sign</strong>: +1 for supply and −1 for use. With the signs, every column must sum to zero.</li>
+<li>If a column does not, the source has an error, and it would travel through every later step. That is why we check here, before going on.</li>
 </ul>
 </section>
-<section id="tab-3-signs-and-the-column-sum" class="slide level2 example">
-<h2>Tab 3: signs and the column sum</h2>
+<section id="tab-3-signs-and-column-sums" class="slide level2 example">
+<h2>Tab 3: signs and column sums</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
-<div id="6314fba3" class="cell" data-execution_count="8">
-<div class="cell-output cell-output-display" data-execution_count="8">
+<div id="71ed01b3" class="cell" data-execution_count="10">
+<div class="cell-output cell-output-display" data-execution_count="10">
 <div class="excel"><div class="tabname">3 Balance check</div><div class="fx"><b>L58</b>fx&nbsp;&nbsp;=IF(ABS(L57)&lt;=2.5,"OK","Check")</div>
 <table class="caption-top">
 <tbody>
@@ -1002,32 +1038,40 @@ if (outputEl) {{
 </div>
 </div><div class="column" style="width:55%;">
 <ol type="1">
-<li>Go to tab 3 and scroll right to column Y. It holds the sign of each line, in yellow. Exports, in row 11, have -1.</li>
-<li>Click any number in the grid. Its formula multiplies the cell of tab 2 by the sign in column Y.</li>
-<li>Look at row 56: it adds up each column. Row 57 converts the sum back to thousand tonnes of oil equivalent.</li>
+<li>Go to tab 3 and scroll to column Y. It holds the sign of each row, in yellow. Exports, row 11, have -1.</li>
+<li>Click any number of the grid. Its formula multiplies the cell of tab 2 by the sign in column Y.</li>
+<li>Look at row 56. It sums each column, and row 57 converts the sum back to ktoe.</li>
 <li>Row 58 says <strong>OK</strong> when the sum is within 2.5 ktoe of zero. All 23 columns say OK.</li>
 </ol>
 </div></div>
+<div class="why">
+<p>The balance is now complete, in terajoules, and consistent. Its two edges still speak the language of energy: the columns first.</p>
+</div>
 </section></section>
 <section>
-<section id="two-correspondences" class="title-slide slide level1 theme-section center">
-<h1>Two correspondences</h1>
-<p>Tabs 4 Products, 5 Grouped and 6 Activities</p>
+<section id="step-2-from-columns-to-products" class="title-slide slide level1 theme-section center">
+<h1>Step 2: from columns to products</h1>
+<p>Tabs 4 Products and 5 Grouped</p>
 </section>
-<section id="why-group-the-products" class="slide level2 concept">
-<h2>Why group the products?</h2>
+<section id="why-the-columns-must-be-grouped" class="slide level2 concept">
+<h2>Why the columns must be grouped</h2>
+<div id="259ee441" class="cell" data-execution_count="11">
+<div class="cell-output cell-output-display" data-execution_count="11">
+<div class="roadmap chain"><p><span class="done">1 Read, convert, check</span><span class="now">2 Products</span><span class="">3 Industries</span><span class="">4 Shares</span><span class="">5 Supply and use</span><span class="">6 Checks</span></p></div>
+</div>
+</div>
 <ul>
-<li>The balance has a column for each detailed product: crude oil, LPG, gasoline, gasoil, fuel oil, natural gas, solar, wind…</li>
+<li>The balance has one column per detailed product: crude oil, LPG, gasoline, diesel, fuel oil, natural gas, solar, wind…</li>
 <li>The accounts use a few <strong>groups of products</strong> from the Standard International Energy Product Classification (SIEC): oil, natural gas, electricity, heat and biofuels <span class="citation" data-cites="ires2018">(<a href="#/references" role="doc-biblioref" onclick="">United Nations, 2018</a>)</span>.</li>
-<li>A <strong>correspondence</strong> says which group each column belongs to. It is a decision, written once and used everywhere.</li>
+<li>So, for each column, we must say which group it belongs to. That statement is a <strong>correspondence</strong>: a decision, written once in a yellow row and used everywhere.</li>
 </ul>
 </section>
 <section id="tab-4-each-column-goes-to-one-product" class="slide level2 decision">
 <h2>Tab 4: each column goes to one product</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
-<div id="5bd90843" class="cell" data-execution_count="9">
-<div class="cell-output cell-output-display" data-execution_count="9">
+<div id="9c0b2eae" class="cell" data-execution_count="12">
+<div class="cell-output cell-output-display" data-execution_count="12">
 <div class="excel"><div class="tabname">4 Products</div><div class="fx"><b>C9</b>fx&nbsp;&nbsp;Oil</div>
 <table class="caption-top">
 <tbody>
@@ -1074,19 +1118,28 @@ if (outputEl) {{
 </div>
 </div><div class="column" style="width:55%;">
 <ol type="1">
-<li>Open tab 4. Rows 6 and 7 repeat the headings of the balance; row 9 gives, in yellow, the product of the accounts for each column.</li>
-<li>Click C9. Crude oil goes to <strong>oil</strong>. Gasoil and fuel oil also go to oil; solar and wind give <strong>electricity</strong>.</li>
-<li>Notice the grey cells in the total columns. They are left out, so that nothing is counted twice.</li>
-<li>Row 10 says which natural input each production draws from, for example crude oil from the subsoil.</li>
+<li>Open tab 4. Rows 6 and 7 repeat the headings of the balance, and row 9 gives, in yellow, the product of the accounts for each column.</li>
+<li>Click C9. Crude oil goes to <strong>oil</strong>. Diesel and fuel oil also go to oil, while solar and wind give <strong>electricity</strong>.</li>
+<li>Notice the grey cells under the total columns. They are left out so that nothing is counted twice.</li>
+<li>Row 10 says which natural input each production comes from, such as crude oil from the ground.</li>
 </ol>
 </div></div>
+</section>
+<section id="from-the-correspondence-to-a-formula" class="slide level2 concept">
+<h2>From the correspondence to a formula</h2>
+<ul>
+<li>Now, for each line of the balance, we must add all the columns that belong to the same product.</li>
+<li>With many columns and five products, writing these sums by hand would be long, and a single forgotten column would go unnoticed.</li>
+<li>The Excel function <strong>SUMIF</strong> does it in one formula. It adds the cells of a row whose label, in another row, matches a condition.</li>
+<li>Here the labels are row 9 of tab 4, and the condition is the name of the product. If you change the product of a column in tab 4, every sum follows by itself.</li>
+</ul>
 </section>
 <section id="tab-5-the-columns-grouped-with-sumif" class="slide level2 example">
 <h2>Tab 5: the columns grouped with SUMIF</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
-<div id="16d6c020" class="cell" data-execution_count="10">
-<div class="cell-output cell-output-display" data-execution_count="10">
+<div id="5e200eb3" class="cell" data-execution_count="13">
+<div class="cell-output cell-output-display" data-execution_count="13">
 <div class="excel"><div class="tabname">5 Grouped</div><div class="fx"><b>C47</b>fx&nbsp;&nbsp;=SUMIF('4 Products'!$C$9:$X$9,C$6,'2 TJ'!$C47:$X47)</div>
 <table class="caption-top">
 <tbody>
@@ -1121,43 +1174,76 @@ if (outputEl) {{
 </div>
 </div><div class="column" style="width:55%;">
 <ol type="1">
-<li>Open tab 5. Its rows are the rows of the balance; its columns are the five products of the accounts.</li>
-<li>Click C47. SUMIF adds the cells of row 47 in tab 2 whose product in tab 4 is the heading of column C, oil: 100,734 TJ.</li>
-<li>Scroll right. Column H adds the five products and column I repeats the total of the balance.</li>
-<li>Column J shows the difference: -41.9 TJ, one ktoe, which comes from the rounding of the published balance.</li>
+<li>Open tab 5. Its rows are the lines of the balance; its columns are the five products of the accounts.</li>
+<li>Click C47. SUMIF adds the cells of row 47 in tab 2 whose product, in row 9 of tab 4, is the heading of column C, oil: 100,734 TJ.</li>
+<li>Scroll right. Column H adds the five products, and column I repeats the total of the balance.</li>
+<li>Column J shows the difference: -41.9 TJ, one ktoe, from rounding in the published balance. So no column was lost.</li>
 </ol>
 </div></div>
+<div class="why">
+<p>The columns now speak the language of the accounts. The lines still speak of technical sectors, which is the next gap.</p>
+</div>
+</section></section>
+<section>
+<section id="step-3-from-lines-to-industries" class="title-slide slide level1 theme-section center">
+<h1>Step 3: from lines to industries</h1>
+<p>Tab 6 Activities</p>
+</section>
+<section id="why-the-lines-must-be-matched" class="slide level2 concept">
+<h2>Why the lines must be matched</h2>
+<div id="48b8b075" class="cell" data-execution_count="14">
+<div class="cell-output cell-output-display" data-execution_count="14">
+<div class="roadmap chain"><p><span class="done">1 Read, convert, check</span><span class="done">2 Products</span><span class="now">3 Industries</span><span class="">4 Shares</span><span class="">5 Supply and use</span><span class="">6 Checks</span></p></div>
+</div>
+</div>
+<ul>
+<li>The balance groups users by <strong>technique or purpose</strong>: road transport, chemistry, residential.</li>
+<li>The national accounts group producers by <strong>main activity</strong>: the industries of ISIC <span class="citation" data-cites="seea2014">(<a href="#/references" role="doc-biblioref" onclick="">United Nations et al., 2014</a>)</span>.</li>
+<li>So, for each line, we must name the industry that receives it. This is a second correspondence, on the lines this time.</li>
+</ul>
 </section>
 <section id="tab-6-each-line-goes-to-an-industry" class="slide level2 decision">
 <h2>Tab 6: each line goes to an industry</h2>
 <ul>
-<li>The balance groups users by <strong>technology or purpose</strong>; the accounts group them by <strong>main activity</strong> <span class="citation" data-cites="seea2014">(<a href="#/references" role="doc-biblioref" onclick="">United Nations et al., 2014</a>)</span>.</li>
-<li>Open tab 6. Each line of the balance has, in yellow, the industry that receives it and, in column E, the reason.</li>
-<li>Most lines go to one industry: chemicals to industry 20, households to HH, exports to the rest of the world.</li>
-<li>Two lines are <strong>split with a key</strong>, in purple: road transport and services. The balance knows the fuel but not who uses it.</li>
-<li>Own use and losses (orange) go to the industry that produces each product.</li>
+<li>Open tab 6. Each line of the balance has, in yellow, the industry that receives it, and in column E the reason.</li>
+<li>Most lines go to one industry, because their technique belongs to one activity: chemistry to industry 20, households to HH, exports to the rest of the world.</li>
+<li>Own use and losses, in orange, go to the industry that produces each product: the losses of the grid belong to electricity (35).</li>
+<li>Two lines cannot go to one industry, and they are coloured purple: <strong>road transport and services</strong>. The balance knows their fuel but not who burns it. They need step 4.</li>
 </ul>
 </section></section>
 <section>
-<section id="shares-for-the-lines-that-cover-several-industries" class="title-slide slide level1 theme-section center">
-<h1>Shares for the lines that cover several industries</h1>
+<section id="step-4-split-the-lines-that-cover-several-industries" class="title-slide slide level1 theme-section center">
+<h1>Step 4: split the lines that cover several industries</h1>
 <p>Tabs 7 SUT 2022, 8 Shares and 9 Split</p>
 </section>
-<section id="why-a-key" class="slide level2 concept">
-<h2>Why a key?</h2>
+<section id="the-problem-of-road-transport" class="slide level2 concept">
+<h2>The problem of road transport</h2>
+<div id="170b0362" class="cell" data-execution_count="15">
+<div class="cell-output cell-output-display" data-execution_count="15">
+<div class="roadmap chain"><p><span class="done">1 Read, convert, check</span><span class="done">2 Products</span><span class="done">3 Industries</span><span class="now">4 Shares</span><span class="">5 Supply and use</span><span class="">6 Checks</span></p></div>
+</div>
+</div>
 <ul>
-<li>All the gasoil of road transport sits in one line of the balance, whoever drives the truck or the car.</li>
-<li>The supply and use tables in dinars show who <strong>buys</strong> refined petroleum products (product 19): every industry and the households.</li>
-<li>The workbook uses each buyer’s share of these purchases as its share of road fuel. For services, it uses purchases of electricity and gas (product 35).</li>
-<li>This is an assumption. It is stated in the guide of the workbook, and it can be replaced when better data exist.</li>
+<li>All diesel of road transport sits in one line of the balance, whoever drives the truck or the car.</li>
+<li>To split it, we need a <strong>key</strong>: a set of shares that says how much of the line goes to each user, with shares that add up to 100%.</li>
+<li>The balance has no such information. So we look for it in another source that knows the users: the national accounts.</li>
+</ul>
+</section>
+<section id="where-the-shares-come-from" class="slide level2 concept">
+<h2>Where the shares come from</h2>
+<ul>
+<li>The supply and use table in dinars shows who <strong>buys</strong> refined petroleum products (product 19): every industry and households.</li>
+<li>The workbook takes each buyer’s share of these purchases as its share of road fuel. For services, it takes purchases of electricity and gas (product 35).</li>
+<li>This is an assumption: it treats every dinar of fuel as the same quantity of energy. It is written in the guide of the workbook and can be replaced when better data exist.</li>
+<li>Tab 7 holds the table in dinars as received; tab 8 computes the shares; tab 9 applies them.</li>
 </ul>
 </section>
 <section id="tab-8-the-share-of-households" class="slide level2 example">
 <h2>Tab 8: the share of households</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
-<div id="88b456b6" class="cell" data-execution_count="11">
-<div class="cell-output cell-output-display" data-execution_count="11">
+<div id="7080a535" class="cell" data-execution_count="16">
+<div class="cell-output cell-output-display" data-execution_count="16">
 <div class="excel"><div class="tabname">8 Shares</div><div class="fx"><b>E30</b>fx&nbsp;&nbsp;=D30/D$31</div>
 <table class="caption-top">
 <tbody>
@@ -1193,9 +1279,9 @@ if (outputEl) {{
 </div><div class="column" style="width:55%;">
 <ol type="1">
 <li>Open tab 7. It is the supply and use table of 2022 in dinars, as received. Row 9 is product 19, refined petroleum products.</li>
-<li>Go to tab 8 and click D30. It reads household purchases from tab 7: 2,988 million dinars.</li>
+<li>Go to tab 8 and click D30. It reads the purchases of households from tab 7: 2,988 million dinars.</li>
 <li>Click E30. The share divides this purchase by the total in row 31: 34.4%.</li>
-<li>Look at the total of column E. The shares of each block add up to 100%.</li>
+<li>Look at the total of column E. The shares of each block add up to 100%, as a key must.</li>
 </ol>
 </div></div>
 </section>
@@ -1203,8 +1289,8 @@ if (outputEl) {{
 <h2>Tab 9: road transport split</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
-<div id="70b128e8" class="cell" data-execution_count="12">
-<div class="cell-output cell-output-display" data-execution_count="12">
+<div id="33974c86" class="cell" data-execution_count="17">
+<div class="cell-output cell-output-display" data-execution_count="17">
 <div class="excel"><div class="tabname">9 Split</div><div class="fx"><b>D30</b>fx&nbsp;&nbsp;=D$7*$C30</div>
 <table class="caption-top">
 <tbody>
@@ -1239,33 +1325,41 @@ if (outputEl) {{
 </div>
 </div><div class="column" style="width:55%;">
 <ol type="1">
-<li>Open tab 9. Row 7 repeats the line to split from tab 5: 100,734 TJ of oil used in road transport.</li>
-<li>Column C repeats the shares of tab 8, one per row.</li>
-<li>Click D30. The formula multiplies row 7 by the share of households: 34,674 TJ.</li>
+<li>Open tab 9. Row 7 brings the line to split from tab 5: 100,734 TJ of oil used by road transport.</li>
+<li>Column C brings the shares of tab 8, one per row.</li>
+<li>Click D30. The formula multiplies row 7 by the share of households: 34,674 TJ. Here is the answer the balance could not give.</li>
 <li>Check the total row of the block. It gives back the line to split, so no energy is lost or added.</li>
 </ol>
 </div></div>
+<div class="why">
+<p>Every line of the balance now has an owner: one industry, households, or several industries through the key. We can place each number in the tables of the accounts.</p>
+</div>
 </section></section>
 <section>
-<section id="the-supply-and-use-tables" class="title-slide slide level1 theme-section center">
-<h1>The supply and use tables</h1>
+<section id="step-5-fill-the-supply-and-use-tables" class="title-slide slide level1 theme-section center">
+<h1>Step 5: fill the supply and use tables</h1>
 <p>Tabs 10 Supply, 11 Use and 12 Residuals</p>
 </section>
-<section id="supply-and-use" class="slide level2 concept">
-<h2>Supply and use</h2>
+<section id="placing-each-number-in-its-cell" class="slide level2 concept">
+<h2>Placing each number in its cell</h2>
+<div id="b1aef5c3" class="cell" data-execution_count="18">
+<div class="cell-output cell-output-display" data-execution_count="18">
+<div class="roadmap chain"><p><span class="done">1 Read, convert, check</span><span class="done">2 Products</span><span class="done">3 Industries</span><span class="done">4 Shares</span><span class="now">5 Supply and use</span><span class="">6 Checks</span></p></div>
+</div>
+</div>
 <ul>
-<li>The <strong>supply table</strong> says who provides each product: industries, imports from the rest of the world, and the environment for natural inputs.</li>
-<li>The <strong>use table</strong> says who takes it: transformation, final use by industries and households, exports, stocks.</li>
-<li>For each product, total supply equals total use <span class="citation" data-cites="eurostat2014pefa">(<a href="#/references" role="doc-biblioref" onclick="">Eurostat, 2014</a>)</span>.</li>
-<li>Each cell of these tabs adds the cells of earlier tabs that belong to it. Select a cell and press <strong>Ctrl + [</strong> to visit them.</li>
+<li>After steps 2 to 4, every number of the balance has a product and an owner. What remains is to place it in the right cell of the two tables.</li>
+<li>The <strong>supply table</strong> collects who provides each product: industries, imports from the rest of the world, and the environment for natural inputs.</li>
+<li>The <strong>use table</strong> collects who takes it: transformation, end use by industries and households, exports, stocks.</li>
+<li>So each cell of these tabs is a sum of the earlier cells that belong to it. Select a cell and press <strong>Ctrl + [</strong> to visit them.</li>
 </ul>
 </section>
 <section id="tab-10-imports-of-oil" class="slide level2 example">
 <h2>Tab 10: imports of oil</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
-<div id="79104262" class="cell" data-execution_count="13">
-<div class="cell-output cell-output-display" data-execution_count="13">
+<div id="75cf3068" class="cell" data-execution_count="19">
+<div class="cell-output cell-output-display" data-execution_count="19">
 <div class="excel"><div class="tabname">10 Supply</div><div class="fx"><b>AB10</b>fx&nbsp;&nbsp;='5 Grouped'!C9</div>
 <table class="caption-top">
 <tbody>
@@ -1297,8 +1391,8 @@ if (outputEl) {{
 </div><div class="column" style="width:55%;">
 <ol type="1">
 <li>Open tab 10. Its columns are the industries, households, the rest of the world (ROW), accumulation (ACC) and the environment (ENV).</li>
-<li>Click AB10, where the oil row meets the ROW column. The formula reads imports of oil from row 9 of tab 5.</li>
-<li>Look at the first two rows. The environment supplies the natural inputs, and the next tab shows the industries that use them.</li>
+<li>Click AB10, where the row of oil meets column ROW. The formula reads imports of oil in row 9 of tab 5. Imports are a supply from the rest of the world.</li>
+<li>Look at the first two rows. The environment supplies natural inputs, and the next tab shows the industries that use them.</li>
 </ol>
 </div></div>
 </section>
@@ -1306,8 +1400,8 @@ if (outputEl) {{
 <h2>Tab 11: oil used by agriculture</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
-<div id="80099966" class="cell" data-execution_count="14">
-<div class="cell-output cell-output-display" data-execution_count="14">
+<div id="8c5b9932" class="cell" data-execution_count="20">
+<div class="cell-output cell-output-display" data-execution_count="20">
 <div class="excel"><div class="tabname">11 Use</div><div class="fx"><b>C15</b>fx&nbsp;&nbsp;='5 Grouped'!C53+'9 Split'!D8</div>
 <table class="caption-top">
 <tbody>
@@ -1343,26 +1437,27 @@ if (outputEl) {{
 </div><div class="column" style="width:55%;">
 <ol type="1">
 <li>Open tab 11 and click C15, where oil for end use meets agriculture (01).</li>
-<li>Read the formula. It adds two cells: agriculture’s own line of the balance (row 53 of tab 5) and its share of road transport (tab 9).</li>
-<li>Press <strong>Ctrl + [</strong> and visit both cells.</li>
-<li>Compare with tab 10. In the use table, a draw on stocks enters with the opposite sign, and the statistical difference has its own column.</li>
+<li>Read the formula. It adds two cells: the own line of agriculture in the balance (row 53 of tab 5) and its share of road transport from tab 9.</li>
+<li>Press <strong>Ctrl + [</strong> and visit both cells. This is where steps 3 and 4 meet.</li>
+<li>Compare with tab 10. In the use table, a draw from stocks enters with the opposite sign, and the statistical difference has its own column.</li>
 </ol>
 </div></div>
 </section>
-<section id="energy-is-never-lost" class="slide level2 concept">
-<h2>Energy is never lost</h2>
+<section id="the-tables-still-miss-the-residuals" class="slide level2 concept">
+<h2>The tables still miss the residuals</h2>
 <ul>
-<li>Energy used by an industry comes back to the environment as heat and exhaust. This is an <strong>energy residual</strong> <span class="citation" data-cites="seea2014">(<a href="#/references" role="doc-biblioref" onclick="">United Nations et al., 2014</a>)</span>.</li>
-<li>Energy that enters a power plant or a refinery and does not come out as a product is a residual from <strong>losses</strong>.</li>
-<li>Tab 12 computes both for each industry, from the use table and the outputs of transformation.</li>
+<li>Remember that energy is conserved. Every terajoule used must come back to the environment.</li>
+<li>Energy used by an industry returns as heat and exhaust: an <strong>end-use residual</strong> <span class="citation" data-cites="seea2014">(<a href="#/references" role="doc-biblioref" onclick="">United Nations et al., 2014</a>)</span>.</li>
+<li>Energy that enters a power plant or refinery and does not leave as a product is a <strong>loss residual</strong>.</li>
+<li>So tab 12 computes both for each industry, from the use table and the outputs of transformation.</li>
 </ul>
 </section>
-<section id="tab-12-residuals-of-electricity" class="slide level2 example">
-<h2>Tab 12: residuals of electricity</h2>
+<section id="tab-12-the-residuals-of-electricity" class="slide level2 example">
+<h2>Tab 12: the residuals of electricity</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
-<div id="d0071997" class="cell" data-execution_count="15">
-<div class="cell-output cell-output-display" data-execution_count="15">
+<div id="52e59511" class="cell" data-execution_count="21">
+<div class="cell-output cell-output-display" data-execution_count="21">
 <div class="excel"><div class="tabname">12 Residuals</div><div class="fx"><b>M13</b>fx&nbsp;&nbsp;=M11-M12+M9</div>
 <table class="caption-top">
 <tbody>
@@ -1409,22 +1504,38 @@ if (outputEl) {{
 </div><div class="column" style="width:55%;">
 <ol type="1">
 <li>Open tab 12. Column M is industry 35, electricity and gas.</li>
-<li>Row 11 is the energy it takes into transformation; row 12 is the energy that comes out as products.</li>
-<li>Click M13. The residual from losses is row 11 minus row 12, plus the losses of the grid in row 9: 90,879 TJ.</li>
+<li>Row 11 is the energy it takes for transformation; row 12 is the energy that leaves it as products.</li>
+<li>Click M13. The loss residual is row 11 minus row 12, plus the grid losses of row 9: 90,879 TJ. This is the heat of the power plants and the losses of the grid.</li>
 </ol>
 </div></div>
+<div class="why">
+<p>The tables are now full. The last step tests that the numbers moved without being lost.</p>
+</div>
 </section></section>
 <section>
-<section id="checks" class="title-slide slide level1 theme-section center">
-<h1>Checks</h1>
+<section id="step-6-check-that-supply-equals-use" class="title-slide slide level1 theme-section center">
+<h1>Step 6: check that supply equals use</h1>
 <p>Tab 13 Checks</p>
+</section>
+<section id="why-a-final-check" class="slide level2 concept">
+<h2>Why a final check</h2>
+<div id="07ba8b84" class="cell" data-execution_count="22">
+<div class="cell-output cell-output-display" data-execution_count="22">
+<div class="roadmap chain"><p><span class="done">1 Read, convert, check</span><span class="done">2 Products</span><span class="done">3 Industries</span><span class="done">4 Shares</span><span class="done">5 Supply and use</span><span class="now">6 Checks</span></p></div>
+</div>
+</div>
+<ul>
+<li>Steps 2 to 5 moved every number at least once. If a formula pointed to a wrong cell, energy would disappear or be counted twice.</li>
+<li>The physical supply and use table has a rule that catches such errors: for each product, <strong>supply equals use</strong>.</li>
+<li>So tab 13 compares the two totals of each product. A single wrong formula would show here.</li>
+</ul>
 </section>
 <section id="tab-13-supply-equals-use" class="slide level2 example">
 <h2>Tab 13: supply equals use</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
-<div id="bfa66ffc" class="cell" data-execution_count="16">
-<div class="cell-output cell-output-display" data-execution_count="16">
+<div id="a49d9a8b" class="cell" data-execution_count="23">
+<div class="cell-output cell-output-display" data-execution_count="23">
 <div class="excel"><div class="tabname">13 Checks</div><div class="fx"><b>G17</b>fx&nbsp;&nbsp;=IF(ABS(E17)&lt;=F17,"OK","Check")</div>
 <table class="caption-top">
 <tbody>
@@ -1465,30 +1576,30 @@ if (outputEl) {{
 </div>
 </div><div class="column" style="width:55%;">
 <ol type="1">
-<li>Open tab 13. Each row compares the supply and use of one product.</li>
-<li>Look at row 17, the total. Supply is 1,420 PJ and use is 1,420 PJ, the same as the published accounts.</li>
-<li>Column G says <strong>OK</strong> in green when the gap is within the tolerance in yellow, and <strong>Check</strong> in red otherwise.</li>
-<li>Scroll down. The accounts fit in one screen, by group of users.</li>
+<li>Open tab 13. Each row compares supply and use of one product.</li>
+<li>Look at row 17, the total. Supply is 1,420 PJ and use is 1,420 PJ, as in the published accounts.</li>
+<li>Column G says <strong>OK</strong> in green when the gap is within the yellow tolerance, and <strong>Check</strong> in red otherwise.</li>
+<li>Scroll down. The accounts fit on one screen, by group of users.</li>
 </ol>
 </div></div>
 </section></section>
 <section>
-<section id="what-the-accounts-show" class="title-slide slide level1 theme-section center">
-<h1>What the accounts show</h1>
-<p>The question of the first slide, answered</p>
+<section id="the-question-answered" class="title-slide slide level1 theme-section center">
+<h1>The question answered</h1>
+<p>From the balance to the accounts</p>
 </section>
 <section id="who-uses-energy-in-2022" class="slide level2">
 <h2>Who uses energy in 2022</h2>
-<div id="dd93a9d8" class="cell" data-execution_count="17">
-<div class="cell-output cell-output-display" data-execution_count="17">
+<div id="a4cd7531" class="cell" data-execution_count="24">
+<div class="cell-output cell-output-display" data-execution_count="24">
 <div>
 <figure>
-<p><img data-src="index_files/figure-revealjs/cell-18-output-1.png" width="1489" height="559"></p>
+<p><img data-src="index_files/figure-revealjs/cell-25-output-1.png" width="1489" height="484"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>The balance could only say how much energy each technical sector uses. The accounts say which <strong>industries</strong> use it, so that energy can be compared with their output and value added.</p>
+<p>We started from diesel in road transport, which the balance could not attribute. After the six steps, the accounts say which <strong>industries</strong> use energy and how much <strong>households</strong> use, so that energy can be set beside output and value added.</p>
 </section>
 <section id="workbook-and-pipeline" class="slide level2 concept">
 <h2>Workbook and pipeline</h2>
@@ -1507,9 +1618,9 @@ if (outputEl) {{
 <p>scripts/pefa/13_compile_pefa_tables.py</p>
 </div>
 <ul>
-<li><strong>Reads</strong> the balance, the keys and the concordance.</li>
+<li><strong>Reads</strong> the balance, the keys and the concordance matrix.</li>
 <li><strong>Does</strong> tabs 2 to 12, for every year.</li>
-<li><strong>Checks</strong> supply equals use, as tab 13.</li>
+<li><strong>Checks</strong> that supply equals use, as tab 13.</li>
 </ul>
 </div>
 </div><div class="column" style="width:50%;">

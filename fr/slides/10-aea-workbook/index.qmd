@@ -37,27 +37,39 @@ n_ok, n_checks = int(ok["passed"].sum()), ok.height
 gwp = {val(W, 3, f"K{r}"): val(W, 3, f"L{r}") for r in range(5, 9)}
 fills = {"source": "#DDEBF7", "formula": "#FFFFFF", "decision": "#FFF2CC", "share": "#E4DFEC", "special": "#FCE4D6",
          "total": "#E7E6E6", "result": "#E2EFDA", "check": "#C6EFCE"}
+STEPS = ["1 Une seule liste", "2 Règles", "3 Parts", "4 Attribution", "5 Résidence", "6 Compte et contrôles"]
+
+def steps(n):
+    cls = lambda i: "now" if i == n else ("done" if i < n else "")
+    spans = "".join(f'<span class="{cls(i)}">{s}</span>' for i, s in enumerate(STEPS, 1))
+    return HTML(f'<div class="roadmap chain"><p>{spans}</p></div>')
 ```
 
-## Ce que couvre cette présentation {.theme-content}
+## Le fil de cette présentation {.theme-content}
 
-1. Ce que sont les comptes des émissions atmosphériques, les mots qu'ils emploient et les questions auxquelles ils répondent.
-2. Pourquoi l'inventaire doit passer par plusieurs étapes pour devenir des comptes.
-3. Comment télécharger, ouvrir et lire le classeur de `{python} Y`.
-4. Le classeur onglet par onglet, des tableaux de l'inventaire tels que reçus jusqu'aux contrôles.
+1. Nous partons d'une question à laquelle l'inventaire des gaz à effet de serre ne sait pas répondre.
+2. Nous regardons les comptes des émissions atmosphériques, qui y répondent, pour savoir où nous allons.
+3. Nous plaçons l'inventaire et les comptes côte à côte. Chaque différence entre eux devient une étape.
+4. Nous suivons les six étapes une à une dans le classeur de `{python} Y`, et voyons comment chaque formule fait ce que son étape demande.
 
-# Ce que sont les comptes des émissions atmosphériques {.theme-section}
+# Où nous voulons arriver {.theme-section}
 
-Les questions auxquelles ils répondent, et les mots qu'ils emploient
+Une question, et les comptes qui y répondent
 
-## Pourquoi des comptes des émissions ? {.concept}
+## Une question à laquelle l'inventaire ne répond pas {.concept}
 
-- L'**inventaire** des gaz à effet de serre classe les émissions par **procédé** : combustion dans les centrales, transport routier, élevage, décharges [@ipcc2006].
-- Il ne dit pas quelles **unités économiques** émettent : quelles branches, et combien émettent directement les ménages.
-- Les comptes des émissions atmosphériques réorganisent les mêmes émissions par **branche** et pour les **ménages**, comme la comptabilité nationale [@eurostat2015aea].
-- Les émissions peuvent alors être rapprochées de la production, de la valeur ajoutée, de l'emploi et des comptes de l'énergie, branche par branche.
+- L'inventaire de `{python} Y` indique que les voitures (catégorie 1.A.3.b.i) ont émis `{python} num(val(W, 3, "D45"), 1)` kilotonnes (kt) de dioxyde de carbone.
+- Les voitures appartiennent pourtant à de nombreux propriétaires : les familles, les sociétés de taxi, les entreprises de toutes les branches.
+- L'inventaire ne peut donc pas dire combien émettent les ménages, ni l'agriculture, et nous ne pouvons pas rapprocher les émissions de la valeur ajoutée ou du revenu des ménages.
+- Notre but est d'**exprimer l'information de l'inventaire dans les termes de la comptabilité nationale** : par branche, et pour les ménages [@eurostat2015aea].
 
-## Les mots de l'économie {.concept}
+## Deux vocabulaires {.concept}
+
+- Pour traduire l'inventaire, il nous faut les mots des deux côtés.
+- La comptabilité nationale décrit **qui** agit dans l'économie. L'inventaire décrit **ce qui** est émis, et par quel procédé.
+- Les deux diapositives suivantes donnent chaque vocabulaire. Les comptes emploieront les mots de la première pour décrire les émissions de la seconde.
+
+## Les mots de la comptabilité nationale {.concept}
 
 | Mot | Sens |
 |:--|:------|
@@ -82,7 +94,7 @@ Les questions auxquelles ils répondent, et les mots qu'ils emploient
 
 : {tbl-colwidths="[25,75]"}
 
-## Les gaz à effet de serre et leur unité commune {.concept}
+## Additionner des gaz différents {.concept}
 
 | Gaz | Principales sources | Pouvoir de réchauffement global |
 |:--|:--|--:|
@@ -91,10 +103,10 @@ Les questions auxquelles ils répondent, et les mots qu'ils emploient
 | Protoxyde d'azote (N2O) | Sols agricoles, fumier | `{python} num(gwp["N2O"])` |
 | Gaz fluorés | Réfrigération, climatisation, appareillage électrique | selon le gaz |
 
-- Une tonne de méthane réchauffe le climat autant que `{python} num(gwp["CH4"])` tonnes de CO2 sur cent ans [@ipcc2014ar5].
-- Multiplier chaque gaz par son pouvoir donne des **kilotonnes d'équivalent CO2** (kt éq. CO2) : tous les gaz s'additionnent alors.
+- Chaque gaz réchauffe le climat avec une force différente. Une tonne de méthane le réchauffe autant que `{python} num(gwp["CH4"])` tonnes de CO2 sur cent ans [@ipcc2014ar5].
+- Pour additionner les gaz, nous multiplions donc chacun par son **pouvoir de réchauffement global**. Le résultat est en **kilotonnes d'équivalent CO2** (kt éq. CO2).
 
-## Le compte des émissions sous forme de tableau {.concept}
+## La place des émissions dans les comptes {.concept}
 
 <table class="psut">
 <tr><th></th><th class="block" colspan="2">Ressources : qui émet</th></tr>
@@ -112,9 +124,9 @@ Les questions auxquelles ils répondent, et les mots qu'ils emploient
 </table>
 
 - Les émissions sont des **flux résiduels** : elles quittent l'économie et entrent dans l'atmosphère [@seea2014].
-- Les colonnes sont les mêmes que dans la comptabilité nationale et les comptes de l'énergie. Un **tableau de passage** placé sous le compte mène au total de l'inventaire.
+- Le compte est donc un tableau avec les gaz en lignes et les unités de la comptabilité nationale en colonnes. Notre tâche est de remplir le premier tableau.
 
-## Même total, autre question {.concept}
+## Les mêmes tonnes, reclassées {.concept}
 
 ```{mermaid}
 %%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
@@ -132,9 +144,9 @@ flowchart LR
   class H hh
 ```
 
-Les mêmes tonnes sont reclassées. Une catégorie de l'inventaire (orange) peut aller à une seule branche (bleu) ou aux ménages (violet), ou être partagée entre plusieurs.
+Pour remplir le tableau, chaque catégorie de l'inventaire (orange) doit trouver ses unités émettrices. Certaines vont à une seule branche (bleu) ou aux ménages (violet) ; le transport routier doit être partagé entre plusieurs.
 
-## Territoire et résidence {.concept}
+## Qui compte : territoire et résidence {.concept}
 
 <table class="residence">
 <tr><th></th><th>Sur le territoire tunisien</th><th>À l'étranger</th></tr>
@@ -142,22 +154,24 @@ Les mêmes tonnes sont reclassées. Une catégorie de l'inventaire (orange) peut
 <tr><th>Unité non résidente</th><td class="territory"><b>Inventaire seulement</b>Une compagnie aérienne étrangère qui vole de Tunis à Djerba</td><td class="none"><b>Ni l'un ni l'autre</b>Une compagnie aérienne étrangère qui vole vers Lyon</td></tr>
 </table>
 
-- L'inventaire suit le **territoire** ; les comptes suivent la **résidence**, comme la comptabilité nationale [@eurostat2015aea].
-- Le classeur utilise les estimations de l'OCDE sur l'aviation et la navigation des transporteurs tunisiens pour passer de l'un à l'autre [@oecd2024transport].
+- Il y a une règle de plus. Comme les comptes parlent la langue de la comptabilité nationale, ils suivent la **résidence**, tandis que l'inventaire suit le **territoire** [@eurostat2015aea].
+- Les deux totaux diffèrent donc des émissions des transporteurs tunisiens à l'étranger et des transporteurs étrangers en Tunisie.
 
-## Les émissions de `{python} Y` en une image
+## Là où nous allons
 
 ```{python}
 charts.emissions_sankey(Y, height=460)
 ```
 
-Lire de gauche à droite : les secteurs de l'inventaire, puis les branches et les ménages qui émettent. Le classeur construit chaque flux de cette image.
+Cette image est le résultat pour `{python} Y`. Les secteurs de l'inventaire à gauche, les branches et les ménages qui émettent à droite. Le classeur construit chaque flux de cette image à partir de l'inventaire.
 
 # De l'inventaire aux comptes {.theme-section}
 
-Pourquoi chaque étape est nécessaire
+Ce qui doit changer, et dans quel ordre
 
 ## Les mêmes tonnes, deux tableaux {.concept}
+
+Nous pouvons maintenant comparer ce que nous avons, l'inventaire, avec ce que nous voulons, les comptes.
 
 | | Inventaire | Comptes des émissions atmosphériques |
 |:--|:----|:----|
@@ -169,21 +183,33 @@ Pourquoi chaque étape est nécessaire
 
 : {tbl-colwidths="[18,41,41]"}
 
-Chaque différence de ce tableau est une étape du classeur.
+Chaque ligne de ce tableau est un écart entre les deux. Le classeur comble les écarts un par un.
 
 ## Six questions, six étapes {.concept}
 
+Chaque écart pose une question, et chaque question trouve sa réponse dans une étape.
+
 | Question | Étape | Onglets |
 |:------|:------|:--|
-| Que dit l'inventaire, gaz par gaz ? | Copier les tableaux CRT et lire leurs valeurs comme des nombres | 1 et 2 |
-| Combien dans une unité commune, et qu'est-ce qui entre dans les comptes ? | Lister chaque catégorie en équivalent CO2, par champ | 3 |
-| Quelle branche exploite chaque source ? | Écrire une règle par catégorie | 4 |
-| Et si une catégorie couvre plusieurs branches ? | La répartir avec des parts tirées du tableau des ressources et des emplois | 5 et 6 |
-| Où va chaque tonne ? | Appliquer les règles à chaque ligne | 7 |
-| Qu'émettent les résidents à l'étranger ? | Ajuster avec les données de l'OCDE sur les transports | 8, 9 et 10 |
-| Quel est le compte, et s'équilibre-t-il ? | Additionner par activité, passer à l'inventaire, contrôler | 11 et 12 |
+| Que dit l'inventaire, dans une seule unité, et qu'est-ce qui entre dans les comptes ? | 1. Lire les tableaux CRT comme des nombres, lister chaque catégorie en équivalent CO2, par champ | 1, 2 et 3 |
+| Quelle branche exploite chaque source ? | 2. Écrire une règle par catégorie | 4 |
+| Et si une catégorie couvre plusieurs branches ? | 3. Calculer des parts à partir du tableau des ressources et des emplois en dinars | 5 et 6 |
+| Où va chaque tonne ? | 4. Appliquer les règles à chaque ligne | 7 |
+| Qu'émettent les résidents à l'étranger ? | 5. Ajuster avec les données de l'OCDE sur les transports | 8, 9 et 10 |
+| Quel est le compte, et s'équilibre-t-il ? | 6. Additionner par activité, passer à l'inventaire, contrôler | 11 et 12 |
 
-: {tbl-colwidths="[38,47,15]"}
+: {tbl-colwidths="[36,49,15]"}
+
+## Pourquoi cet ordre {.concept}
+
+```{python}
+steps(0)
+```
+
+- L'étape 1 vient en premier, car toutes les étapes suivantes lisent la liste qu'elle construit. Tous les gaz doivent être dans une seule unité avant d'être additionnés.
+- Les étapes 2 et 3 préparent les décisions : une règle par catégorie, et des parts pour les catégories qu'une règle ne peut pas donner à une seule branche.
+- L'étape 4 applique ces décisions à toutes les lignes à la fois, et l'étape 5 corrige pour la résidence.
+- L'étape 6 additionne le résultat par activité et prouve, par le tableau de passage, qu'aucune tonne n'a été perdue.
 
 # Le classeur {.theme-section}
 
@@ -202,7 +228,7 @@ HTML(f'<table class="downloads">{rows}</table>')
 - Les mêmes boutons figurent sur la page de cette présentation et sur la page Téléchargements.
 - Les trois langues contiennent les mêmes nombres ; seuls les libellés changent. Les onglets en arabe se lisent de droite à gauche, et les onglets copiés des sources gardent la présentation des fichiers reçus.
 
-## Le classeur d'un coup d'œil {.concept}
+## Un onglet par étape {.concept}
 
 ::: {.roadmap .chain}
 [`{python} T[1]`]{} [`{python} T[2]`]{} [`{python} T[3]`]{} [`{python} T[4]`]{} [`{python} T[5]`]{} [`{python} T[6]`]{}
@@ -212,8 +238,9 @@ HTML(f'<table class="downloads">{rows}</table>')
 [`{python} T[7]`]{} [`{python} T[8]`]{} [`{python} T[9]`]{} [`{python} T[10]`]{} [`{python} T[11]`]{} [`{python} T[12]`]{.end}
 :::
 
-- Le premier onglet, **Guide**, présente chaque onglet et le sens de chaque couleur.
-- Les onglets bleus sont des fichiers reçus : les tableaux de l'inventaire, le tableau des ressources et des emplois et les données de l'OCDE sur les transports. Chaque onglet suivant est une étape et ne lit que les onglets précédents.
+- Le classeur suit les mêmes six étapes, de gauche à droite. Chaque onglet ne lit que les onglets qui le précèdent.
+- Pour savoir d'où vient un nombre, on regarde donc toujours vers la gauche.
+- Le premier onglet, **Guide**, présente chaque onglet et le sens de chaque couleur. Les onglets bleus contiennent les fichiers reçus : les tableaux de l'inventaire, le tableau des ressources et des emplois et les données de l'OCDE sur les transports.
 
 ## Trois sortes de nombres {.concept}
 
@@ -223,13 +250,13 @@ HTML(f'<table class="legend">{rows}</table>')
 ```
 
 ::: {.why}
-Un nombre est une **copie** d'une source, une **décision** du statisticien (en jaune) ou une **formule** qui renvoie à un onglet précédent.
+La couleur d'une cellule dit ce qu'elle est : une **copie** d'une source (bleu), une **décision** du statisticien (jaune) ou une **formule** qui renvoie à un onglet précédent (blanc).
 :::
 
 ## Rien n'est collé {.decision}
 
 - Chaque nombre après les onglets sources est une **formule Excel**. Aucun résultat n'est saisi ni collé.
-- Modifier une cellule jaune modifie tous les onglets suivants, comme une décision se propage dans les comptes.
+- Cela a deux conséquences. On peut remonter de n'importe quel nombre jusqu'à l'inventaire, et une modification dans une cellule jaune se propage dans tous les onglets suivants.
 - À chaque construction, le classeur est comparé aux comptes publiés : `{python} n_ok` comparaisons sur `{python} n_checks` concordent.
 
 ## Ouvrir le classeur {.concept}
@@ -246,9 +273,21 @@ Un nombre est une **copie** d'une source, une **décision** du statisticien (en 
 3. Utilisez **Formules › Repérer les antécédents** pour tracer des flèches depuis les cellules que lit une formule.
 4. Utilisez **Données › Filtrer** dans l'onglet 1 pour n'afficher que les lignes d'une catégorie ou d'un gaz.
 
-# De l'inventaire à une seule liste {.theme-section}
+Avec ces quatre outils, nous pouvons maintenant parcourir les six étapes.
+
+# Étape 1 : l'inventaire en une seule liste {.theme-section}
 
 Onglets `{python} T[1]`, `{python} T[2]` et `{python} T[3]`
+
+## Partir des chiffres officiels {.concept}
+
+```{python}
+steps(1)
+```
+
+- Chaque nombre des comptes doit pouvoir être retrouvé dans l'inventaire notifié. Les premiers onglets contiennent donc les fichiers CRT **tels que reçus**.
+- La feuille Data du fichier CRT (onglet 1) a une ligne par valeur : une catégorie, un combustible, un gaz et un nombre.
+- Ses nombres sont pourtant stockés **sous forme de texte**, et Excel ne peut pas additionner du texte. La première formule du classeur les lit donc comme des nombres.
 
 ## Onglet 1 : la feuille Data du fichier CRT {.example}
 
@@ -259,12 +298,19 @@ sheet(W, 1, "G1281:I1285", hit="I1281", width=12)
 ```
 :::
 ::: {.column width="52%"}
-1. Ouvrez l'onglet 1. Chaque ligne est une valeur des tableaux CRT : la catégorie en colonne B, le paramètre en C, le combustible en E, le gaz en F, l'unité en G et la valeur en H.
-2. Cliquez sur une cellule de la colonne H. La valeur est alignée à gauche, car elle est stockée **sous forme de texte**, telle que reçue. Excel ne peut pas additionner du texte.
+1. Ouvrez l'onglet 1. Chaque ligne est une valeur : la catégorie en colonne B, le paramètre en C, le combustible en E, le gaz en F, l'unité en G et la valeur en H.
+2. Cliquez sur une cellule de la colonne H. La valeur est alignée à gauche, signe qu'elle est stockée sous forme de texte.
 3. Cliquez sur I1281, en violet. La formule lit le texte de H1281 comme un nombre : `{python} num(val(W, 1, "I1281"), 1)` kt de CO2 de l'essence des voitures.
-4. Utilisez le filtre de la ligne 1 pour n'afficher que la catégorie 1.A.3.b.i et le gaz CO2.
+4. Utilisez le filtre de la ligne 1 pour n'afficher que la catégorie 1.A.3.b.i et le gaz CO2. Les voitures apparaissent sur plusieurs lignes, une par combustible.
 :::
 ::::
+
+## De nombreuses lignes à une seule liste {.concept}
+
+- Comme chaque catégorie apparaît sur plusieurs lignes, une par combustible, il nous faut d'abord **un total par catégorie et par gaz**.
+- La fonction Excel **SOMME.SI.ENS** (SUMIFS) le fait. Elle additionne les cellules d'une colonne dont les lignes remplissent plusieurs conditions à la fois : cette catégorie, ce paramètre, ce gaz.
+- Ensuite, pour additionner les gaz, chaque total est multiplié par le pouvoir de réchauffement de son gaz. Les pouvoirs sont une **décision** : ils se trouvent dans un petit tableau jaune.
+- Le résultat est l'onglet 3 : une seule liste de toutes les catégories et de tous les gaz, en kt et en équivalent CO2.
 
 ## Onglet 3 : l'inventaire en une seule liste {.example}
 
@@ -276,17 +322,18 @@ sheet(W, 3, "B44:D46", hit="D45", width=12)
 :::
 ::: {.column width="52%"}
 1. Ouvrez l'onglet 3. Chaque ligne est une catégorie et un gaz.
-2. Cliquez sur D45. SOMME.SI.ENS additionne toutes les lignes de l'onglet 1 pour la catégorie 1.A.3.b.i, le paramètre « emission » et le gaz CO2 : `{python} num(val(W, 3, "D45"), 1)` kt.
-3. Regardez la colonne E. Elle lit le pouvoir de réchauffement du gaz dans le tableau jaune K5:L8. La colonne F multiplie les deux.
-4. Faites défiler jusqu'aux gaz fluorés. Ils sont lus en équivalent CO2 dans l'onglet 2, Summary2.
+2. Cliquez sur D45. SOMME.SI.ENS additionne toutes les lignes de l'onglet 1 pour la catégorie 1.A.3.b.i, le paramètre « emission » et le gaz CO2 : `{python} num(val(W, 3, "D45"), 1)` kt, le nombre de notre question de départ.
+3. Regardez la colonne E. Elle lit le pouvoir de réchauffement du gaz dans le tableau jaune K5:L8, et la colonne F multiplie les deux.
+4. Faites défiler jusqu'aux gaz fluorés. Ils sont lus en équivalent CO2 dans l'onglet 2, Summary2, car la feuille Data les donne par composé.
 :::
 ::::
 
-## Trois champs {.decision}
+## Ce qui entre dans les comptes {.decision}
 
+- La liste contient tout ce que rapporte l'inventaire, mais tout n'entre pas dans les comptes. Chaque ligne reçoit donc un **champ**.
 - **Dans les comptes** : toutes les catégories sauf les terres et les éléments pour mémoire, `{python} num(val(W, 3, "L13"))` kt de CO2.
-- **Terres (UTCATF)** : émissions et absorptions des terres et des forêts. Elles restent hors des comptes, selon le manuel d'Eurostat [@eurostat2015aea].
-- **Éléments pour mémoire** : soutes internationales et CO2 de la biomasse, hors du total de l'inventaire. Les résidents à l'étranger sont estimés plutôt avec les données de l'OCDE (onglet 10).
+- **Terres (UTCATF)** : émissions et absorptions des terres et des forêts. Elles ne sont pas émises par une activité économique : elles restent donc hors des comptes, selon le manuel d'Eurostat [@eurostat2015aea].
+- **Éléments pour mémoire** : soutes internationales et CO2 de la biomasse, déjà hors du total de l'inventaire. Les résidents à l'étranger sont estimés plus tard avec les données de l'OCDE (étape 5).
 - Dans l'onglet 3, les sous-totaux de K11:N18 additionnent la colonne F par gaz et par champ.
 
 ## Essayez : modifier une décision {.example}
@@ -300,15 +347,20 @@ sheet(W, 3, "B44:D46", hit="D45", width=12)
 Une décision se trouve dans une seule cellule, et chaque étape suivante la lit à cet endroit. Un contrôle rouge indique quelle étape ne concorde plus avec sa source.
 :::
 
-# Attribution {.theme-section}
+# Étape 2 : une règle par catégorie {.theme-section}
 
-Onglets `{python} T[4]`, `{python} T[5]`, `{python} T[6]` et `{python} T[7]`
+Onglet `{python} T[4]`
 
 ## Qui exploite la source ? {.concept}
 
+```{python}
+steps(2)
+```
+
+- Nous avons maintenant une seule liste dans une seule unité. L'écart suivant est la classification : les catégories sont des procédés, et les comptes ont besoin d'unités émettrices.
 - Une émission revient à l'unité qui **exploite** la source : la centrale, le camion, le troupeau [@eurostat2015aea].
-- La plupart des catégories de l'inventaire désignent un procédé qu'une seule branche exploite : les centrales sont la branche 35, les fours à ciment la branche 23.
-- Deux catégories mélangent de nombreux utilisateurs : le transport routier (1.A.3.b) et les services commerciaux et publics (1.A.4.a). Elles sont réparties avec une **clé**, comme dans les comptes de l'énergie.
+- La plupart des catégories désignent un procédé qu'une seule branche exploite : les centrales sont la branche 35, les fours à ciment la branche 23. Pour elles, une **règle** dit « cette catégorie va à cette branche ».
+- Deux catégories mélangent de nombreux utilisateurs : le transport routier (1.A.3.b) et les services commerciaux et publics (1.A.4.a). Leur règle dit « répartir avec une clé », que prépare l'étape 3.
 
 ## Onglet 4 : une règle par catégorie {.decision}
 
@@ -320,19 +372,34 @@ sheet(W, 4, "A24:D26", hit="D25", width=8)
 :::
 ::: {.column width="52%"}
 1. Ouvrez l'onglet 4. Chaque ligne est une décision : un code CRT en jaune, l'activité qui exploite la source, la méthode, la clé et la raison.
-2. Lisez la ligne 24. L'aviation intérieure (1.A.3.a) va directement au transport (49).
+2. Lisez la ligne 24. L'aviation intérieure (1.A.3.a) va **directement** au transport (49).
 3. Cliquez sur D25. Le transport routier (1.A.3.b) n'a pas d'activité unique : sa méthode est une **clé**, et la colonne E nomme la clé du transport routier.
 :::
 ::::
 
-## Le préfixe le plus long décide {.concept}
+## Une règle peut couvrir de nombreux codes {.concept}
 
-- Une catégorie prend la règle dont le **code le plus long la commence**.
-- 1.A.3.b.i (voitures) commence par 1.A.3 et par 1.A.3.b. La règle de 1.A.3.b est plus longue : elle l'emporte, et la clé du transport routier s'applique.
-- 1.A.1.a.i (électricité publique) prend la règle de 1.A.1.a : l'électricité, branche 35.
-- Dans l'onglet 7, la colonne D montre la règle retenue, en jaune. Les colonnes E à G lisent l'activité, la méthode et la clé dans l'onglet 4 avec RECHERCHEV.
+- Les règles sont écrites pour des codes courts, comme 1.A.3.b, alors que la liste de l'onglet 3 a des codes longs, comme 1.A.3.b.i pour les voitures.
+- Une catégorie prend donc la règle dont le **code le plus long la commence**.
+- 1.A.3.b.i commence par 1.A.3 et par 1.A.3.b. La règle de 1.A.3.b est plus longue : elle l'emporte, et la clé du transport routier s'applique.
+- L'onglet 4 reste ainsi court. Une nouvelle sous-catégorie de l'inventaire trouve sa règle sans aucun changement.
 
-## Onglet 6 : les mêmes parts que pour l'énergie {.example}
+# Étape 3 : des parts pour les catégories mixtes {.theme-section}
+
+Onglets `{python} T[5]` et `{python} T[6]`
+
+## D'où viennent les parts {.concept}
+
+```{python}
+steps(3)
+```
+
+- Pour le transport routier, il faut une **clé** : un ensemble de parts qui dit combien va à chaque utilisateur, et dont la somme fait 100 %.
+- L'inventaire n'a pas cette information. Le tableau des ressources et des emplois en dinars l'a : il montre qui **achète** du carburant (produit 19) et de l'électricité et du gaz (produit 35).
+- Le classeur prend donc la part de chaque acheteur dans les achats de carburant comme sa part des émissions du transport routier. Ce sont les mêmes parts que dans les comptes de l'énergie : les deux comptes racontent la même histoire.
+- C'est une hypothèse, écrite dans le guide du classeur. Elle peut être remplacée quand de meilleures données existent.
+
+## Onglet 6 : la part des ménages {.example}
 
 :::: {.columns}
 ::: {.column width="48%"}
@@ -342,10 +409,26 @@ sheet(W, 6, "C29:E31", hit="E30", width=12)
 :::
 ::: {.column width="52%"}
 1. Ouvrez l'onglet 5. C'est le tableau des ressources et des emplois de `{python} Y` en dinars, tel que reçu.
-2. Allez à l'onglet 6. Il calcule la part de chaque acheteur dans les achats de carburant (produit 19) et d'électricité et de gaz (produit 35), comme le classeur de l'énergie.
-3. Cliquez sur E30. Les ménages reçoivent `{python} pct(val(W, 6, "E30"), 1)` des émissions du transport routier, leur part des achats de carburant.
+2. Allez à l'onglet 6. Il calcule la part de chaque acheteur dans les achats de carburant (produit 19) et d'électricité et de gaz (produit 35).
+3. Cliquez sur E30. Les ménages achètent `{python} pct(val(W, 6, "E30"), 1)` du carburant ; ils recevront donc `{python} pct(val(W, 6, "E30"), 1)` des émissions du transport routier.
+4. Regardez la ligne de total. Les parts totalisent 100 %, comme toute clé.
 :::
 ::::
+
+# Étape 4 : attribuer chaque ligne {.theme-section}
+
+Onglet `{python} T[7]`
+
+## Appliquer les décisions {.concept}
+
+```{python}
+steps(4)
+```
+
+- Nous avons une liste (étape 1), une règle pour chaque catégorie (étape 2) et des parts pour les clés (étape 3). L'attribution les réunit.
+- Pour chaque ligne de la liste, le classeur trouve d'abord sa règle, puis lit l'activité, la méthode et la clé de cette règle avec **RECHERCHEV** (VLOOKUP).
+- Ensuite, une seule formule, recopiée dans toutes les cellules, fait le reste. **Si** la méthode est une clé, elle multiplie les émissions par la part de l'activité ; **sinon**, elle donne toute la ligne à l'activité de la règle.
+- Comme c'est une seule formule, elle applique les décisions de la même façon à chaque ligne.
 
 ## Onglet 7 : une seule formule pour toutes les cellules {.example}
 
@@ -357,21 +440,30 @@ sheet(W, 7, "AE44:AF45", hit="AF44", width=12)
 :::
 ::: {.column width="52%"}
 1. Ouvrez l'onglet 7. Chaque ligne est une ligne de l'onglet 3 ; chaque colonne à partir de H est une activité.
-2. Repérez la ligne 44, le CO2 des voitures (1.A.3.b.i), et la colonne AF, les ménages. Cliquez sur AF44.
-3. Lisez la formule. Si la méthode est une clé, elle multiplie les émissions par la part de l'activité dans l'onglet 6 ; sinon, elle donne toute la ligne à l'activité de la règle.
+2. Regardez la colonne D. Elle montre la règle retenue pour chaque ligne, en jaune ; les colonnes E à G lisent son activité, sa méthode et sa clé.
+3. Repérez la ligne 44, le CO2 des voitures, et cliquez sur AF44, les ménages : `{python} num(val(W, 7, "AF44"), 1)` kt. Voici la réponse que l'inventaire ne pouvait pas donner.
 4. Faites défiler jusqu'à la colonne AH. Elle additionne la ligne et redonne la colonne C : l'attribution déplace les émissions sans changer leur total.
 :::
 ::::
 
-# Résidence {.theme-section}
+::: {.why}
+Chaque tonne a maintenant une unité émettrice. Les tonnes sont pourtant encore celles du territoire.
+:::
+
+# Étape 5 : du territoire à la résidence {.theme-section}
 
 Onglets `{python} T[8]`, `{python} T[9]` et `{python} T[10]`
 
-## Du territoire à la résidence {.concept}
+## Corriger pour la résidence {.concept}
+
+```{python}
+steps(5)
+```
 
 - L'inventaire compte ce qui est émis **en Tunisie**. Les comptes comptent ce qu'émettent les **unités tunisiennes**, dans le pays ou à l'étranger [@seea2014].
-- Les compagnies aériennes et les navires tunisiens qui opèrent à l'étranger sont **ajoutés**. Les transporteurs étrangers qui volent en Tunisie sont **retirés**.
-- L'OCDE estime ces flux à partir du suivi des vols et des navires. Les onglets 8 et 9 contiennent ses fichiers tels que reçus [@oecd2024transport].
+- Deux corrections sont donc nécessaires. Les compagnies aériennes et les navires tunisiens qui opèrent à l'étranger sont **ajoutés**. Les transporteurs étrangers qui volent en Tunisie sont **retirés**.
+- L'inventaire ne distingue pas les transporteurs, mais l'OCDE estime ces flux à partir du suivi des vols et des navires. Les onglets 8 et 9 contiennent ses fichiers tels que reçus [@oecd2024transport].
+- L'onglet 10 calcule les corrections, qui portent toutes sur le transport (49).
 
 ## Onglet 10 : les vols intérieurs {.example}
 
@@ -384,14 +476,24 @@ sheet(W, 10, "A8:C9", hit="C9", width=14)
 ::: {.column width="52%"}
 1. Ouvrez l'onglet 10. La colonne B lit l'aviation intérieure dans l'inventaire (onglet 3).
 2. Cliquez sur C9. SOMME.SI.ENS lit, dans l'onglet 8, l'estimation de l'OCDE pour les transporteurs tunisiens sur les vols intérieurs, et la divise par 1000 pour donner des kilotonnes.
-3. La colonne D donne la différence. Elle revient aux transporteurs étrangers : elle quitte le transport (49) et va aux non-résidents.
+3. La colonne D donne la différence. Elle revient aux transporteurs étrangers : elle quitte donc le transport (49) et va aux non-résidents.
 4. Regardez plus bas. Les transporteurs tunisiens à l'étranger ajoutent `{python} num(val(W, 10, "B19"), 1)` kt de CO2, et les navires tunisiens ajoutent l'estimation de l'OCDE de l'onglet 9.
 :::
 ::::
 
-# Le compte {.theme-section}
+# Étape 6 : le compte, le passage et les contrôles {.theme-section}
 
 Onglets `{python} T[11]` et `{python} T[12]`
+
+## Additionner par activité {.concept}
+
+```{python}
+steps(6)
+```
+
+- L'onglet 7 a une ligne par catégorie et par gaz. Le compte a besoin d'une ligne par **gaz**, avec une colonne par activité.
+- Chaque cellule du compte additionne donc, avec **SOMME.SI** (SUMIF), la colonne de son activité dans l'onglet 7 pour les lignes de son gaz. Pour le transport, elle ajoute ensuite la correction de résidence de l'onglet 10.
+- Deux questions restent. Le total concorde-t-il encore avec l'inventaire, une fois les différences connues expliquées ? Une étape a-t-elle perdu une tonne ? Le tableau de passage et les contrôles y répondent.
 
 ## Onglet 11 : le compte des émissions atmosphériques {.example}
 
@@ -418,8 +520,8 @@ sheet(W, 11, "B17:C23", hit="C23", width=34)
 ```
 :::
 ::: {.column width="45%"}
-1. Faites défiler l'onglet 11 jusqu'au tableau de passage. Il va du total de l'inventaire au total des comptes, un ajustement par ligne.
-2. Lisez les lignes dans l'ordre : retirer les terres, ajouter les résidents à l'étranger, retirer les non-résidents sur le territoire.
+1. Faites défiler l'onglet 11 jusqu'au tableau de passage. Il part du total de l'inventaire et applique, une ligne à la fois, les différences rencontrées en chemin.
+2. Lisez les lignes dans l'ordre : retirer les terres (étape 1), ajouter les résidents à l'étranger et retirer les non-résidents sur le territoire (étape 5).
 3. La ligne 24 compare le résultat à la somme des activités. La ligne 25 montre la différence, nulle.
 :::
 ::::
@@ -433,7 +535,7 @@ sheet(W, 12, "B6:E10", hit="E10", width=10)
 ```
 :::
 ::: {.column width="52%"}
-1. Ouvrez l'onglet 12. L'attribution conserve chaque total, les parts totalisent 100 %, et le tableau de passage égale la somme des activités.
+1. Ouvrez l'onglet 12. Chaque ligne teste une étape : l'attribution conserve chaque total, les parts totalisent 100 %, et le tableau de passage égale la somme des activités.
 2. Regardez la ligne 10. Elle compare l'inventaire à Summary2. L'écart, `{python} num(val(W, 12, "B10"), 3)` kt, est le N2O de 1.B.2.b.ii, une ligne de la feuille Data que Summary2 ne reprend pas.
 3. La colonne E affiche **OK** car l'écart égale cette ligne connue.
 :::
@@ -443,17 +545,17 @@ sheet(W, 12, "B6:E10", hit="E10", width=10)
 Question ouverte : cette ligne doit-elle entrer dans les comptes comme dans la feuille Data, ou suivre Summary2 ?
 :::
 
-# Ce que montrent les comptes {.theme-section}
+# La question, avec sa réponse {.theme-section}
 
-La question de la première diapositive, avec sa réponse
+De l'inventaire aux comptes
 
 ## Qui émet en `{python} Y`
 
 ```{python}
-charts.emitters(Y, n=10, figsize=(10, 3.8))
+charts.emitters(Y, n=10, figsize=(10, 3.3))
 ```
 
-L'inventaire ne pouvait dire que les procédés qui émettent. Les comptes disent quelles **branches** émettent et combien émettent les **ménages**, pour comparer les émissions à la production et à la valeur ajoutée.
+Nous sommes partis du CO2 des voitures, que l'inventaire ne pouvait pas attribuer. Après les six étapes, les comptes disent quelles **branches** émettent et combien émettent les **ménages**, pour rapprocher les émissions de la production et de la valeur ajoutée.
 
 ## Classeur et pipeline {.concept}
 
