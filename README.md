@@ -4,6 +4,8 @@ Physical energy flow accounts (PEFA) and air emissions accounts (AEA) for Tunisi
 
 Website: <https://renatovargas.github.io/tun-pefa-aea/>
 
+Install uv from: <https://docs.astral.sh/uv/#installation/>
+
 ## Quick start
 
 ```bash
