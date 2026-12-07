@@ -1,0 +1,5 @@
+# Mermaid diagrams of the decks are embedded as SVG (no diagram script in the browser).
+# Les diagrammes Mermaid des présentations sont intégrés en SVG (aucun script de diagramme dans le navigateur).
+format:
+  revealjs:
+    mermaid-format: svg

@@ -135,6 +135,7 @@ L'inventaire enregistre les émissions qui ont lieu sur le territoire national, 
 %%| label: fig-scope
 %%| fig-cap: "Des comptes des émissions atmosphériques au total de l'inventaire : les éléments de passage."
 %%| fig-width: 6.3
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
   AEA["Total des comptes<br/>(branches + ménages,<br/>principe de résidence)"] --> M1["moins les résidents à l'étranger<br/>(transport aérien et maritime)"]
   M1 --> P1["plus les non-résidents<br/>sur le territoire"]

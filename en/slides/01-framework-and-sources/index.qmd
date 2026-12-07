@@ -110,6 +110,7 @@ Where does energy come from, where does it go, and who is responsible for each f
 ## The flows in a picture
 
 ```{mermaid}
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
   ENV1["Environment"] -- "natural inputs" --> IND["Resident industries"]
   ROW1["Rest of the world"] -- "imports" --> IND
@@ -130,11 +131,19 @@ flowchart LR
 ## The physical supply and use table {.concept}
 
 <table class="psut">
-<tr><th></th><th class="block" colspan="5">Supply: who provides</th><th class="gap"></th><th class="block" colspan="5">Use: who receives</th></tr>
-<tr><th></th><th>Industries</th><th>Households</th><th>Accumulation</th><th>Rest of the world</th><th>Environment</th><th class="gap"></th><th>Industries</th><th>Households</th><th>Accumulation</th><th>Rest of the world</th><th>Environment</th></tr>
-<tr><td class="rowhead">Natural inputs</td><td></td><td></td><td></td><td></td><td class="ni">Oil, gas, sun, wind, wood</td><td class="gap"></td><td class="ni">Extraction</td><td></td><td></td><td></td><td></td></tr>
-<tr><td class="rowhead">Energy products</td><td class="ep">Output</td><td></td><td></td><td class="ep">Imports</td><td></td><td class="gap"></td><td class="ep">Intermediate consumption</td><td class="ep">Final consumption</td><td class="ep">Stock changes</td><td class="ep">Exports</td><td></td></tr>
-<tr><td class="rowhead">Energy residuals</td><td class="er">Losses and end use</td><td class="er">End use</td><td></td><td></td><td></td><td class="gap"></td><td></td><td></td><td class="er">Kept in products</td><td></td><td class="er">Heat, losses, flaring</td></tr>
+<tr><th></th><th class="block" colspan="5">Supply: who provides</th></tr>
+<tr><th></th><th>Industries</th><th>Households</th><th>Accumulation</th><th>Rest of the world</th><th>Environment</th></tr>
+<tr><td class="rowhead">Natural inputs</td><td></td><td></td><td></td><td></td><td class="ni">Oil, gas, sun, wind, wood</td></tr>
+<tr><td class="rowhead">Energy products</td><td class="ep">Output</td><td></td><td></td><td class="ep">Imports</td><td></td></tr>
+<tr><td class="rowhead">Energy residuals</td><td class="er">Losses and end use</td><td class="er">End use</td><td></td><td></td><td></td></tr>
+</table>
+
+<table class="psut">
+<tr><th></th><th class="block" colspan="5">Use: who receives</th></tr>
+<tr><th></th><th>Industries</th><th>Households</th><th>Accumulation</th><th>Rest of the world</th><th>Environment</th></tr>
+<tr><td class="rowhead">Natural inputs</td><td class="ni">Extraction</td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="rowhead">Energy products</td><td class="ep">Intermediate consumption</td><td class="ep">Final consumption</td><td class="ep">Stock changes</td><td class="ep">Exports</td><td></td></tr>
+<tr><td class="rowhead">Energy residuals</td><td></td><td></td><td class="er">Kept in products</td><td></td><td class="er">Heat, losses, flaring</td></tr>
 </table>
 
 For every row, **supply equals use**. The columns are the units of the national accounts [@seeaenergy2019; @eurostat2014pefa].
@@ -149,6 +158,7 @@ For every row, **supply equals use**. The columns are the units of the national 
 ## One set of columns, two units {.concept}
 
 ```{mermaid}
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
   SUT["Monetary supply and use tables<br/>value added of industry 23<br/>(million TND)"] --> IND{{"Same industry<br/>same residence"}}
   PEFA["Energy accounts<br/>energy used by industry 23<br/>(TJ)"] --> IND

@@ -111,6 +111,7 @@ Que font le PEFA Converter et I2A, et que laissent-ils au pays ?
 ## Le fonctionnement des outils {.concept}
 
 ```{mermaid}
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
   EB["Bilan énergétique<br/>(format AIE, TJ)"] --> CM{{"Matrice de concordance<br/>flux × produit → activité"}}
   CM --> PSUT["Tableaux des ressources<br/>et des emplois (PJ)"]
@@ -227,6 +228,7 @@ checks.add("factors_sum_to_one",
 ## Des décisions aux produits {.concept}
 
 ```{mermaid}
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
   S["data/sources/<br/>fichiers tels que reçus"] --> P(["Scripts numérotés<br/>01 à 30"])
   L["data/lookups/<br/>décisions et raisons"] --> P

@@ -1,0 +1,27 @@
+---
+title: "Air emissions accounts, step by step"
+toc: false
+---
+
+::::{.slide-embed}
+<iframe class="slide-deck" src="../slides/10-aea-workbook/index.html" title="Air emissions accounts, step by step" loading="lazy"></iframe>
+::::
+
+::::{.slide-links}
+[⛶ Full screen](../slides/10-aea-workbook/index.html){target="_blank"}
+[⬇ Download the workbook (Excel, English)](https://github.com/renatovargas/tun-pefa-aea/raw/main/data/outputs/workbooks/en/aea-2022-step-by-step-en.xlsx){.btn .btn-sm .btn-primary download="aea-2022-step-by-step-en.xlsx"}
+::::
+
+Click inside the slides and use the arrow keys to move. Press `F` for full screen, `S` for the speaker view and `Esc` for an overview. The same workbook exists in French and Arabic on the Downloads page.
+
+## In this presentation
+
+- What the air emissions accounts are: the words of the economy and of emissions, CO2 equivalents, territory and residence
+- Why the inventory goes through several steps to become accounts
+- How to download, open and read the workbook, and how to follow a formula
+- The workbook tab by tab: the inventory as one list, allocation rules, shares, residence, the account, the bridge table and the checks
+- What the accounts show for 2022
+
+## Related page
+
+- [Downloads](../downloads.qmd): the workbooks in the three languages

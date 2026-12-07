@@ -56,12 +56,21 @@ The inventory already counts every tonne. What do the accounts add?
 ## The emissions account as a table {.concept}
 
 <table class="psut">
-<tr><th></th><th class="block" colspan="4">Supply: who emits</th><th class="gap"></th><th class="block">Use: who receives</th></tr>
-<tr><th></th><th>24 industries</th><th>Households: transport</th><th>Households: heating and cooling</th><th>Households: other</th><th class="gap"></th><th>Environment</th></tr>
-<tr><td class="rowhead">CO2</td><td class="er">Fuels, cement</td><td class="er">Cars</td><td class="er">Gas, LPG</td><td></td><td class="gap"></td><td class="er">The atmosphere</td></tr>
-<tr><td class="rowhead">CH4</td><td class="er">Livestock, landfills, gas leaks</td><td></td><td></td><td></td><td class="gap"></td><td class="er">The atmosphere</td></tr>
-<tr><td class="rowhead">N2O</td><td class="er">Soils, manure</td><td></td><td></td><td></td><td class="gap"></td><td class="er">The atmosphere</td></tr>
-<tr><td class="rowhead">Fluorinated gases</td><td class="er">Refrigeration, switchgear</td><td class="er">Car air conditioning</td><td class="er">Refrigerators</td><td class="er">Aerosols</td><td class="gap"></td><td class="er">The atmosphere</td></tr>
+<tr><th></th><th class="block" colspan="4">Supply: who emits</th></tr>
+<tr><th></th><th>24 industries</th><th>Households: transport</th><th>Households: heating and cooling</th><th>Households: other</th></tr>
+<tr><td class="rowhead">CO2</td><td class="er">Fuels, cement</td><td class="er">Cars</td><td class="er">Gas, LPG</td><td></td></tr>
+<tr><td class="rowhead">CH4</td><td class="er">Livestock, landfills, gas leaks</td><td></td><td></td><td></td></tr>
+<tr><td class="rowhead">N2O</td><td class="er">Soils, manure</td><td></td><td></td><td></td></tr>
+<tr><td class="rowhead">Fluorinated gases</td><td class="er">Refrigeration, switchgear</td><td class="er">Car air conditioning</td><td class="er">Refrigerators</td><td class="er">Aerosols</td></tr>
+</table>
+
+<table class="psut">
+<tr><th></th><th class="block">Use: who receives</th></tr>
+<tr><th></th><th>Environment</th></tr>
+<tr><td class="rowhead">CO2</td><td class="er">The atmosphere</td></tr>
+<tr><td class="rowhead">CH4</td><td class="er">The atmosphere</td></tr>
+<tr><td class="rowhead">N2O</td><td class="er">The atmosphere</td></tr>
+<tr><td class="rowhead">Fluorinated gases</td><td class="er">The atmosphere</td></tr>
 </table>
 
 - Emissions are **residuals**, the orange row of the energy table, here split by gas [@seea2014].
@@ -70,6 +79,7 @@ The inventory already counts every tonne. What do the accounts add?
 ## Same total, different question {.concept}
 
 ```{mermaid}
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
   A["Inventory 1.A.3.b<br/>Road transport"] --> H["Accounts: households"]
   A --> T["Accounts: 49 Transport"]

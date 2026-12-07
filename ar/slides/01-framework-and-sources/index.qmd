@@ -112,6 +112,7 @@ scope = dict(inv.group_by("scope").agg(pl.col("kt_co2_eq").sum()).iter_rows())
 ## التدفقات في صورة
 
 ```{mermaid}
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
   ENV1["البيئة"] -- "المدخلات الطبيعية" --> IND["الفروع المقيمة"]
   ROW1["بقية العالم"] -- "الواردات" --> IND
@@ -132,11 +133,19 @@ flowchart LR
 ## الجدول المادي للموارد والاستخدامات {.concept}
 
 <table class="psut">
-<tr><th></th><th class="block" colspan="5">الموارد: من يوفر</th><th class="gap"></th><th class="block" colspan="5">الاستخدامات: من يتلقى</th></tr>
-<tr><th></th><th>الفروع</th><th>الأسر</th><th>التراكم</th><th>بقية العالم</th><th>البيئة</th><th class="gap"></th><th>الفروع</th><th>الأسر</th><th>التراكم</th><th>بقية العالم</th><th>البيئة</th></tr>
-<tr><td class="rowhead">المدخلات الطبيعية</td><td></td><td></td><td></td><td></td><td class="ni">النفط والغاز والشمس والرياح والخشب</td><td class="gap"></td><td class="ni">الاستخراج</td><td></td><td></td><td></td><td></td></tr>
-<tr><td class="rowhead">المنتجات الطاقوية</td><td class="ep">الإنتاج</td><td></td><td></td><td class="ep">الواردات</td><td></td><td class="gap"></td><td class="ep">الاستهلاك الوسيط</td><td class="ep">الاستهلاك النهائي</td><td class="ep">تغير المخزون</td><td class="ep">الصادرات</td><td></td></tr>
-<tr><td class="rowhead">بقايا الطاقة</td><td class="er">الضياع والاستخدام النهائي</td><td class="er">الاستخدام النهائي</td><td></td><td></td><td></td><td class="gap"></td><td></td><td></td><td class="er">محفوظة في المنتجات</td><td></td><td class="er">الحرارة والضياع والحرق</td></tr>
+<tr><th></th><th class="block" colspan="5">الموارد: من يوفر</th></tr>
+<tr><th></th><th>الفروع</th><th>الأسر</th><th>التراكم</th><th>بقية العالم</th><th>البيئة</th></tr>
+<tr><td class="rowhead">المدخلات الطبيعية</td><td></td><td></td><td></td><td></td><td class="ni">النفط والغاز والشمس والرياح والخشب</td></tr>
+<tr><td class="rowhead">المنتجات الطاقوية</td><td class="ep">الإنتاج</td><td></td><td></td><td class="ep">الواردات</td><td></td></tr>
+<tr><td class="rowhead">بقايا الطاقة</td><td class="er">الضياع والاستخدام النهائي</td><td class="er">الاستخدام النهائي</td><td></td><td></td><td></td></tr>
+</table>
+
+<table class="psut">
+<tr><th></th><th class="block" colspan="5">الاستخدامات: من يتلقى</th></tr>
+<tr><th></th><th>الفروع</th><th>الأسر</th><th>التراكم</th><th>بقية العالم</th><th>البيئة</th></tr>
+<tr><td class="rowhead">المدخلات الطبيعية</td><td class="ni">الاستخراج</td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="rowhead">المنتجات الطاقوية</td><td class="ep">الاستهلاك الوسيط</td><td class="ep">الاستهلاك النهائي</td><td class="ep">تغير المخزون</td><td class="ep">الصادرات</td><td></td></tr>
+<tr><td class="rowhead">بقايا الطاقة</td><td></td><td></td><td class="er">محفوظة في المنتجات</td><td></td><td class="er">الحرارة والضياع والحرق</td></tr>
 </table>
 
 لكل سطر، **تساوي الموارد الاستخدامات**. والأعمدة هي وحدات الحسابات القومية [@seeaenergy2019؛ @eurostat2014pefa].
@@ -151,6 +160,7 @@ flowchart LR
 ## مجموعة واحدة من الأعمدة، ووحدتان {.concept}
 
 ```{mermaid}
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
   SUT["جداول الموارد والاستخدامات النقدية<br/>القيمة المضافة للفرع 23<br/>(مليون دينار)"] --> IND{{"الفرع نفسه<br/>والإقامة نفسها"}}
   PEFA["حسابات الطاقة<br/>الطاقة المستخدمة في الفرع 23<br/>(تيراجول)"] --> IND

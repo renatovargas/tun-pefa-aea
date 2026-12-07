@@ -64,12 +64,10 @@ website:
               text: "Indicateurs et perspectives"
             - href: fr/presentations/08-alternative-allocation.qmd
               text: "Émissions : répartition alternative"
-            - href: fr/presentations/09-step-by-step-workbooks.qmd
-              text: "Classeurs pas à pas"
-            - href: fr/presentations/10-pefa-workbook.qmd
-              text: "Classeur de l'énergie, onglet par onglet"
-            - href: fr/presentations/11-aea-workbook.qmd
-              text: "Classeur des émissions, onglet par onglet"
+            - href: fr/presentations/09-pefa-workbook.qmd
+              text: "Les comptes de l'énergie, pas à pas"
+            - href: fr/presentations/10-aea-workbook.qmd
+              text: "Les comptes des émissions, pas à pas"
 
 format:
   html:

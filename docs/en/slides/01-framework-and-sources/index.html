@@ -122,7 +122,7 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-cb3c2849b7ada35417317276fb1d67f3.css">
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-72c40afe7874311677fb9839a75a2712.css">
   <link href="../../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -214,9 +214,7 @@
       margin-right: 0; 
     }
   </style>
-  <script src="../../../site_libs/quarto-diagram/mermaid.min.js"></script>
-  <script src="../../../site_libs/quarto-diagram/mermaid-init.js"></script>
-  <link href="../../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+  <script src="../../../site_libs/quarto-diagram/mermaid-postprocess-shim.js"></script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -382,20 +380,71 @@ Achille Pegoue
 </section>
 <section id="the-flows-in-a-picture" class="slide level2">
 <h2>The flows in a picture</h2>
-<div class="cell" data-reveal="true" data-layout-align="default">
+<div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
 <p></p><figure class=""><p></p>
 <div>
-<pre class="mermaid mermaid-js">flowchart LR
-  ENV1["Environment"] -- "natural inputs" --&gt; IND["Resident industries"]
-  ROW1["Rest of the world"] -- "imports" --&gt; IND
-  IND -- "energy products" --&gt; IND
-  IND -- "energy products" --&gt; HH["Households"]
-  IND -- "exports" --&gt; ROW2["Rest of the world"]
-  IND -- "residuals" --&gt; ENV2["Environment"]
-  HH -- "residuals" --&gt; ENV2
-</pre>
+<svg id="mermaid-figure-1" width="960" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" class="flowchart" style="; display: block; margin: auto auto auto auto" viewbox="0 -1 1171.359375 293.54998779296875" role="graphics-document document" aria-roledescription="flowchart-v2" height="480">
+<style>#mermaid-figure-1{font-size:15px;fill:#191919;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mermaid-figure-1 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mermaid-figure-1 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mermaid-figure-1 .error-icon{fill:hsl(36, 42.8571428571%, 98.137254902%);}#mermaid-figure-1 .error-text{fill:rgb(2.7142857142, 4.3428571428, 6.7857142856);stroke:rgb(2.7142857142, 4.3428571428, 6.7857142856);}#mermaid-figure-1 .edge-thickness-normal{stroke-width:1px;}#mermaid-figure-1 .edge-thickness-thick{stroke-width:3.5px;}#mermaid-figure-1 .edge-pattern-solid{stroke-dasharray:0;}#mermaid-figure-1 .edge-thickness-invisible{stroke-width:0;fill:none;}#mermaid-figure-1 .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-figure-1 .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-figure-1 .marker{fill:#204B92;stroke:#204B92;}#mermaid-figure-1 .marker.cross{stroke:#204B92;}#mermaid-figure-1 svg{font-size:15px;}#mermaid-figure-1 p{margin:0;}#mermaid-figure-1 .label{color:#191919;}#mermaid-figure-1 .cluster-label text{fill:rgb(2.7142857142, 4.3428571428, 6.7857142856);}#mermaid-figure-1 .cluster-label span{color:rgb(2.7142857142, 4.3428571428, 6.7857142856);}#mermaid-figure-1 .cluster-label span p{background-color:transparent;}#mermaid-figure-1 .label text,#mermaid-figure-1 span{fill:#191919;color:#191919;}#mermaid-figure-1 .node rect,#mermaid-figure-1 .node circle,#mermaid-figure-1 .node ellipse,#mermaid-figure-1 .node polygon,#mermaid-figure-1 .node path{fill:#E6ECF5;stroke:#204B92;stroke-width:1px;}#mermaid-figure-1 .rough-node .label text,#mermaid-figure-1 .node .label text,#mermaid-figure-1 .image-shape .label,#mermaid-figure-1 .icon-shape .label{text-anchor:middle;}#mermaid-figure-1 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mermaid-figure-1 .rough-node .label,#mermaid-figure-1 .node .label,#mermaid-figure-1 .image-shape .label,#mermaid-figure-1 .icon-shape .label{text-align:center;}#mermaid-figure-1 .node.clickable{cursor:pointer;}#mermaid-figure-1 .root .anchor path{fill:#204B92!important;stroke-width:0;stroke:#204B92;}#mermaid-figure-1 .arrowheadPath{fill:#0b0b0b;}#mermaid-figure-1 .edgePath .path{stroke:#204B92;stroke-width:2.0px;}#mermaid-figure-1 .flowchart-link{stroke:#204B92;fill:none;}#mermaid-figure-1 .edgeLabel{background-color:hsl(96, 42.8571428571%, 93.137254902%);text-align:center;}#mermaid-figure-1 .edgeLabel p{background-color:hsl(96, 42.8571428571%, 93.137254902%);}#mermaid-figure-1 .edgeLabel rect{opacity:0.5;background-color:hsl(96, 42.8571428571%, 93.137254902%);fill:hsl(96, 42.8571428571%, 93.137254902%);}#mermaid-figure-1 .labelBkg{background-color:rgba(236.0000000001, 245, 230.0000000002, 0.5);}#mermaid-figure-1 .cluster rect{fill:hsl(36, 42.8571428571%, 98.137254902%);stroke:hsl(36, 2.8571428571%, 88.137254902%);stroke-width:1px;}#mermaid-figure-1 .cluster text{fill:rgb(2.7142857142, 4.3428571428, 6.7857142856);}#mermaid-figure-1 .cluster span{color:rgb(2.7142857142, 4.3428571428, 6.7857142856);}#mermaid-figure-1 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-size:12px;background:hsl(36, 42.8571428571%, 98.137254902%);border:1px solid hsl(36, 2.8571428571%, 88.137254902%);border-radius:2px;pointer-events:none;z-index:100;}#mermaid-figure-1 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#191919;}#mermaid-figure-1 rect.text{fill:none;stroke-width:0;}#mermaid-figure-1 .icon-shape,#mermaid-figure-1 .image-shape{background-color:hsl(96, 42.8571428571%, 93.137254902%);text-align:center;}#mermaid-figure-1 .icon-shape p,#mermaid-figure-1 .image-shape p{background-color:hsl(96, 42.8571428571%, 93.137254902%);padding:2px;}#mermaid-figure-1 .icon-shape rect,#mermaid-figure-1 .image-shape rect{opacity:0.5;background-color:hsl(96, 42.8571428571%, 93.137254902%);fill:hsl(96, 42.8571428571%, 93.137254902%);}#mermaid-figure-1 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#mermaid-figure-1 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#mermaid-figure-1 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style>
+<g><marker id="mermaid-1796674936088_flowchart-v2-pointEnd" class="marker flowchart-v2" viewbox="0 0 10 10" refx="5" refy="5" markerunits="userSpaceOnUse" markerwidth="8" markerheight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1796674936088_flowchart-v2-pointStart" class="marker flowchart-v2" viewbox="0 0 10 10" refx="4.5" refy="5" markerunits="userSpaceOnUse" markerwidth="8" markerheight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1796674936088_flowchart-v2-circleEnd" class="marker flowchart-v2" viewbox="0 0 10 10" refx="11" refy="5" markerunits="userSpaceOnUse" markerwidth="11" markerheight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1796674936088_flowchart-v2-circleStart" class="marker flowchart-v2" viewbox="0 0 10 10" refx="-1" refy="5" markerunits="userSpaceOnUse" markerwidth="11" markerheight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1796674936088_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewbox="0 0 11 11" refx="12" refy="5.2" markerunits="userSpaceOnUse" markerwidth="11" markerheight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1796674936088_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewbox="0 0 11 11" refx="-1" refy="5.2" markerunits="userSpaceOnUse" markerwidth="11" markerheight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M168.172,104.675L183.076,104.675C197.979,104.675,227.786,104.675,255.714,108.667C283.641,112.659,309.688,120.643,322.712,124.636L335.735,128.628" id="L_ENV1_IND_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_ENV1_IND_0" data-points="W3sieCI6MTY4LjE3MTg3NSwieSI6MTA0LjY3NTAwMDAwMDc0NTA2fSx7IngiOjI1Ny41OTM3NSwieSI6MTA0LjY3NTAwMDAwMDc0NTA2fSx7IngiOjMzOS41NTk0Nzc2NDU5ODU0LCJ5IjoxMjkuODAwMDAwMDAwNzQ1MDZ9XQ==" marker-end="url(#mermaid-1796674936088_flowchart-v2-pointEnd)"></path><path d="M183.625,207.175L195.953,207.175C208.281,207.175,232.938,207.175,258.219,203.224C283.501,199.272,309.408,191.37,322.361,187.418L335.315,183.467" id="L_ROW1_IND_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_ROW1_IND_0" data-points="W3sieCI6MTgzLjYyNSwieSI6MjA3LjE3NTAwMDAwMDc0NTA2fSx7IngiOjI1Ny41OTM3NSwieSI6MjA3LjE3NTAwMDAwMDc0NTA2fSx7IngiOjMzOS4xNDA3MjA1MDczMzQ5NSwieSI6MTgyLjMwMDAwMDAwMDc0NTA2fV0=" marker-end="url(#mermaid-1796674936088_flowchart-v2-pointEnd)"></path><path d="M458.531,129.8L482.088,111.25C505.646,92.7,552.76,55.6,604.453,37.05C656.145,18.5,712.415,18.5,740.549,18.5L768.684,18.5" id="IND-cyclic-special-1" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="IND-cyclic-special-1" data-points="W3sieCI6NDU4LjUzMTEzMDcyNTAxMDI2LCJ5IjoxMjkuODAwMDAwMDAwNzQ1MDZ9LHsieCI6NTk5Ljg3NSwieSI6MTguNX0seyJ4Ijo3NjguNjg0Mzc0OTk5MjU0OSwieSI6MTguNX1d"></path><path d="M768.784,18.5L796.919,18.5C825.054,18.5,881.324,18.5,935.018,29.959C988.712,41.418,1039.831,64.335,1065.391,75.794L1090.95,87.253" id="IND-cyclic-special-mid" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="IND-cyclic-special-mid" data-points="W3sieCI6NzY4Ljc4NDM3NTAwMDc0NTEsInkiOjE4LjV9LHsieCI6OTM3LjU5Mzc1LCJ5IjoxOC41fSx7IngiOjEwOTAuOTQ5OTk5OTk5MjU1LCJ5Ijo4Ny4yNTI1ODQwMjkzNzIyNn1d"></path><path d="M1090.95,87.297L1065.391,98.756C1039.831,110.215,988.712,133.132,935.01,144.591C881.307,156.05,825.021,156.05,768.734,156.05C712.448,156.05,656.161,156.05,615.177,156.05C574.193,156.05,548.51,156.05,535.669,156.05L522.828,156.05" id="IND-cyclic-special-2" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="IND-cyclic-special-2" data-points="W3sieCI6MTA5MC45NDk5OTk5OTkyNTUsInkiOjg3LjI5NzQxNTk3MTM3Mjh9LHsieCI6OTM3LjU5Mzc1LCJ5IjoxNTYuMDUwMDAwMDAwNzQ1MDZ9LHsieCI6NzY4LjczNDM3NSwieSI6MTU2LjA1MDAwMDAwMDc0NTA2fSx7IngiOjU5OS44NzUsInkiOjE1Ni4wNTAwMDAwMDA3NDUwNn0seyJ4Ijo1MTguODI4MTI1LCJ5IjoxNTYuMDUwMDAwMDAwNzQ1MDZ9XQ==" marker-end="url(#mermaid-1796674936088_flowchart-v2-pointEnd)"></path><path d="M470.04,182.3L491.679,194.967C513.318,207.633,556.597,232.967,594.427,245.633C632.258,258.3,664.641,258.3,680.832,258.3L697.023,258.3" id="L_IND_HH_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_IND_HH_0" data-points="W3sieCI6NDcwLjAzOTczMTA1MTM0NDc1LCJ5IjoxODIuMzAwMDAwMDAwNzQ1MDZ9LHsieCI6NTk5Ljg3NSwieSI6MjU4LjMwMDAwMDAwMDc0NTA2fSx7IngiOjcwMS4wMjM0Mzc1LCJ5IjoyNTguMzAwMDAwMDAwNzQ1MDZ9XQ==" marker-end="url(#mermaid-1796674936088_flowchart-v2-pointEnd)"></path><path d="M500.058,129.8L516.694,123.967C533.33,118.133,566.603,106.467,596.08,100.633C625.557,94.8,651.24,94.8,664.081,94.8L676.922,94.8" id="L_IND_ROW2_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_IND_ROW2_0" data-points="W3sieCI6NTAwLjA1ODAzNTcxNDI4NTcsInkiOjEyOS44MDAwMDAwMDA3NDUwNn0seyJ4Ijo1OTkuODc1LCJ5Ijo5NC44MDAwMDAwMDA3NDUwNn0seyJ4Ijo2ODAuOTIxODc1LCJ5Ijo5NC44MDAwMDAwMDA3NDUwNn1d" marker-end="url(#mermaid-1796674936088_flowchart-v2-pointEnd)"></path><path d="M518.828,172.399L532.336,174.757C545.844,177.116,572.859,181.833,614.51,184.191C656.161,186.55,712.448,186.55,768.734,186.55C825.021,186.55,881.307,186.55,922.309,189.557C963.311,192.564,989.028,198.578,1001.887,201.585L1014.746,204.592" id="L_IND_ENV2_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_IND_ENV2_0" data-points="W3sieCI6NTE4LjgyODEyNSwieSI6MTcyLjM5ODc4NTcyNDYxNDY0fSx7IngiOjU5OS44NzUsInkiOjE4Ni41NTAwMDAwMDA3NDUwNn0seyJ4Ijo3NjguNzM0Mzc1LCJ5IjoxODYuNTUwMDAwMDAwNzQ1MDZ9LHsieCI6OTM3LjU5Mzc1LCJ5IjoxODYuNTUwMDAwMDAwNzQ1MDZ9LHsieCI6MTAxOC42NDA2MjUsInkiOjIwNS41MDMzMTI3OTM1NzQ1N31d" marker-end="url(#mermaid-1796674936088_flowchart-v2-pointEnd)"></path><path d="M836.445,258.3L853.303,258.3C870.161,258.3,903.878,258.3,933.594,255.293C963.311,252.286,989.028,246.272,1001.887,243.265L1014.746,240.258" id="L_HH_ENV2_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_HH_ENV2_0" data-points="W3sieCI6ODM2LjQ0NTMxMjUsInkiOjI1OC4zMDAwMDAwMDA3NDUwNn0seyJ4Ijo5MzcuNTkzNzUsInkiOjI1OC4zMDAwMDAwMDA3NDUwNn0seyJ4IjoxMDE4LjY0MDYyNSwieSI6MjM5LjM0NjY4NzIwNzkxNTU1fV0=" marker-end="url(#mermaid-1796674936088_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g><rect class="background" style="stroke: none"></rect></g><g><rect class="background" style="stroke: none"></rect></g><g class="edgeLabel" transform="translate(257.59375, 104.67500000074506)"><g class="label" data-id="L_ENV1_IND_0" transform="translate(-48.96875, -10.5)"><g><rect class="background" style="" x="-2" y="-1" width="97.9375" height="21"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">natural</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> inputs</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(257.59375, 207.17500000074506)"><g class="label" data-id="L_ROW1_IND_0" transform="translate(-27.4921875, -10.5)"><g><rect class="background" style="" x="-2" y="-1" width="54.984375" height="21"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">imports</tspan></tspan></text></g></g></g><g class="edgeLabel"><g class="label" data-id="IND-cyclic-special-1" transform="translate(0, 0)"><text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"></tspan></text></g></g><g class="edgeLabel" transform="translate(937.59375, 18.5)"><g class="label" data-id="IND-cyclic-special-mid" transform="translate(-56.046875, -10.5)"><g><rect class="background" style="" x="-2" y="-1" width="112.09375" height="21"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">energy</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> products</tspan></tspan></text></g></g></g><g class="edgeLabel"><g class="label" data-id="IND-cyclic-special-2" transform="translate(0, 0)"><text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"></tspan></text></g></g><g class="edgeLabel" transform="translate(599.875, 258.30000000074506)"><g class="label" data-id="L_IND_HH_0" transform="translate(-56.046875, -10.5)"><g><rect class="background" style="" x="-2" y="-1" width="112.09375" height="21"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">energy</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> products</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(599.875, 94.80000000074506)"><g class="label" data-id="L_IND_ROW2_0" transform="translate(-26.9765625, -10.5)"><g><rect class="background" style="" x="-2" y="-1" width="53.953125" height="21"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">exports</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(768.734375, 186.55000000074506)"><g class="label" data-id="L_IND_ENV2_0" transform="translate(-31.6484375, -10.5)"><g><rect class="background" style="" x="-2" y="-1" width="63.296875" height="21"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">residuals</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(937.59375, 258.30000000074506)"><g class="label" data-id="L_HH_ENV2_0" transform="translate(-31.6484375, -10.5)"><g><rect class="background" style="" x="-2" y="-1" width="63.296875" height="21"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">residuals</tspan></tspan></text></g></g></g></g><g class="nodes"><g class="node default" id="flowchart-ENV1-0" transform="translate(95.8125, 104.67500000074506)"><rect class="basic label-container" style="" x="-72.359375" y="-26.25" width="144.71875" height="52.5"></rect><g class="label" style="" transform="translate(-42.359375, -11.25)"><rect></rect><foreignobject width="84.71875" height="22.5">
+<div data-xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;">
+<span class="nodeLabel">
+<p>
+Environment
+</p>
+</span>
+</div>
+</foreignobject></g></g><g class="node default" id="flowchart-IND-1" transform="translate(425.1953125, 156.05000000074506)"><rect class="basic label-container" style="" x="-93.6328125" y="-26.25" width="187.265625" height="52.5"></rect><g class="label" style="" transform="translate(-63.6328125, -11.25)"><rect></rect><foreignobject width="127.265625" height="22.5">
+<div data-xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;">
+<span class="nodeLabel">
+<p>
+Resident industries
+</p>
+</span>
+</div>
+</foreignobject></g></g><g class="node default" id="flowchart-ROW1-2" transform="translate(95.8125, 207.17500000074506)"><rect class="basic label-container" style="" x="-87.8125" y="-26.25" width="175.625" height="52.5"></rect><g class="label" style="" transform="translate(-57.8125, -11.25)"><rect></rect><foreignobject width="115.625" height="22.5">
+<div data-xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;">
+<span class="nodeLabel">
+<p>
+Rest of the world
+</p>
+</span>
+</div>
+</foreignobject></g></g><g class="node default" id="flowchart-HH-7" transform="translate(768.734375, 258.30000000074506)"><rect class="basic label-container" style="" x="-67.7109375" y="-26.25" width="135.421875" height="52.5"></rect><g class="label" style="" transform="translate(-37.7109375, -11.25)"><rect></rect><foreignobject width="75.421875" height="22.5">
+<div data-xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;">
+<span class="nodeLabel">
+<p>
+Households
+</p>
+</span>
+</div>
+</foreignobject></g></g><g class="node default" id="flowchart-ROW2-9" transform="translate(768.734375, 94.80000000074506)"><rect class="basic label-container" style="" x="-87.8125" y="-26.25" width="175.625" height="52.5"></rect><g class="label" style="" transform="translate(-57.8125, -11.25)"><rect></rect><foreignobject width="115.625" height="22.5">
+<div data-xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;">
+<span class="nodeLabel">
+<p>
+Rest of the world
+</p>
+</span>
+</div>
+</foreignobject></g></g><g class="node default" id="flowchart-ENV2-11" transform="translate(1091, 222.42500000074506)"><rect class="basic label-container" style="" x="-72.359375" y="-26.25" width="144.71875" height="52.5"></rect><g class="label" style="" transform="translate(-42.359375, -11.25)"><rect></rect><foreignobject width="84.71875" height="22.5">
+<div data-xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;">
+<span class="nodeLabel">
+<p>
+Environment
+</p>
+</span>
+</div>
+</foreignobject></g></g><g class="label edgeLabel" id="IND---IND---1" transform="translate(768.734375, 18.5)"><rect width="0.1" height="0.1"></rect><g class="label" style="" transform="translate(0, 0)"><rect></rect><foreignobject width="0" height="0">
+<div data-xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 10px; text-align: center;">
+<span class="nodeLabel"></span>
+</div>
+</foreignobject></g></g><g class="label edgeLabel" id="IND---IND---2" transform="translate(1091, 87.27500000037253)"><rect width="0.1" height="0.1"></rect><g class="label" style="" transform="translate(0, 0)"><rect></rect><foreignobject width="0" height="0">
+<div data-xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 10px; text-align: center;">
+<span class="nodeLabel"></span>
+</div>
+</foreignobject></g></g></g></g></g>
+</svg>
 </div>
 <p></p></figure><p></p>
 </div>
@@ -420,31 +469,9 @@ Achille Pegoue
 <th class="block" colspan="5">
 Supply: who provides
 </th>
-<th class="gap">
-</th>
-<th class="block" colspan="5">
-Use: who receives
-</th>
 </tr>
 <tr>
 <th>
-</th>
-<th>
-Industries
-</th>
-<th>
-Households
-</th>
-<th>
-Accumulation
-</th>
-<th>
-Rest of the world
-</th>
-<th>
-Environment
-</th>
-<th class="gap">
 </th>
 <th>
 Industries
@@ -477,19 +504,6 @@ Natural inputs
 <td class="ni">
 Oil, gas, sun, wind, wood
 </td>
-<td class="gap">
-</td>
-<td class="ni">
-Extraction
-</td>
-<td>
-</td>
-<td>
-</td>
-<td>
-</td>
-<td>
-</td>
 </tr>
 <tr>
 <td class="rowhead">
@@ -504,22 +518,6 @@ Output
 </td>
 <td class="ep">
 Imports
-</td>
-<td>
-</td>
-<td class="gap">
-</td>
-<td class="ep">
-Intermediate consumption
-</td>
-<td class="ep">
-Final consumption
-</td>
-<td class="ep">
-Stock changes
-</td>
-<td class="ep">
-Exports
 </td>
 <td>
 </td>
@@ -540,7 +538,73 @@ End use
 </td>
 <td>
 </td>
-<td class="gap">
+</tr>
+</tbody></table>
+<table class="psut">
+<tbody><tr>
+<th>
+</th>
+<th class="block" colspan="5">
+Use: who receives
+</th>
+</tr>
+<tr>
+<th>
+</th>
+<th>
+Industries
+</th>
+<th>
+Households
+</th>
+<th>
+Accumulation
+</th>
+<th>
+Rest of the world
+</th>
+<th>
+Environment
+</th>
+</tr>
+<tr>
+<td class="rowhead">
+Natural inputs
+</td>
+<td class="ni">
+Extraction
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td class="rowhead">
+Energy products
+</td>
+<td class="ep">
+Intermediate consumption
+</td>
+<td class="ep">
+Final consumption
+</td>
+<td class="ep">
+Stock changes
+</td>
+<td class="ep">
+Exports
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td class="rowhead">
+Energy residuals
 </td>
 <td>
 </td>
@@ -569,17 +633,55 @@ Heat, losses, flaring
 </section>
 <section id="one-set-of-columns-two-units" class="slide level2 concept">
 <h2>One set of columns, two units</h2>
-<div class="cell" data-reveal="true" data-layout-align="default">
+<div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
 <p></p><figure class=""><p></p>
 <div>
-<pre class="mermaid mermaid-js">flowchart LR
-  SUT["Monetary supply and use tables&lt;br/&gt;value added of industry 23&lt;br/&gt;(million TND)"] --&gt; IND{{"Same industry&lt;br/&gt;same residence"}}
-  PEFA["Energy accounts&lt;br/&gt;energy used by industry 23&lt;br/&gt;(TJ)"] --&gt; IND
-  AEA["Emissions accounts&lt;br/&gt;emissions of industry 23&lt;br/&gt;(kt CO2 eq)"] --&gt; IND
-  IND --&gt; R["Energy intensity, emission intensity,&lt;br/&gt;input-output and scenario models"]
-</pre>
+<svg id="mermaid-figure-2" width="960" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" class="flowchart" style="; display: block; margin: auto auto auto auto" viewbox="0 0 800.8645629882812 431" role="graphics-document document" aria-roledescription="flowchart-v2" height="480">
+<style>#mermaid-figure-2{font-size:15px;fill:#191919;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mermaid-figure-2 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mermaid-figure-2 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mermaid-figure-2 .error-icon{fill:hsl(36, 42.8571428571%, 98.137254902%);}#mermaid-figure-2 .error-text{fill:rgb(2.7142857142, 4.3428571428, 6.7857142856);stroke:rgb(2.7142857142, 4.3428571428, 6.7857142856);}#mermaid-figure-2 .edge-thickness-normal{stroke-width:1px;}#mermaid-figure-2 .edge-thickness-thick{stroke-width:3.5px;}#mermaid-figure-2 .edge-pattern-solid{stroke-dasharray:0;}#mermaid-figure-2 .edge-thickness-invisible{stroke-width:0;fill:none;}#mermaid-figure-2 .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-figure-2 .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-figure-2 .marker{fill:#204B92;stroke:#204B92;}#mermaid-figure-2 .marker.cross{stroke:#204B92;}#mermaid-figure-2 svg{font-size:15px;}#mermaid-figure-2 p{margin:0;}#mermaid-figure-2 .label{color:#191919;}#mermaid-figure-2 .cluster-label text{fill:rgb(2.7142857142, 4.3428571428, 6.7857142856);}#mermaid-figure-2 .cluster-label span{color:rgb(2.7142857142, 4.3428571428, 6.7857142856);}#mermaid-figure-2 .cluster-label span p{background-color:transparent;}#mermaid-figure-2 .label text,#mermaid-figure-2 span{fill:#191919;color:#191919;}#mermaid-figure-2 .node rect,#mermaid-figure-2 .node circle,#mermaid-figure-2 .node ellipse,#mermaid-figure-2 .node polygon,#mermaid-figure-2 .node path{fill:#E6ECF5;stroke:#204B92;stroke-width:1px;}#mermaid-figure-2 .rough-node .label text,#mermaid-figure-2 .node .label text,#mermaid-figure-2 .image-shape .label,#mermaid-figure-2 .icon-shape .label{text-anchor:middle;}#mermaid-figure-2 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mermaid-figure-2 .rough-node .label,#mermaid-figure-2 .node .label,#mermaid-figure-2 .image-shape .label,#mermaid-figure-2 .icon-shape .label{text-align:center;}#mermaid-figure-2 .node.clickable{cursor:pointer;}#mermaid-figure-2 .root .anchor path{fill:#204B92!important;stroke-width:0;stroke:#204B92;}#mermaid-figure-2 .arrowheadPath{fill:#0b0b0b;}#mermaid-figure-2 .edgePath .path{stroke:#204B92;stroke-width:2.0px;}#mermaid-figure-2 .flowchart-link{stroke:#204B92;fill:none;}#mermaid-figure-2 .edgeLabel{background-color:hsl(96, 42.8571428571%, 93.137254902%);text-align:center;}#mermaid-figure-2 .edgeLabel p{background-color:hsl(96, 42.8571428571%, 93.137254902%);}#mermaid-figure-2 .edgeLabel rect{opacity:0.5;background-color:hsl(96, 42.8571428571%, 93.137254902%);fill:hsl(96, 42.8571428571%, 93.137254902%);}#mermaid-figure-2 .labelBkg{background-color:rgba(236.0000000001, 245, 230.0000000002, 0.5);}#mermaid-figure-2 .cluster rect{fill:hsl(36, 42.8571428571%, 98.137254902%);stroke:hsl(36, 2.8571428571%, 88.137254902%);stroke-width:1px;}#mermaid-figure-2 .cluster text{fill:rgb(2.7142857142, 4.3428571428, 6.7857142856);}#mermaid-figure-2 .cluster span{color:rgb(2.7142857142, 4.3428571428, 6.7857142856);}#mermaid-figure-2 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-size:12px;background:hsl(36, 42.8571428571%, 98.137254902%);border:1px solid hsl(36, 2.8571428571%, 88.137254902%);border-radius:2px;pointer-events:none;z-index:100;}#mermaid-figure-2 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#191919;}#mermaid-figure-2 rect.text{fill:none;stroke-width:0;}#mermaid-figure-2 .icon-shape,#mermaid-figure-2 .image-shape{background-color:hsl(96, 42.8571428571%, 93.137254902%);text-align:center;}#mermaid-figure-2 .icon-shape p,#mermaid-figure-2 .image-shape p{background-color:hsl(96, 42.8571428571%, 93.137254902%);padding:2px;}#mermaid-figure-2 .icon-shape rect,#mermaid-figure-2 .image-shape rect{opacity:0.5;background-color:hsl(96, 42.8571428571%, 93.137254902%);fill:hsl(96, 42.8571428571%, 93.137254902%);}#mermaid-figure-2 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#mermaid-figure-2 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#mermaid-figure-2 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style>
+<g><marker id="mermaid-1796674936293_flowchart-v2-pointEnd" class="marker flowchart-v2" viewbox="0 0 10 10" refx="5" refy="5" markerunits="userSpaceOnUse" markerwidth="8" markerheight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1796674936293_flowchart-v2-pointStart" class="marker flowchart-v2" viewbox="0 0 10 10" refx="4.5" refy="5" markerunits="userSpaceOnUse" markerwidth="8" markerheight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1796674936293_flowchart-v2-circleEnd" class="marker flowchart-v2" viewbox="0 0 10 10" refx="11" refy="5" markerunits="userSpaceOnUse" markerwidth="11" markerheight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1796674936293_flowchart-v2-circleStart" class="marker flowchart-v2" viewbox="0 0 10 10" refx="-1" refy="5" markerunits="userSpaceOnUse" markerwidth="11" markerheight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1796674936293_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewbox="0 0 11 11" refx="12" refy="5.2" markerunits="userSpaceOnUse" markerwidth="11" markerheight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1796674936293_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewbox="0 0 11 11" refx="-1" refy="5.2" markerunits="userSpaceOnUse" markerwidth="11" markerheight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M268,68L272.167,68C276.333,68,284.667,68,303.064,88.99C321.462,109.98,349.924,151.959,364.155,172.949L378.385,193.939" id="L_SUT_IND_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_SUT_IND_0" data-points="W3sieCI6MjY4LCJ5Ijo2OH0seyJ4IjoyOTMsInkiOjY4fSx7IngiOjM4MC42MzAxMjQyNDk3OTYyNywieSI6MTk3LjI1fV0=" marker-end="url(#mermaid-1796674936293_flowchart-v2-pointEnd)"></path><path d="M257.984,226.75L263.82,226.75C269.656,226.75,281.328,226.75,290.748,226.82C300.167,226.891,307.334,227.031,310.917,227.101L314.501,227.172" id="L_PEFA_IND_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_PEFA_IND_0" data-points="W3sieCI6MjU3Ljk4NDM3NSwieSI6MjI2Ljc1fSx7IngiOjI5MywieSI6MjI2Ljc1fSx7IngiOjMxOC41LCJ5IjoyMjcuMjV9XQ==" marker-end="url(#mermaid-1796674936293_flowchart-v2-pointEnd)"></path><path d="M248.406,374.25L255.839,374.25C263.271,374.25,278.135,374.25,299.52,355.287C320.904,336.324,348.807,298.398,362.759,279.435L376.711,260.472" id="L_AEA_IND_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_AEA_IND_0" data-points="W3sieCI6MjQ4LjQwNjI1LCJ5IjozNzQuMjV9LHsieCI6MjkzLCJ5IjozNzQuMjV9LHsieCI6Mzc5LjA4MTY1NDA0NzU2MTg3LCJ5IjoyNTcuMjV9XQ==" marker-end="url(#mermaid-1796674936293_flowchart-v2-pointEnd)"></path><path d="M483.365,227.25L487.448,227.167C491.531,227.083,499.698,226.917,507.281,226.833C514.865,226.75,521.865,226.75,525.365,226.75L528.865,226.75" id="L_IND_R_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_IND_R_0" data-points="W3sieCI6NDgzLjM2NDU4MzMzMzMzMzMsInkiOjIyNy4yNX0seyJ4Ijo1MDcuODY0NTc4MjQ3MDcwMywieSI6MjI2Ljc1fSx7IngiOjUzMi44NjQ1NzgyNDcwNzAzLCJ5IjoyMjYuNzV9XQ==" marker-end="url(#mermaid-1796674936293_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g><rect class="background" style="stroke: none"></rect></g><g><rect class="background" style="stroke: none"></rect></g><g><rect class="background" style="stroke: none"></rect></g><g><rect class="background" style="stroke: none"></rect></g><g class="edgeLabel"><g class="label" data-id="L_SUT_IND_0" transform="translate(0, 0)"><text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"></tspan></text></g></g><g class="edgeLabel"><g class="label" data-id="L_PEFA_IND_0" transform="translate(0, 0)"><text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"></tspan></text></g></g><g class="edgeLabel"><g class="label" data-id="L_AEA_IND_0" transform="translate(0, 0)"><text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"></tspan></text></g></g><g class="edgeLabel"><g class="label" data-id="L_IND_R_0" transform="translate(0, 0)"><text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"></tspan></text></g></g></g><g class="nodes"><g class="node default" id="flowchart-SUT-0" transform="translate(138, 68)"><rect class="basic label-container" style="" x="-130" y="-60" width="260" height="120"></rect><g class="label" style="" transform="translate(-100, -45)"><rect></rect><foreignobject width="200" height="90">
+<div data-xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;">
+<span class="nodeLabel">
+<p>
+Monetary supply and use tables<br>value added of industry 23<br>(million TND)
+</p>
+</span>
+</div>
+</foreignobject></g></g><g class="node default" id="flowchart-IND-1" transform="translate(400.43228912353516, 226.75)"><g class="basic label-container"><path d="M-67.43229166666667 -30 C-40.58749689343442 -30, -13.742702120202168 -30, 0 -30 C18.12714213829416 -30, 36.25428427658832 -30, 67.43229166666667 -30 C70.5028026909509 -23.858977951431548, 73.57331371523512 -17.717955902863096, 82.43229166666667 0 C76.82967232381328 11.205238685706771, 71.2270529809599 22.410477371413542, 67.43229166666667 30 C51.83180612936883 30, 36.231320592070986 30, 0 30 C-15.658596440311214 30, -31.31719288062243 30, -67.43229166666667 30 C-71.03120455018023 22.802174232972884, -74.63011743369378 15.60434846594577, -82.43229166666667 0 C-78.0265828252984 -8.811417682736534, -73.62087398393014 -17.62283536547307, -67.43229166666667 -30" stroke="none" stroke-width="0" fill="#E6ECF5" style=""></path><path d="M-67.43229166666667 -30 C-53.021919931712134 -30, -38.611548196757596 -30, 0 -30 M-67.43229166666667 -30 C-40.776973994530586 -30, -14.1216563223945 -30, 0 -30 M0 -30 C20.23228333222849 -30, 40.46456666445698 -30, 67.43229166666667 -30 M0 -30 C17.4110133423035 -30, 34.822026684607 -30, 67.43229166666667 -30 M67.43229166666667 -30 C71.53371889590906 -21.79714554151523, 75.63514612515144 -13.594291083030463, 82.43229166666667 0 M67.43229166666667 -30 C73.06817155484688 -18.728240223639588, 78.70405144302708 -7.456480447279173, 82.43229166666667 0 M82.43229166666667 0 C78.53620205984814 7.7921792136370644, 74.6401124530296 15.584358427274129, 67.43229166666667 30 M82.43229166666667 0 C77.41159330119389 10.041396730945559, 72.39089493572111 20.082793461891118, 67.43229166666667 30 M67.43229166666667 30 C51.30391022989107 30, 35.175528793115475 30, 0 30 M67.43229166666667 30 C45.45898311556985 30, 23.48567456447303 30, 0 30 M0 30 C-20.27915922968339 30, -40.55831845936678 30, -67.43229166666667 30 M0 30 C-18.757693275710682 30, -37.515386551421365 30, -67.43229166666667 30 M-67.43229166666667 30 C-72.06751637399111 20.72955058535112, -76.70274108131555 11.45910117070224, -82.43229166666667 0 M-67.43229166666667 30 C-72.8100044771338 19.244574379065725, -78.18771728760095 8.489148758131453, -82.43229166666667 0 M-82.43229166666667 0 C-77.06673305150204 -10.73111723032926, -71.70117443633741 -21.46223446065852, -67.43229166666667 -30 M-82.43229166666667 0 C-77.94100325756172 -8.98257681820991, -73.44971484845676 -17.96515363641982, -67.43229166666667 -30" stroke="#204B92" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""></path></g><g class="label" style="" transform="translate(-51.90625, -22.5)"><rect></rect><foreignobject width="103.8125" height="45">
+<div data-xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;">
+<span class="nodeLabel">
+<p>
+Same industry<br>same residence
+</p>
+</span>
+</div>
+</foreignobject></g></g><g class="node default" id="flowchart-PEFA-2" transform="translate(138, 226.75)"><rect class="basic label-container" style="" x="-119.984375" y="-48.75" width="239.96875" height="97.5"></rect><g class="label" style="" transform="translate(-89.984375, -33.75)"><rect></rect><foreignobject width="179.96875" height="67.5">
+<div data-xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;">
+<span class="nodeLabel">
+<p>
+Energy accounts<br>energy used by industry 23<br>(TJ)
+</p>
+</span>
+</div>
+</foreignobject></g></g><g class="node default" id="flowchart-AEA-4" transform="translate(138, 374.25)"><rect class="basic label-container" style="" x="-110.40625" y="-48.75" width="220.8125" height="97.5"></rect><g class="label" style="" transform="translate(-80.40625, -33.75)"><rect></rect><foreignobject width="160.8125" height="67.5">
+<div data-xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;">
+<span class="nodeLabel">
+<p>
+Emissions accounts<br>emissions of industry 23<br>(kt CO2 eq)
+</p>
+</span>
+</div>
+</foreignobject></g></g><g class="node default" id="flowchart-R-7" transform="translate(662.8645782470703, 226.75)"><rect class="basic label-container" style="" x="-130" y="-60" width="260" height="120"></rect><g class="label" style="" transform="translate(-100, -45)"><rect></rect><foreignobject width="200" height="90">
+<div data-xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;">
+<span class="nodeLabel">
+<p>
+Energy intensity, emission intensity,<br>input-output and scenario models
+</p>
+</span>
+</div>
+</foreignobject></g></g></g></g></g>
+</svg>
 </div>
 <p></p></figure><p></p>
 </div>
@@ -831,7 +933,7 @@ Non-resident unit
 </section>
 <section id="production-and-imports" class="slide level2">
 <h2>Production and imports</h2>
-<div id="83bd1a3a" class="cell" data-fig-height="3.6" data-fig-width="9" data-execution_count="3">
+<div id="1db10bf0" class="cell" data-fig-height="3.6" data-fig-width="9" data-execution_count="3">
 <div class="cell-output cell-output-display" data-execution_count="3">
 <div>
 <figure>
@@ -871,7 +973,7 @@ Non-resident unit
 </section>
 <section id="emissions-by-gas" class="slide level2">
 <h2>Emissions by gas</h2>
-<div id="b9ca0f0c" class="cell" data-fig-height="3.8" data-fig-width="9" data-execution_count="4">
+<div id="877cabe2" class="cell" data-fig-height="3.8" data-fig-width="9" data-execution_count="4">
 <div class="cell-output cell-output-display" data-execution_count="4">
 <div>
 <figure>

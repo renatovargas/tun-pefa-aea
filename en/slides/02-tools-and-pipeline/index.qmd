@@ -111,6 +111,7 @@ What do the PEFA Converter and I2A do, and what do they leave to the country?
 ## How the tools work {.concept}
 
 ```{mermaid}
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
   EB["Energy balance<br/>(IEA layout, TJ)"] --> CM{{"Concordance matrix<br/>flow × product → activity"}}
   CM --> PSUT["Supply and use<br/>tables (PJ)"]
@@ -227,6 +228,7 @@ checks.add("factors_sum_to_one",
 ## From decisions to products {.concept}
 
 ```{mermaid}
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
   S["data/sources/<br/>files as received"] --> P(["Numbered scripts<br/>01 to 30"])
   L["data/lookups/<br/>decisions and reasons"] --> P

@@ -131,6 +131,7 @@ The accounts follow the principle of conservation of energy. Energy is neither c
 %%| label: fig-flows
 %%| fig-cap: "Energy flows recorded in the physical energy flow accounts."
 %%| fig-width: 6.3
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
   ENV1["Environment"] -- "natural inputs<br/>(crude oil, gas, sun, wind, biomass)" --> IND["Resident industries"]
   ROW1["Rest of the world"] -- "imports of<br/>energy products" --> IND
@@ -184,6 +185,7 @@ The **greenhouse gas inventory** in the common reporting tables (CRT) of the Uni
 %%| label: fig-pipeline
 %%| fig-cap: "Steps of the compilation of the energy accounts. Numbers are those of the scripts."
 %%| fig-width: 6.3
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
   B["Energy balances<br/>(ONEM)"] --> S01["01 extract"]
   T["Supply and use<br/>tables (INS)"] --> S03["03 extract"]

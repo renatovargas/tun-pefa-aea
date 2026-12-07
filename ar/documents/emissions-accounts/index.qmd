@@ -141,6 +141,7 @@ gt(scripts)
 %%| label: fig-scope
 %%| fig-cap: "من حسابات انبعاثات الهواء إلى مجموع الجرد: بنود الربط."
 %%| fig-width: 6.3
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
   AEA["مجموع الحسابات<br/>(الفروع + الأسر،<br/>مبدأ الإقامة)"] --> M1["ناقص المقيمين في الخارج<br/>(النقل الجوي والبحري)"]
   M1 --> P1["زائد غير المقيمين<br/>على التراب الوطني"]

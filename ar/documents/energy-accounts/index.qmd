@@ -140,6 +140,7 @@ gt(scripts)
 %%| label: fig-flows
 %%| fig-cap: "تدفقات الطاقة المسجلة في حسابات التدفقات المادية للطاقة."
 %%| fig-width: 6.3
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
   ENV1["البيئة"] -- "المدخلات الطبيعية<br/>(نفط خام، غاز، شمس، رياح، كتلة حيوية)" --> IND["فروع النشاط المقيمة"]
   ROW1["بقية العالم"] -- "واردات<br/>المنتجات الطاقوية" --> IND
@@ -193,6 +194,7 @@ gt(sources)
 %%| label: fig-pipeline
 %%| fig-cap: "خطوات إعداد حسابات الطاقة. الأرقام هي أرقام البرامج."
 %%| fig-width: 6.3
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
   B["موازين الطاقة<br/>(المرصد)"] --> S01["01 استخراج"]
   T["جداول الموارد<br/>والاستخدامات (المعهد)"] --> S03["03 استخراج"]

@@ -1,0 +1,27 @@
+---
+title: "Energy accounts, step by step"
+toc: false
+---
+
+::::{.slide-embed}
+<iframe class="slide-deck" src="../slides/09-pefa-workbook/index.html" title="Energy accounts, step by step" loading="lazy"></iframe>
+::::
+
+::::{.slide-links}
+[⛶ Full screen](../slides/09-pefa-workbook/index.html){target="_blank"}
+[⬇ Download the workbook (Excel, English)](https://github.com/renatovargas/tun-pefa-aea/raw/main/data/outputs/workbooks/en/pefa-2022-step-by-step-en.xlsx){.btn .btn-sm .btn-primary download="pefa-2022-step-by-step-en.xlsx"}
+::::
+
+Click inside the slides and use the arrow keys to move. Press `F` for full screen, `S` for the speaker view and `Esc` for an overview. The same workbook exists in French and Arabic on the Downloads page.
+
+## In this presentation
+
+- What the energy accounts are: the words of the economy and of energy, the three kinds of flows and the physical supply and use table
+- Why the energy balance goes through several steps to become accounts
+- How to download, open and read the workbook, and how to follow a formula
+- The workbook tab by tab: units, correspondences, shares, supply and use tables, residuals and checks
+- What the accounts show for 2022
+
+## Related page
+
+- [Downloads](../downloads.qmd): the workbooks in the three languages

@@ -129,6 +129,7 @@ How do the accounts become a regular statistical product?
 ## An annual cycle
 
 ```{mermaid}
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
   A["New balance (ONEM),<br/>inventory (ANME),<br/>SUT (INS)"] --> B["Add files to<br/>data/sources/"]
   B --> C["Run the pipeline<br/>and its checks"]
