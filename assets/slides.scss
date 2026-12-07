@@ -470,7 +470,17 @@ html:lang(ar) .reveal section.script > h2::before { content: "في خط المع
     color: $theme-IMFblue;
   }
   &.chain span.end { background-color: $theme-IMFblue; color: white; }
+
   span small, span em { display: block; font-size: 0.8em; font-weight: 400; font-style: normal; opacity: 0.85; }
+}
+
+// In Arabic the chain reads from right to left, so the arrows point left.
+// En arabe, la chaîne se lit de droite à gauche : les flèches pointent à gauche.
+.reveal.rtl .roadmap.chain span:not(:last-child)::after {
+  content: "←";
+  float: left;
+  margin-right: 0;
+  margin-left: -0.75em;
 }
 
 // Schematic supply and use tables: grey labels, coloured cells where entries exist.

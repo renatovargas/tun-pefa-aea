@@ -39,27 +39,39 @@ n_ok, n_checks = int(ok["passed"].sum()), ok.height
 factor = val(W, 2, "Z4")
 fills = {"source": "#DDEBF7", "formula": "#FFFFFF", "decision": "#FFF2CC", "share": "#E4DFEC", "special": "#FCE4D6",
          "total": "#E7E6E6", "result": "#E2EFDA", "check": "#C6EFCE"}
+STEPS = ["1 Lire, convertir, contrôler", "2 Produits", "3 Branches", "4 Parts", "5 Ressources et emplois", "6 Contrôles"]
+
+def steps(n):
+    cls = lambda i: "now" if i == n else ("done" if i < n else "")
+    spans = "".join(f'<span class="{cls(i)}">{s}</span>' for i, s in enumerate(STEPS, 1))
+    return HTML(f'<div class="roadmap chain"><p>{spans}</p></div>')
 ```
 
-## Ce que couvre cette présentation {.theme-content}
+## Le fil de cette présentation {.theme-content}
 
-1. Ce que sont les comptes de l'énergie, les mots qu'ils emploient et les questions auxquelles ils répondent.
-2. Pourquoi le bilan énergétique doit passer par plusieurs étapes pour devenir des comptes.
-3. Comment télécharger, ouvrir et lire le classeur de `{python} Y`.
-4. Le classeur onglet par onglet, du bilan tel que reçu jusqu'aux contrôles.
+1. Nous partons d'une question à laquelle le bilan énergétique ne sait pas répondre.
+2. Nous regardons les comptes de l'énergie, qui y répondent, pour savoir où nous allons.
+3. Nous plaçons le bilan et les comptes côte à côte. Chaque différence entre eux devient une étape.
+4. Nous suivons les six étapes une à une dans le classeur de `{python} Y`, et voyons comment chaque formule fait ce que son étape demande.
 
-# Ce que sont les comptes de l'énergie {.theme-section}
+# Où nous voulons arriver {.theme-section}
 
-Les questions auxquelles ils répondent, et les mots qu'ils emploient
+Une question, et les comptes qui y répondent
 
-## Pourquoi des comptes de l'énergie ? {.concept}
+## Une question à laquelle le bilan ne répond pas {.concept}
 
-- Le bilan énergétique répond à des questions sur l'**énergie** : combien de gasoil le pays importe, combien d'électricité produisent les centrales, combien de carburant brûle le transport routier.
-- La politique économique et climatique pose des questions sur les **activités économiques** : combien d'énergie chaque branche utilise pour produire un dinar de valeur ajoutée, quelles branches dépendent du carburant importé, combien d'énergie utilisent les ménages.
-- Les comptes de l'énergie répondent à ces questions. Ils enregistrent l'énergie pour les **branches et les ménages** de la comptabilité nationale [@seeaenergy2019; @eurostat2014pefa].
-- Ils suivent le Système de comptabilité environnementale et économique (SCEE), une norme statistique internationale adoptée par les Nations Unies [@seea2014].
+- Le bilan énergétique de `{python} Y` indique que le transport routier a brûlé `{python} num(val(W, 1, "L47"))` milliers de tonnes d'équivalent pétrole (ktep) de gasoil.
+- Le transport routier est pourtant un usage de l'énergie. Les camions des agriculteurs, les bus des entreprises de transport et les voitures des familles brûlent tous ce gasoil.
+- Le bilan ne peut donc pas dire combien d'énergie utilise l'agriculture, ni les ménages, et nous ne pouvons pas rapprocher l'énergie de la valeur ajoutée ou du revenu des ménages.
+- Notre but est d'**exprimer l'information du bilan énergétique dans les termes de la comptabilité nationale** : par branche, et pour les ménages [@seeaenergy2019].
 
-## Les mots de l'économie {.concept}
+## Deux vocabulaires {.concept}
+
+- Pour traduire le bilan, il nous faut les mots des deux côtés.
+- La comptabilité nationale décrit **qui** agit dans l'économie. Le bilan énergétique décrit **ce qui** circule, et comment.
+- Les deux diapositives suivantes donnent chaque vocabulaire. Les comptes emploieront les mots de la première pour décrire les flux de la seconde.
+
+## Les mots de la comptabilité nationale {.concept}
 
 | Mot | Sens |
 |:--|:------|
@@ -83,13 +95,15 @@ Les questions auxquelles ils répondent, et les mots qu'ils emploient
 
 : {tbl-colwidths="[25,75]"}
 
-## Trois sortes de flux d'énergie {.concept}
+## Le voyage de l'énergie {.concept}
 
-- L'**énergie issue des ressources naturelles** passe de l'environnement à l'économie : pétrole brut et gaz à l'extraction, soleil, vent, biomasse.
-- Les **produits énergétiques** circulent dans l'économie. Ils sont produits, échangés, transformés et utilisés : gaz naturel, gasoil, électricité.
-- Les **résidus d'énergie** retournent à l'environnement : chaleur de la combustion, électricité perdue sur le réseau, gaz torché au puits.
+- Avec les deux vocabulaires, nous pouvons suivre l'énergie depuis son entrée dans l'économie jusqu'à sa sortie.
+- Elle **entre** sous forme de ressources naturelles : pétrole brut et gaz à l'extraction, soleil, vent, biomasse. Les importations font aussi entrer de l'énergie depuis le reste du monde.
+- Elle **circule** sous forme de produits énergétiques. Les branches les produisent, les échangent, les transforment et les utilisent ; les ménages les utilisent aussi.
+- Elle **sort** sous forme de résidus : chaleur de la combustion, électricité perdue sur le réseau, gaz torché au puits.
+- La diapositive suivante dessine ce voyage. Les comptes enregistrent chacune de ses flèches.
 
-## Les flux en image {.concept}
+## Le voyage en image {.concept}
 
 ```{mermaid}
 %%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
@@ -110,9 +124,9 @@ flowchart LR
   class ROW1,ROW2 row
 ```
 
-L'énergie entre depuis l'environnement (vert) et depuis l'étranger (gris). Les branches (bleu) la transforment et la transmettent à d'autres branches et aux ménages (violet). À la fin, elle retourne entièrement à l'environnement sous forme de résidus.
+L'énergie entre depuis l'environnement (vert) et depuis l'étranger (gris). Les branches (bleu) la transforment et la transmettent à d'autres branches et aux ménages (violet). À la fin, elle retourne entièrement à l'environnement sous forme de résidus. Pour enregistrer ces flèches, les comptes utilisent un tableau.
 
-## Le tableau physique des ressources et des emplois {.concept}
+## Chaque flèche devient une case {.concept}
 
 <table class="psut">
 <tr><th></th><th class="block" colspan="5">Ressources : qui fournit</th></tr>
@@ -130,23 +144,23 @@ L'énergie entre depuis l'environnement (vert) et depuis l'étranger (gris). Les
 <tr><td class="rowhead">Résidus d'énergie</td><td></td><td></td><td class="er">Conservés dans des produits</td><td></td><td class="er">Chaleur, pertes, torchage</td></tr>
 </table>
 
-Pour chaque ligne, **les ressources égalent les emplois** [@seeaenergy2019; @eurostat2014pefa].
+Les colonnes sont les unités de la comptabilité nationale ; les lignes sont les trois sortes de flux. C'est le **tableau physique des ressources et des emplois** [@seeaenergy2019; @eurostat2014pefa].
 
-## Lecture du tableau {.concept}
+## Comment lire le tableau {.concept}
 
-- **Vert** : l'environnement fournit les ressources naturelles, et la branche qui les extrait les reçoit.
-- **Bleu** : les produits énergétiques sont produits ou importés, puis consommés, stockés ou exportés, comme dans les tableaux des ressources et des emplois en dinars.
-- **Orange** : tout emploi d'énergie revient à l'environnement sous forme de résidu, ou reste dans des produits comme le bitume.
-- Une case grise est un flux que le cadre exclut. Chaque case colorée est un nombre que le classeur trouve dans les sources.
+- Lisez chaque case colorée comme une phrase. **Vert** : l'environnement fournit les ressources naturelles, et la branche qui les extrait les utilise.
+- **Bleu** : les branches et les importations fournissent les produits énergétiques ; les branches, les ménages, les stocks et les exportations les utilisent. Ce sont les mêmes colonnes que dans le tableau des ressources et des emplois en dinars.
+- **Orange** : tout emploi d'énergie revient sous forme de résidu, que l'environnement reçoit.
+- Pour chaque ligne, **les ressources égalent les emplois**. Chaque case orange découle d'une simple loi de la physique.
 
-## L'énergie se conserve {.concept}
+## Pourquoi des résidus : l'énergie se conserve {.concept}
 
-- L'énergie n'est ni créée ni détruite ; elle change de forme [@seeaenergy2019].
-- Une centrale brûle du gaz. Une partie de l'énergie devient de l'**électricité**, un produit ; le reste se perd en **chaleur**, un résidu.
-- Un ménage utilise cette électricité, et son énergie finit elle aussi en **chaleur résiduelle**.
-- Chaque emploi d'énergie a donc un résidu correspondant. C'est pourquoi les totaux des tableaux dépassent l'énergie réellement consommée.
+- L'énergie n'est ni créée ni détruite ; elle change seulement de forme [@seeaenergy2019].
+- Une centrale brûle du gaz. Une partie de l'énergie devient de l'**électricité**, un produit. Le reste s'échappe en **chaleur**, un résidu.
+- Un ménage utilise ensuite cette électricité, et son énergie finit elle aussi en **chaleur**.
+- Chaque emploi d'énergie a donc un résidu correspondant. C'est pourquoi les comptes enregistrent des résidus, et pourquoi leurs totaux dépassent l'énergie réellement consommée.
 
-## Territoire et résidence {.concept}
+## Qui compte : territoire et résidence {.concept}
 
 <table class="residence">
 <tr><th></th><th>Sur le territoire tunisien</th><th>À l'étranger</th></tr>
@@ -154,22 +168,24 @@ Pour chaque ligne, **les ressources égalent les emplois** [@seeaenergy2019; @eu
 <tr><th>Unité non résidente</th><td class="territory"><b>Bilan seulement</b>Un navire étranger qui fait le plein à Radès</td><td class="none"><b>Ni l'un ni l'autre</b>Une compagnie aérienne étrangère qui fait le plein à Lyon</td></tr>
 </table>
 
-- Le bilan énergétique suit le **territoire** ; les comptes suivent la **résidence**, comme la comptabilité nationale [@eurostat2014pefa].
-- Dans le classeur, le carburant vendu au transport international (soutes) va à la branche des transports (49). On suppose qu'il est acheté par des transporteurs résidents.
+- Le tableau a une règle de plus. Comme les comptes parlent la langue de la comptabilité nationale, ils suivent la **résidence**, tandis que le bilan suit le **territoire** [@eurostat2014pefa].
+- Le classeur reste simple sur ce point. Il attribue le carburant vendu au transport international (soutes) aux transports (49), en supposant que des transporteurs résidents l'achètent.
 
-## Les comptes de `{python} Y` en une image
+## Là où nous allons
 
 ```{python}
 charts.energy_sankey(Y, height=460)
 ```
 
-Lire de gauche à droite : les ressources naturelles et les importations entrent, la transformation en fait des produits, les utilisateurs les prennent et les résidus sortent. Le classeur construit chaque flux de cette image.
+Cette image est le résultat pour `{python} Y`. Les ressources naturelles et les importations entrent à gauche, la transformation en fait des produits, les utilisateurs les prennent et les résidus sortent. Le classeur construit chaque flux de cette image à partir du bilan.
 
 # Du bilan aux comptes {.theme-section}
 
-Pourquoi chaque étape est nécessaire
+Ce qui doit changer, et dans quel ordre
 
 ## La même énergie, deux tableaux {.concept}
+
+Nous pouvons maintenant comparer ce que nous avons, le bilan, avec ce que nous voulons, les comptes.
 
 | | Bilan énergétique | Comptes de l'énergie |
 |:--|:----|:----|
@@ -181,21 +197,33 @@ Pourquoi chaque étape est nécessaire
 
 : {tbl-colwidths="[18,41,41]"}
 
-Chaque différence de ce tableau est une étape du classeur.
+Chaque ligne de ce tableau est un écart entre les deux. Le classeur comble les écarts un par un.
 
 ## Six questions, six étapes {.concept}
 
+Chaque écart pose une question, et chaque question trouve sa réponse dans une étape.
+
 | Question | Étape | Onglets |
 |:------|:------|:--|
-| La source est-elle complète, et s'équilibre-t-elle ? | Copier le bilan et contrôler ses colonnes | 1 et 3 |
-| Dans quelle unité ? | Convertir les milliers de tep en térajoules | 2 |
-| Quel produit des comptes ? | Rattacher chaque colonne du bilan à un produit | 4 et 5 |
-| Quelle branche ? | Rattacher chaque ligne du bilan à une branche | 6 |
-| Et si une ligne couvre plusieurs branches ? | La répartir avec des parts tirées du tableau des ressources et des emplois | 7, 8 et 9 |
-| Qui fournit, qui utilise, où va l'énergie ? | Remplir le tableau des ressources, celui des emplois et les résidus | 10, 11 et 12 |
-| Tout s'équilibre-t-il ? | Comparer ressources et emplois pour chaque produit | 13 |
+| La source est-elle complète, dans la bonne unité, et s'équilibre-t-elle ? | 1. Copier le bilan, le convertir en térajoules et contrôler ses colonnes | 1, 2 et 3 |
+| Quel produit des comptes est chaque colonne ? | 2. Rattacher chaque colonne du bilan à un produit | 4 et 5 |
+| Quelle branche est chaque ligne ? | 3. Rattacher chaque ligne du bilan à une branche | 6 |
+| Et si une ligne couvre plusieurs branches ? | 4. La répartir avec des parts tirées du tableau des ressources et des emplois en dinars | 7, 8 et 9 |
+| Qui fournit, qui utilise, où va l'énergie ? | 5. Remplir le tableau des ressources, celui des emplois et les résidus | 10, 11 et 12 |
+| Tout s'équilibre-t-il ? | 6. Comparer ressources et emplois pour chaque produit | 13 |
 
-: {tbl-colwidths="[38,47,15]"}
+: {tbl-colwidths="[36,49,15]"}
+
+## Pourquoi cet ordre {.concept}
+
+```{python}
+steps(0)
+```
+
+- L'étape 1 vient en premier, car toutes les étapes suivantes lisent le bilan. Une erreur laissée là traverserait tout le classeur.
+- Les étapes 2 et 3 traduisent les deux bords du bilan : ses colonnes deviennent des produits, ses lignes deviennent des branches.
+- L'étape 4 ne sert qu'aux quelques lignes que l'étape 3 ne peut pas donner à une seule branche.
+- L'étape 5 peut alors placer chaque nombre dans sa case, et l'étape 6 confirme que rien ne s'est perdu en route.
 
 # Le classeur {.theme-section}
 
@@ -214,7 +242,7 @@ HTML(f'<table class="downloads">{rows}</table>')
 - Les mêmes boutons figurent sur la page de cette présentation et sur la page Téléchargements.
 - Les trois langues contiennent les mêmes nombres ; seuls les libellés changent. Les onglets en arabe se lisent de droite à gauche, et les onglets copiés des sources gardent la présentation des fichiers reçus.
 
-## Le classeur d'un coup d'œil {.concept}
+## Un onglet par étape {.concept}
 
 ::: {.roadmap .chain}
 [`{python} T[1]`]{} [`{python} T[2]`]{} [`{python} T[3]`]{} [`{python} T[4]`]{} [`{python} T[5]`]{} [`{python} T[6]`]{} [`{python} T[7]`]{}
@@ -224,8 +252,9 @@ HTML(f'<table class="downloads">{rows}</table>')
 [`{python} T[8]`]{} [`{python} T[9]`]{} [`{python} T[10]`]{} [`{python} T[11]`]{} [`{python} T[12]`]{} [`{python} T[13]`]{.end}
 :::
 
-- Le premier onglet, **Guide**, présente chaque onglet et le sens de chaque couleur.
-- Les onglets bleus sont des fichiers reçus du pays ; chaque onglet suivant est une étape et ne lit que les onglets précédents. Les onglets rouges contrôlent.
+- Le classeur suit les mêmes six étapes, de gauche à droite. Chaque onglet ne lit que les onglets qui le précèdent.
+- Pour savoir d'où vient un nombre, on regarde donc toujours vers la gauche.
+- Le premier onglet, **Guide**, présente chaque onglet et le sens de chaque couleur. Les onglets bleus contiennent les fichiers reçus ; les onglets rouges, les contrôles.
 
 ## Trois sortes de nombres {.concept}
 
@@ -235,13 +264,13 @@ HTML(f'<table class="legend">{rows}</table>')
 ```
 
 ::: {.why}
-Un nombre est une **copie** d'une source, une **décision** du statisticien (en jaune) ou une **formule** qui renvoie à un onglet précédent.
+La couleur d'une cellule dit ce qu'elle est : une **copie** d'une source (bleu), une **décision** du statisticien (jaune) ou une **formule** qui renvoie à un onglet précédent (blanc).
 :::
 
 ## Rien n'est collé {.decision}
 
 - Chaque nombre après les onglets sources est une **formule Excel**. Aucun résultat n'est saisi ni collé.
-- Modifier une cellule jaune modifie tous les onglets suivants, comme une décision se propage dans les comptes.
+- Cela a deux conséquences. On peut remonter de n'importe quel nombre jusqu'au bilan, et une modification dans une cellule jaune se propage dans tous les onglets suivants.
 - À chaque construction, le classeur est comparé aux comptes publiés : `{python} n_ok` comparaisons sur `{python} n_checks` concordent.
 
 ## Ouvrir le classeur {.concept}
@@ -258,9 +287,20 @@ Un nombre est une **copie** d'une source, une **décision** du statisticien (en 
 3. Utilisez **Formules › Repérer les antécédents** pour tracer des flèches depuis les cellules que lit une formule.
 4. Utilisez **Formules › Afficher les formules** (Ctrl + \`) pour voir toutes les formules d'un onglet à la place de ses valeurs.
 
-# Partir du bilan {.theme-section}
+Avec ces quatre outils, nous pouvons maintenant parcourir les six étapes.
+
+# Étape 1 : lire, convertir et contrôler le bilan {.theme-section}
 
 Onglets `{python} T[1]`, `{python} T[2]` et `{python} T[3]`
+
+## Partir des chiffres officiels {.concept}
+
+```{python}
+steps(1)
+```
+
+- Chaque nombre des comptes doit pouvoir être retrouvé dans le bilan publié. Le premier onglet contient donc le bilan **tel que reçu**.
+- Nous ne modifions jamais cette copie. Tout changement se fait dans un onglet suivant, par une formule que chacun peut lire.
 
 ## Onglet 1 : le bilan tel que reçu {.example}
 
@@ -273,16 +313,17 @@ sheet(W, 1, "J45:L48", hit="L47")
 ::: {.column width="55%"}
 1. Ouvrez l'onglet 1. C'est le bilan énergétique national de `{python} Y`, copié cellule par cellule sans aucun changement.
 2. Repérez la ligne 47. C'est le transport routier, écrit « Routes » dans la colonne A.
-3. Cliquez sur la cellule L47, dans la colonne du gasoil. Elle contient `{python} num(val(W, 1, "L47"))` milliers de tonnes d'équivalent pétrole.
+3. Cliquez sur la cellule L47, dans la colonne du gasoil. Elle contient `{python} num(val(W, 1, "L47"))` milliers de tonnes d'équivalent pétrole, le nombre de notre question de départ.
 4. Regardez la barre de formule. Elle montre un simple nombre, sans formule, car cette cellule est une source.
 :::
 ::::
 
-## Pourquoi des térajoules ? {.concept}
+## Le premier écart : l'unité {.concept}
 
-- Le SCEE mesure l'énergie en **joules**, pour que l'énergie de toutes les sources s'additionne et se compare entre pays [@seea2014].
-- Une tonne d'équivalent pétrole vaut `{python} num(factor, 3)` gigajoules. Mille tonnes valent donc `{python} num(factor, 3)` térajoules (TJ).
-- Le facteur est une **décision**. Il se trouve dans une seule cellule jaune, et toutes les autres cellules le lisent à cet endroit.
+- Le bilan compte l'énergie en tonnes d'équivalent pétrole, une unité fondée sur un seul combustible.
+- Le SCEE compte l'énergie en **joules**, pour que l'énergie de toutes les sources s'additionne et se compare entre pays [@seea2014].
+- Une tonne d'équivalent pétrole vaut `{python} num(factor, 3)` gigajoules ; mille tonnes valent donc `{python} num(factor, 3)` térajoules (TJ).
+- L'onglet 2 multiplie donc chaque cellule de l'onglet 1 par ce facteur. Le facteur est une **décision** : il se trouve dans une seule cellule jaune, et chaque formule le lit à cet endroit.
 
 ## Onglet 2 : la même grille en térajoules {.example}
 
@@ -296,7 +337,7 @@ sheet(W, 2, "J45:L48", hit="L47")
 1. Allez à l'onglet 2 et cliquez sur la même cellule, L47.
 2. Lisez la barre de formule. La formule prend la cellule L47 de l'onglet 1 et la multiplie par la cellule Z4.
 3. Faites défiler vers la droite jusqu'à la colonne Z. La cellule Z4 est jaune et contient le facteur, `{python} num(factor, 3)`.
-4. Comparez avec l'onglet 1. La présentation est identique ; seule l'unité a changé. Les signes dollar de $Z$4 gardent la référence à Z4 quand la formule est recopiée.
+4. Remarquez les signes dollar de $Z$4. Ils gardent la référence fixée sur Z4 quand la formule est recopiée dans toutes les autres cellules : toute la grille utilise ainsi le même facteur.
 :::
 ::::
 
@@ -308,15 +349,15 @@ sheet(W, 2, "J45:L48", hit="L47")
 4. Appuyez sur **Ctrl + Z** pour remettre `{python} num(factor, 3)`.
 
 ::: {.why}
-Une décision se trouve dans une seule cellule, et chaque étape suivante la lit à cet endroit. Chaque décision reste ainsi visible et facile à modifier.
+Une décision se trouve dans une seule cellule, et chaque étape suivante la lit à cet endroit. C'est ainsi que le classeur garde chaque décision visible et facile à modifier.
 :::
 
-## Le bilan est-il équilibré ? {.concept}
+## Avant de bâtir dessus : le bilan s'équilibre-t-il ? {.concept}
 
 - Dans chaque colonne du bilan, les ressources (production, importations) égalent les emplois (exportations, transformation, consommation), aux arrondis près.
-- Le bilan présente tous les flux en positif. Son lecteur sait quelles lignes sont des ressources et lesquelles sont des emplois.
-- Le classeur rend ce savoir explicite : il répète chaque cellule avec un **signe**, +1 pour les ressources et −1 pour les emplois. Chaque colonne a alors une somme nulle.
-- Les totaux du bilan sont laissés de côté (en gris), car ils compteraient chaque flux deux fois.
+- Le bilan écrit pourtant chaque flux en nombre positif. Le lecteur sait quelles lignes sont des ressources et lesquelles sont des emplois ; Excel ne le sait pas.
+- L'onglet 3 rend donc ce savoir explicite. Il répète chaque cellule avec un **signe** : +1 pour les ressources et −1 pour les emplois. Avec les signes, chaque colonne doit avoir une somme nulle.
+- Si une colonne ne l'a pas, la source contient une erreur, qui traverserait toutes les étapes suivantes. C'est pourquoi nous contrôlons ici, avant d'aller plus loin.
 
 ## Onglet 3 : signes et somme des colonnes {.example}
 
@@ -329,20 +370,28 @@ sheet(W, 3, "K56:M58", hit="L58")
 ::: {.column width="55%"}
 1. Allez à l'onglet 3 et faites défiler jusqu'à la colonne Y. Elle contient le signe de chaque ligne, en jaune. Les exportations, ligne 11, ont `{python} num(val(W, 3, "Y11"))`.
 2. Cliquez sur un nombre de la grille. Sa formule multiplie la cellule de l'onglet 2 par le signe de la colonne Y.
-3. Regardez la ligne 56 : elle fait la somme de chaque colonne. La ligne 57 ramène cette somme en milliers de tep.
+3. Regardez la ligne 56. Elle fait la somme de chaque colonne, et la ligne 57 ramène cette somme en ktep.
 4. La ligne 58 affiche **OK** quand la somme est à moins de `{python} num(2.5, 1)` ktep de zéro. Les `{python} n_columns` colonnes affichent OK.
 :::
 ::::
 
-# Deux correspondances {.theme-section}
+::: {.why}
+Le bilan est maintenant complet, en térajoules et cohérent. Ses deux bords parlent encore la langue de l'énergie : d'abord les colonnes.
+:::
 
-Onglets `{python} T[4]`, `{python} T[5]` et `{python} T[6]`
+# Étape 2 : des colonnes aux produits {.theme-section}
 
-## Pourquoi regrouper les produits ? {.concept}
+Onglets `{python} T[4]` et `{python} T[5]`
+
+## Pourquoi regrouper les colonnes {.concept}
+
+```{python}
+steps(2)
+```
 
 - Le bilan a une colonne par produit détaillé : pétrole brut, GPL, essence, gasoil, fuel, gaz naturel, solaire, éolien...
 - Les comptes utilisent quelques **groupes de produits** de la Classification internationale type des produits énergétiques (SIEC) : pétrole, gaz naturel, électricité, chaleur et biocarburants [@ires2018].
-- Une **correspondance** indique le groupe de chaque colonne. C'est une décision, écrite une fois et utilisée partout.
+- Pour chaque colonne, nous devons donc dire à quel groupe elle appartient. Cette indication est une **correspondance** : une décision, écrite une fois dans une ligne jaune et utilisée partout.
 
 ## Onglet 4 : chaque colonne va à un produit {.decision}
 
@@ -353,12 +402,19 @@ sheet(W, 4, "B6:D10", hit="C9", width=12)
 ```
 :::
 ::: {.column width="55%"}
-1. Ouvrez l'onglet 4. Les lignes 6 et 7 reprennent les en-têtes du bilan ; la ligne 9 donne, en jaune, le produit des comptes pour chaque colonne.
-2. Cliquez sur C9. Le pétrole brut va au **pétrole**. Le gasoil et le fuel vont aussi au pétrole ; le solaire et l'éolien donnent de l'**électricité**.
-3. Remarquez les cellules grises des colonnes de total. Elles sont laissées de côté, pour ne rien compter deux fois.
+1. Ouvrez l'onglet 4. Les lignes 6 et 7 reprennent les en-têtes du bilan, et la ligne 9 donne, en jaune, le produit des comptes pour chaque colonne.
+2. Cliquez sur C9. Le pétrole brut va au **pétrole**. Le gasoil et le fuel vont aussi au pétrole, tandis que le solaire et l'éolien donnent de l'**électricité**.
+3. Remarquez les cellules grises sous les colonnes de total. Elles sont laissées de côté pour que rien ne soit compté deux fois.
 4. La ligne 10 indique de quelle ressource naturelle provient chaque production, par exemple le pétrole brut du sous-sol.
 :::
 ::::
+
+## De la correspondance à une formule {.concept}
+
+- Pour chaque ligne du bilan, nous devons maintenant additionner toutes les colonnes qui appartiennent au même produit.
+- Avec de nombreuses colonnes et cinq produits, écrire ces sommes à la main serait long, et une colonne oubliée passerait inaperçue.
+- La fonction Excel **SOMME.SI** (SUMIF) le fait en une formule. Elle additionne les cellules d'une ligne dont l'étiquette, dans une autre ligne, remplit une condition.
+- Ici, les étiquettes sont la ligne 9 de l'onglet 4, et la condition est le nom du produit. Si vous changez le produit d'une colonne dans l'onglet 4, toutes les sommes suivent d'elles-mêmes.
 
 ## Onglet 5 : les colonnes regroupées avec SOMME.SI {.example}
 
@@ -370,30 +426,57 @@ sheet(W, 5, "C46:E48", hit="C47")
 :::
 ::: {.column width="55%"}
 1. Ouvrez l'onglet 5. Ses lignes sont celles du bilan ; ses colonnes sont les cinq produits des comptes.
-2. Cliquez sur C47. SOMME.SI additionne les cellules de la ligne 47 de l'onglet 2 dont le produit, dans l'onglet 4, est l'en-tête de la colonne C, le pétrole : `{python} num(val(W, 5, "C47"))` TJ.
-3. Faites défiler vers la droite. La colonne H additionne les cinq produits et la colonne I reprend le total du bilan.
-4. La colonne J montre la différence : `{python} num(val(W, 5, "J47"), 1)` TJ, soit un ktep, qui vient de l'arrondi du bilan publié.
+2. Cliquez sur C47. SOMME.SI additionne les cellules de la ligne 47 de l'onglet 2 dont le produit, dans la ligne 9 de l'onglet 4, est l'en-tête de la colonne C, le pétrole : `{python} num(val(W, 5, "C47"))` TJ.
+3. Faites défiler vers la droite. La colonne H additionne les cinq produits, et la colonne I reprend le total du bilan.
+4. La colonne J montre la différence : `{python} num(val(W, 5, "J47"), 1)` TJ, soit un ktep, qui vient de l'arrondi du bilan publié. Aucune colonne n'a donc été perdue.
 :::
 ::::
 
+::: {.why}
+Les colonnes parlent maintenant la langue des comptes. Les lignes parlent encore de secteurs techniques : c'est l'écart suivant.
+:::
+
+# Étape 3 : des lignes aux branches {.theme-section}
+
+Onglet `{python} T[6]`
+
+## Pourquoi rattacher les lignes {.concept}
+
+```{python}
+steps(3)
+```
+
+- Le bilan regroupe les utilisateurs par **technique ou usage** : transport routier, chimie, résidentiel.
+- La comptabilité nationale regroupe les producteurs par **activité principale** : les branches de la CITI [@seea2014].
+- Pour chaque ligne, nous devons donc nommer la branche qui la reçoit. C'est une seconde correspondance, cette fois sur les lignes.
+
 ## Onglet 6 : chaque ligne va à une branche {.decision}
 
-- Le bilan regroupe les utilisateurs par **technique ou usage** ; les comptes les regroupent par **activité principale** [@seea2014].
 - Ouvrez l'onglet 6. Chaque ligne du bilan a, en jaune, la branche qui la reçoit et, dans la colonne E, la raison.
-- La plupart des lignes vont à une seule branche : la chimie à la branche 20, les ménages à HH, les exportations au reste du monde.
-- Deux lignes sont **réparties avec une clé**, en violet : le transport routier et les services. Le bilan connaît le carburant, mais pas son utilisateur.
-- L'autoconsommation et les pertes (en orange) vont à la branche qui produit chaque produit.
+- La plupart des lignes vont à une seule branche, car leur technique relève d'une seule activité : la chimie à la branche 20, les ménages à HH, les exportations au reste du monde.
+- L'autoconsommation et les pertes, en orange, vont à la branche qui produit chaque produit : les pertes du réseau reviennent à l'électricité (35).
+- Deux lignes ne peuvent pas aller à une seule branche, et elles sont en violet : **le transport routier et les services**. Le bilan connaît leur carburant, mais pas qui le brûle. Elles ont besoin de l'étape 4.
 
-# Des parts pour les lignes qui couvrent plusieurs branches {.theme-section}
+# Étape 4 : répartir les lignes qui couvrent plusieurs branches {.theme-section}
 
 Onglets `{python} T[7]`, `{python} T[8]` et `{python} T[9]`
 
-## Pourquoi une clé ? {.concept}
+## Le problème du transport routier {.concept}
+
+```{python}
+steps(4)
+```
 
 - Tout le gasoil du transport routier se trouve sur une seule ligne du bilan, quel que soit le conducteur du camion ou de la voiture.
+- Pour la répartir, il faut une **clé** : un ensemble de parts qui dit combien de la ligne va à chaque utilisateur, et dont la somme fait 100 %.
+- Le bilan n'a pas cette information. Nous la cherchons donc dans une autre source qui connaît les utilisateurs : la comptabilité nationale.
+
+## D'où viennent les parts {.concept}
+
 - Le tableau des ressources et des emplois en dinars montre qui **achète** des produits pétroliers raffinés (produit 19) : chaque branche et les ménages.
-- Le classeur utilise la part de chaque acheteur dans ces achats comme sa part du carburant routier. Pour les services, il utilise les achats d'électricité et de gaz (produit 35).
-- C'est une hypothèse. Elle est exposée dans le guide du classeur et peut être remplacée quand de meilleures données existent.
+- Le classeur prend la part de chaque acheteur dans ces achats comme sa part du carburant routier. Pour les services, il prend les achats d'électricité et de gaz (produit 35).
+- C'est une hypothèse : elle traite chaque dinar de carburant comme la même quantité d'énergie. Elle est écrite dans le guide du classeur et peut être remplacée quand de meilleures données existent.
+- L'onglet 7 contient le tableau en dinars tel que reçu ; l'onglet 8 calcule les parts ; l'onglet 9 les applique.
 
 ## Onglet 8 : la part des ménages {.example}
 
@@ -407,7 +490,7 @@ sheet(W, 8, "C29:E31", hit="E30", width=12)
 1. Ouvrez l'onglet 7. C'est le tableau des ressources et des emplois de `{python} Y` en dinars, tel que reçu. La ligne 9 est le produit 19, les produits pétroliers raffinés.
 2. Allez à l'onglet 8 et cliquez sur D30. Elle lit dans l'onglet 7 les achats des ménages : `{python} num(val(W, 8, "D30"))` millions de dinars.
 3. Cliquez sur E30. La part divise cet achat par le total de la ligne 31 : `{python} pct(val(W, 8, "E30"), 1)`.
-4. Regardez le total de la colonne E. Les parts de chaque bloc totalisent 100 %.
+4. Regardez le total de la colonne E. Les parts de chaque bloc totalisent 100 %, comme toute clé.
 :::
 ::::
 
@@ -422,21 +505,29 @@ sheet(W, 9, "B29:D31", hit="D30", width=14)
 ::: {.column width="55%"}
 1. Ouvrez l'onglet 9. La ligne 7 reprend la ligne à répartir depuis l'onglet 5 : `{python} num(val(W, 9, "D7"))` TJ de pétrole utilisés par le transport routier.
 2. La colonne C reprend les parts de l'onglet 8, une par ligne.
-3. Cliquez sur D30. La formule multiplie la ligne 7 par la part des ménages : `{python} num(val(W, 9, "D30"))` TJ.
+3. Cliquez sur D30. La formule multiplie la ligne 7 par la part des ménages : `{python} num(val(W, 9, "D30"))` TJ. Voici la réponse que le bilan ne pouvait pas donner.
 4. Contrôlez la ligne de total du bloc. Elle redonne la ligne à répartir : aucune énergie n'est perdue ni ajoutée.
 :::
 ::::
 
-# Les tableaux des ressources et des emplois {.theme-section}
+::: {.why}
+Chaque ligne du bilan a maintenant un propriétaire : une branche, les ménages, ou plusieurs branches au moyen de la clé. Nous pouvons placer chaque nombre dans les tableaux des comptes.
+:::
+
+# Étape 5 : remplir les tableaux des ressources et des emplois {.theme-section}
 
 Onglets `{python} T[10]`, `{python} T[11]` et `{python} T[12]`
 
-## Ressources et emplois {.concept}
+## Placer chaque nombre dans sa case {.concept}
 
-- Le **tableau des ressources** indique qui fournit chaque produit : les branches, les importations du reste du monde, et l'environnement pour les ressources naturelles.
-- Le **tableau des emplois** indique qui le prend : la transformation, l'utilisation finale des branches et des ménages, les exportations, les stocks.
-- Pour chaque produit, les ressources totales égalent les emplois totaux [@eurostat2014pefa].
-- Chaque cellule de ces onglets additionne les cellules des onglets précédents qui lui reviennent. Sélectionnez une cellule et appuyez sur **Ctrl + [** pour les visiter.
+```{python}
+steps(5)
+```
+
+- Après les étapes 2 à 4, chaque nombre du bilan a un produit et un propriétaire. Il reste à le placer dans la bonne case des deux tableaux.
+- Le **tableau des ressources** rassemble qui fournit chaque produit : les branches, les importations du reste du monde, et l'environnement pour les ressources naturelles.
+- Le **tableau des emplois** rassemble qui le prend : la transformation, l'usage final des branches et des ménages, les exportations, les stocks.
+- Chaque cellule de ces onglets est donc une somme des cellules précédentes qui lui reviennent. Sélectionnez une cellule et appuyez sur **Ctrl + [** pour les visiter.
 
 ## Onglet 10 : les importations de pétrole {.example}
 
@@ -448,7 +539,7 @@ sheet(W, 10, "AA9:AB11", hit="AB10", width=10)
 :::
 ::: {.column width="55%"}
 1. Ouvrez l'onglet 10. Ses colonnes sont les branches, les ménages, le reste du monde (ROW), l'accumulation (ACC) et l'environnement (ENV).
-2. Cliquez sur AB10, au croisement de la ligne du pétrole et de la colonne ROW. La formule lit les importations de pétrole dans la ligne 9 de l'onglet 5.
+2. Cliquez sur AB10, au croisement de la ligne du pétrole et de la colonne ROW. La formule lit les importations de pétrole dans la ligne 9 de l'onglet 5. Les importations sont une ressource fournie par le reste du monde.
 3. Regardez les deux premières lignes. L'environnement fournit les ressources naturelles, et l'onglet suivant montre les branches qui les utilisent.
 :::
 ::::
@@ -463,17 +554,18 @@ sheet(W, 11, "B14:D16", hit="C15", width=12)
 :::
 ::: {.column width="55%"}
 1. Ouvrez l'onglet 11 et cliquez sur C15, au croisement du pétrole en usage final et de l'agriculture (01).
-2. Lisez la formule. Elle additionne deux cellules : la ligne propre de l'agriculture dans le bilan (ligne 53 de l'onglet 5) et sa part du transport routier (onglet 9).
-3. Appuyez sur **Ctrl + [** et visitez les deux cellules.
+2. Lisez la formule. Elle additionne deux cellules : la ligne propre de l'agriculture dans le bilan (ligne 53 de l'onglet 5) et sa part du transport routier, dans l'onglet 9.
+3. Appuyez sur **Ctrl + [** et visitez les deux cellules. C'est ici que se rejoignent les étapes 3 et 4.
 4. Comparez avec l'onglet 10. Dans le tableau des emplois, un prélèvement sur les stocks entre avec le signe opposé, et l'écart statistique a sa propre colonne.
 :::
 ::::
 
-## L'énergie ne se perd jamais {.concept}
+## Il manque encore les résidus {.concept}
 
-- L'énergie utilisée par une branche retourne à l'environnement sous forme de chaleur et de gaz d'échappement. C'est un **résidu énergétique** [@seea2014].
-- L'énergie qui entre dans une centrale ou une raffinerie et n'en sort pas comme produit est un résidu des **pertes**.
-- L'onglet 12 calcule les deux pour chaque branche, à partir du tableau des emplois et des sorties de transformation.
+- Souvenez-vous que l'énergie se conserve. Chaque térajoule utilisé doit revenir à l'environnement.
+- L'énergie utilisée par une branche retourne sous forme de chaleur et de gaz d'échappement : un **résidu d'usage final** [@seea2014].
+- L'énergie qui entre dans une centrale ou une raffinerie et n'en sort pas comme produit est un **résidu de pertes**.
+- L'onglet 12 calcule donc les deux pour chaque branche, à partir du tableau des emplois et des sorties de la transformation.
 
 ## Onglet 12 : les résidus de l'électricité {.example}
 
@@ -485,14 +577,28 @@ sheet(W, 12, "L8:M13", hit="M13", width=10)
 :::
 ::: {.column width="55%"}
 1. Ouvrez l'onglet 12. La colonne M est la branche 35, électricité et gaz.
-2. La ligne 11 est l'énergie qu'elle reçoit en transformation ; la ligne 12 est l'énergie qui en sort comme produits.
-3. Cliquez sur M13. Le résidu des pertes est la ligne 11 moins la ligne 12, plus les pertes du réseau de la ligne 9 : `{python} num(val(W, 12, "M13"))` TJ.
+2. La ligne 11 est l'énergie qu'elle prend pour la transformation ; la ligne 12 est l'énergie qui en sort comme produits.
+3. Cliquez sur M13. Le résidu de pertes est la ligne 11 moins la ligne 12, plus les pertes du réseau de la ligne 9 : `{python} num(val(W, 12, "M13"))` TJ. C'est la chaleur des centrales et les pertes du réseau.
 :::
 ::::
 
-# Contrôles {.theme-section}
+::: {.why}
+Les tableaux sont maintenant remplis. La dernière étape vérifie que les nombres se sont déplacés sans se perdre.
+:::
+
+# Étape 6 : vérifier que les ressources égalent les emplois {.theme-section}
 
 Onglet `{python} T[13]`
+
+## Pourquoi un contrôle final {.concept}
+
+```{python}
+steps(6)
+```
+
+- Les étapes 2 à 5 ont déplacé chaque nombre au moins une fois. Si une formule pointait vers une mauvaise cellule, de l'énergie disparaîtrait ou serait comptée deux fois.
+- Le tableau physique des ressources et des emplois a une règle qui détecte ces erreurs : pour chaque produit, **les ressources égalent les emplois**.
+- L'onglet 13 compare donc les deux totaux de chaque produit. Une seule formule fausse apparaîtrait ici.
 
 ## Onglet 13 : les ressources égalent les emplois {.example}
 
@@ -510,17 +616,17 @@ sheet(W, 13, "E15:G18", hit="G17", width=10)
 :::
 ::::
 
-# Ce que montrent les comptes {.theme-section}
+# La question, avec sa réponse {.theme-section}
 
-La question de la première diapositive, avec sa réponse
+Du bilan aux comptes
 
 ## Qui utilise l'énergie en `{python} Y`
 
 ```{python}
-charts.energy_users(Y, n=10, figsize=(10, 3.8))
+charts.energy_users(Y, n=10, figsize=(10, 3.3))
 ```
 
-Le bilan ne pouvait dire que l'énergie utilisée par chaque secteur technique. Les comptes disent quelles **branches** l'utilisent, pour comparer l'énergie à leur production et à leur valeur ajoutée.
+Nous sommes partis du gasoil du transport routier, que le bilan ne pouvait pas attribuer. Après les six étapes, les comptes disent quelles **branches** utilisent l'énergie et combien en utilisent les **ménages**, pour rapprocher l'énergie de la production et de la valeur ajoutée.
 
 ## Classeur et pipeline {.concept}
 
