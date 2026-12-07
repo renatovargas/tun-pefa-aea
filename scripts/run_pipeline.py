@@ -33,7 +33,7 @@ PIPELINE = {
     "aea": ["aea/20_prepare_ghg_inventory", "aea/21_build_conversion_matrix", "aea/22_compile_aea_tables",
             "aea/23_bridge_and_indicators", "aea/24_export_aea"],
     "alternative": ["aea/25_alternative_allocation", "aea/26_energy_first_check"],
-    "report": ["report/30_publish_tables"],
+    "report": ["report/31_build_step_workbooks", "report/30_publish_tables"],
 }
 
 

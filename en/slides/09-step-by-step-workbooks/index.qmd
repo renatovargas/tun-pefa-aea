@@ -1,0 +1,138 @@
+---
+title: "Step-by-step workbooks: downloads and how to use them"
+subtitle: "The accounts of one year rebuilt in a spreadsheet, one step per tab"
+author:
+  - name: Renato Vargas
+  - name: Achille Pegoue
+lang: en-US
+bibliography: ../../../assets/references.bib
+csl: ../../../assets/apa-en.csl
+execute:
+  echo: false
+  warning: false
+format:
+  revealjs:
+    theme: [simple, ../../../assets/slides.scss]
+    footer: "Energy and emissions accounts for Tunisia"
+    slide-number: true
+    width: 1100
+    height: 700
+    title-slide-attributes:
+      class: theme-title
+      data-state: sans-pied
+---
+
+{{< include ../_setup.qmd >}}
+
+```{python}
+import step_workbook_texts as TX
+from IPython.display import HTML
+ok = read("checks").filter(pl.col("script") == "31_build_step_workbooks")
+n_ok, n_checks = int(ok["passed"].sum()), ok.height
+n_pefa, n_aea = len(tab_names("pefa")) - 1, len(tab_names("aea")) - 1
+Y = WORKBOOK_YEAR
+factor = val("pefa", 2, "Z4")
+```
+
+## What this presentation covers {.theme-content}
+
+1. Why the accounts of one year are rebuilt in a spreadsheet.
+2. Where to download the workbooks, and how to open them.
+3. How to read a formula and follow it back to the source.
+
+# One year, one step per tab {.theme-section}
+
+The accounts of `{python} Y`, compiled the way a spreadsheet would compile them
+
+## A workbook for each account {.concept}
+
+- The **energy** workbook (PEFA) has `{python} n_pefa` tabs; the **air emissions** workbook (AEA) has `{python} n_aea`.
+- The first tabs are the country's own files, **as received**: the energy balance, the supply and use tables, the inventory tables, the OECD transport data.
+- Each later tab is **one step** of the method, and reads only earlier tabs.
+- The method is the main one of each account, the same as in the pipeline.
+
+::: {.roadmap .chain}
+[Sources]{} [Units]{} [Correspondence]{} [Shares]{} [Tables]{} [Checks]{.end}
+:::
+
+## Three kinds of numbers {.concept}
+
+```{python}
+fills = {"source": "#DDEBF7", "formula": "#FFFFFF", "decision": "#FFF2CC", "share": "#E4DFEC", "special": "#FCE4D6",
+         "total": "#E7E6E6", "result": "#E2EFDA", "check": "#C6EFCE"}
+rows = "".join(f'<tr><td class="sw" style="background:{fills[k]}"></td><td>{TX.pick(t, "en")}</td></tr>' for k, t in TX.LEGEND)
+HTML(f'<table class="legend">{rows}</table>')
+```
+
+::: {.why}
+A number is a **copy** of a source, a **decision** of the compiler (yellow), or a **formula** that points to an earlier tab.
+:::
+
+## Nothing is pasted {.decision}
+
+- Every number after the source tabs is an **Excel formula**; no result is typed or pasted.
+- Changing a yellow cell changes every later tab, as a decision travels through the accounts.
+- The workbooks are compared with the published accounts each time they are built: `{python} n_ok` of `{python} n_checks` comparisons agree.
+- The workbook shows **one year** with the main method; the pipeline repeats the same steps for every year.
+
+# Downloads {.theme-section}
+
+Two workbooks, in three languages
+
+## Download the workbooks
+
+```{python}
+names = {"en": "English", "fr": "Français", "ar": "العربية"}
+accounts = {"pefa": "Energy (PEFA)", "aea": "Air emissions (AEA)"}
+rows = "".join(f"<tr><th>{title}, {Y}</th>" + "".join(
+    f'<td><a class="btn-dl" href="{workbook_url(a, l)}" download="{workbook_file(a, l)}" target="_blank">{n}</a></td>'
+    for l, n in names.items()) + "</tr>" for a, title in accounts.items())
+HTML(f'<table class="downloads">{rows}</table>')
+```
+
+- The links point to the files in the public repository of the project; they always give the latest version.
+- The three languages hold the same numbers; only labels change. Arabic tabs read from right to left, while the source tabs keep the layout of the files received.
+
+## Opening a workbook {.concept}
+
+- Excel opens a downloaded file in **Protected View**: click **Enable Editing** to work with it.
+- Values are stored in the file, so it can be read before any calculation.
+- LibreOffice Calc opens the files as well.
+- In French Excel, functions appear in French: `SUMIF` is `SOMME.SI`, `IF` is `SI`, and arguments are separated by semicolons.
+
+# Reading a formula {.theme-section}
+
+Click a cell, read the bar, follow the arrow
+
+## One cell, one step {.example}
+
+```{python}
+sheet("pefa", 2, "J45:L48", hit="L47")
+```
+
+- Tab 2 converts the balance into terajoules. Cell L47 is gasoil used in road transport.
+- The formula takes the same cell of tab 1 and multiplies it by the factor in yellow cell Z4, `{python} num(factor, 3)` terajoules per thousand tonnes of oil equivalent.
+
+## Follow the arrows {.concept}
+
+- **Formulas › Trace Precedents** draws arrows from the cells a formula reads.
+- **Ctrl + [** jumps to the cell that a formula reads, even in another tab; **F5** then **Enter** comes back.
+- **F2** colours each reference of a formula in the sheet.
+- **Formulas › Show Formulas** (Ctrl + \`) shows every formula of a tab instead of its values.
+
+## Try it: change a decision {.example}
+
+1. In tab 2, write 1 in yellow cell Z4.
+2. Every table is now in thousand tonnes of oil equivalent instead of terajoules; the checks still say **OK**.
+3. Press **Ctrl + Z** to come back to `{python} num(factor, 3)`.
+
+::: {.why}
+A decision sits in one cell, and every later step reads it from there. This is how the workbooks keep each decision visible and easy to change.
+:::
+
+## Workbook and pipeline {.concept}
+
+- The workbook and the pipeline apply the **same rules** and give the same numbers for `{python} Y`.
+- The workbook points to cells; the pipeline reads the sources by their **labels**, so it does not depend on the position of rows and columns.
+- A new year in the workbook needs the same layout of the source files; when a row moves, its formulas must be pointed again.
+- The two walkthroughs that follow open each workbook tab by tab.

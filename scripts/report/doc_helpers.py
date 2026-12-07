@@ -267,3 +267,103 @@ def excel(rows: list[list], formula: str, hit: tuple[int, int] | None = None, ce
         body.append(f"<tr{kind}><th>{i + 1}</th>{''.join(cells)}</tr>")
     bar = f'<div class="fx"><b>{escape(cell)}</b>fx&nbsp;&nbsp;{escape(formula)}</div>'
     return HTML(f'<div class="excel">{bar}<table><tr><th></th>{letters}</tr>{"".join(body)}</table></div>')
+
+
+# ---------------------------------------------------------------------------
+# Step-by-step workbooks: links, formulas and values read from the published files.
+# Classeurs pas à pas : liens, formules et valeurs lus dans les fichiers publiés.
+# ---------------------------------------------------------------------------
+
+WORKBOOK_YEAR = 2022
+_workbook_cache: dict[tuple[str, str], tuple] = {}
+# French names of the Excel functions used in the workbooks; Arabic Excel keeps the English names.
+# Noms français des fonctions Excel utilisées dans les classeurs ; Excel en arabe garde les noms anglais.
+FUNCTIONS_FR = {"SUMIFS": "SOMME.SI.ENS", "SUMIF": "SOMME.SI", "SUMPRODUCT": "SOMMEPROD", "SUM": "SOMME", "IFERROR": "SIERREUR",
+                "IF": "SI", "VLOOKUP": "RECHERCHEV", "COUNTIF": "NB.SI", "NUMBERVALUE": "VALEURNOMBRE", "FALSE": "FAUX"}
+
+
+def workbook_file(account: str, lang: str | None = None) -> str:
+    """File name of a step-by-step workbook ("pefa" or "aea")."""
+    lang = lang or LANG
+    return f"{account}-{WORKBOOK_YEAR}-step-by-step-{lang}.xlsx"
+
+
+def workbook_url(account: str, lang: str | None = None) -> str:
+    """Download link of a step-by-step workbook in the repository (raw file on GitHub)."""
+    lang = lang or LANG
+    return f"{REPO}/raw/main/data/outputs/workbooks/{lang}/{workbook_file(account, lang)}"
+
+
+def _workbook(account: str):
+    key = (account, LANG)
+    if key not in _workbook_cache:
+        import openpyxl
+        path = ROOT / "data" / "outputs" / "workbooks" / LANG / workbook_file(account)
+        _workbook_cache[key] = (openpyxl.load_workbook(path), openpyxl.load_workbook(path, data_only=True))
+    return _workbook_cache[key]
+
+
+def tab(account: str, i: int) -> str:
+    """Name of tab i of a workbook (0 is the guide, 1 the first source)."""
+    return _workbook(account)[0].worksheets[i].title
+
+
+def _local_formula(text: str) -> str:
+    import re
+    text = text.replace("_xlfn.", "")
+    if LANG != "fr":
+        return text
+    parts = re.split(r'("[^"]*"|\'[^\']*\')', text)
+    for k in range(0, len(parts), 2):
+        p = parts[k].replace(",", ";")
+        p = re.sub(r"(\d)\.(\d)", r"\1,\2", p)
+        p = re.sub(r"\b(" + "|".join(FUNCTIONS_FR) + r")\b", lambda m: FUNCTIONS_FR[m.group(1)], p)
+        parts[k] = p
+    return "".join(parts)
+
+
+def fx(account: str, i: int, cell: str) -> str:
+    """Formula of a cell as Excel shows it in the language of the page."""
+    value = _workbook(account)[0].worksheets[i][cell].value
+    return _local_formula(str(value)) if isinstance(value, str) and value.startswith("=") else str(value)
+
+
+def val(account: str, i: int, cell: str):
+    """Value of a cell, as computed when the workbook was built."""
+    return _workbook(account)[1].worksheets[i][cell].value
+
+
+def sheet(account: str, i: int, cells: str, hit: str, digits: int = 1, width: int = 28):
+    """A part of a workbook tab with its real column letters, row numbers and the formula of one cell."""
+    from html import escape
+    from IPython.display import HTML
+    from openpyxl.utils import range_boundaries, get_column_letter
+    ws = _workbook(account)[1].worksheets[i]
+    formats = _workbook(account)[0].worksheets[i]
+    c1, r1, c2, r2 = range_boundaries(cells)
+    head = "".join(f"<th>{get_column_letter(c)}</th>" for c in range(c1, c2 + 1))
+    body = []
+    for r in range(r1, r2 + 1):
+        tds = []
+        for c in range(c1, c2 + 1):
+            v = ws.cell(r, c).value
+            address = f"{get_column_letter(c)}{r}"
+            if isinstance(v, (int, float)) and not isinstance(v, bool):
+                percent = "%" in (formats.cell(r, c).number_format or "")
+                text = (pct(v, digits) if percent else num(v, digits)) if abs(v) >= 1e-9 else "–"
+                cls = []
+            else:
+                text, cls = ("" if v is None else str(v)), ["text"]
+                text = text if len(text) <= width else text[:width - 1] + "…"
+            if address == hit:
+                cls.append("hit")
+            tds.append(f'<td class="{" ".join(cls)}">{escape(text)}</td>')
+        body.append(f"<tr><th>{r}</th>{''.join(tds)}</tr>")
+    bar = f'<div class="fx"><b>{escape(hit)}</b>fx&nbsp;&nbsp;{escape(fx(account, i, hit))}</div>'
+    tabname = f'<div class="tabname">{escape(tab(account, i))}</div>'
+    return HTML(f'<div class="excel">{tabname}{bar}<table><tr><th></th>{head}</tr>{"".join(body)}</table></div>')
+
+
+def tab_names(account: str) -> list[str]:
+    """Names of all tabs of a workbook, the guide first."""
+    return [ws.title for ws in _workbook(account)[0].worksheets]

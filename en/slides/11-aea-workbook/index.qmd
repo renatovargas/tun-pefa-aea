@@ -1,0 +1,215 @@
+---
+title: "The air emissions accounts workbook, tab by tab"
+subtitle: "From the inventory tables to the air emissions account of 2022"
+author:
+  - name: Renato Vargas
+  - name: Achille Pegoue
+lang: en-US
+bibliography: ../../../assets/references.bib
+csl: ../../../assets/apa-en.csl
+execute:
+  echo: false
+  warning: false
+format:
+  revealjs:
+    theme: [simple, ../../../assets/slides.scss]
+    footer: "Energy and emissions accounts for Tunisia"
+    slide-number: true
+    width: 1100
+    height: 700
+    title-slide-attributes:
+      class: theme-title
+      data-state: sans-pied
+---
+
+{{< include ../_setup.qmd >}}
+
+```{python}
+W = "aea"
+T = tab_names(W)
+Y = WORKBOOK_YEAR
+a = aea.filter(pl.col("year") == Y)
+ghg_total = a.filter(pl.col("gas") == "GHG", pl.col("activity") == "AEA-TOTAL")["kt_co2_eq"].sum()
+```
+
+## What this presentation covers {.theme-content}
+
+1. The inventory tables as received, and the inventory as one list in CO2 equivalent.
+2. The rules that send each inventory category to an industry or to households, and the shares of road transport and services.
+3. The adjustments for residence, the account, the bridge table and the checks.
+
+## The workbook at a glance {.concept}
+
+::: {.roadmap .chain}
+[`{python} T[1]`]{} [`{python} T[2]`]{} [`{python} T[3]`]{} [`{python} T[4]`]{} [`{python} T[5]`]{} [`{python} T[6]`]{}
+:::
+
+::: {.roadmap .chain}
+[`{python} T[7]`]{} [`{python} T[8]`]{} [`{python} T[9]`]{} [`{python} T[10]`]{} [`{python} T[11]`]{} [`{python} T[12]`]{.end}
+:::
+
+- The tab **Guide** lists every tab and the meaning of each colour.
+- Blue tabs are the files received: the inventory tables, the supply and use tables and the OECD data on transport.
+
+# From the inventory to one list {.theme-section}
+
+Tabs `{python} T[1]`, `{python} T[2]` and `{python} T[3]`
+
+## Inventory and accounts {.concept}
+
+- The **inventory** records emissions by **process** (CRT categories), on the national **territory** [@ipcc2006].
+- The **air emissions account** records the same gases by **emitting unit**, industries and households, for the **residents** of the country [@seea2014; @eurostat2015aea].
+- The workbook therefore sorts the inventory again, and then moves from territory to residence.
+
+## Tab 1: the Data sheet of the CRT file {.example}
+
+```{python}
+sheet(W, 1, "B1281:I1285", hit="I1281", width=12)
+```
+
+- Each row of tab 1 is one value of the CRT tables: category, parameter, fuel, gas, unit and value.
+- Spot the difference between H and I: H holds the value **as text**, as received, and Excel cannot add text.
+- Column I (purple) reads the text as a number: `{python} num(val(W, 1, "I1281"), 1)` kt of CO2 from gasoline in cars.
+
+## Tab 3: the inventory as one list {.example}
+
+```{python}
+sheet(W, 3, "A44:F46", hit="D45", width=12)
+```
+
+- Click D45. SUMIFS adds every row of tab 1 for category 1.A.3.b.i, parameter "emission" and gas CO2: `{python} num(val(W, 3, "D45"), 1)` kt.
+- Column E reads the warming potential of the gas from the yellow table K5:L8 (AR5); column F multiplies.
+- Fluorinated gases are read in CO2 equivalent from tab 2, Summary2.
+
+## Three scopes {.decision}
+
+- **Inside the accounts**: every category except land use and memo items, `{python} num(val(W, 3, "L13"))` kt of CO2.
+- **Land use (LULUCF)**: emissions and removals of land and forests, outside the accounts, following the Eurostat manual [@eurostat2015aea].
+- **Memo items**: international bunkers and CO2 from biomass, outside the inventory total; residents abroad are estimated with OECD data instead (tab 10).
+- The subtotals in K11:N18 add column F by gas and scope.
+
+# Allocation {.theme-section}
+
+Tabs `{python} T[4]`, `{python} T[5]`, `{python} T[6]` and `{python} T[7]`
+
+## Tab 4: one rule per category {.decision}
+
+```{python}
+sheet(W, 4, "A24:E26", hit="E25", width=22)
+```
+
+- Each row is a decision: a CRT code, the industry that operates the source, and the reason.
+- Combustion in manufacturing goes to the industry named by the code, for example cement to non-metallic minerals.
+- Road transport (1.A.3.b) and services (1.A.4.a) are split with a **key**, as in the energy accounts.
+
+## The longest prefix decides {.concept}
+
+- A category takes the rule with the **longest code that starts it**.
+- 1.A.3.b.i (cars) starts with 1.A.3 and with 1.A.3.b: the rule of 1.A.3.b wins, and the key of road transport applies.
+- 1.A.1.a.i (public electricity) takes the rule of 1.A.1.a: electricity, industry 35.
+- In tab 7, column D shows the rule chosen, in yellow; columns E to G read it from tab 4 with VLOOKUP.
+
+## Tab 6: the same shares as in energy {.example}
+
+```{python}
+sheet(W, 6, "B28:E31", hit="E30", width=22)
+```
+
+- Tabs 5 and 6 repeat the supply and use tables and the shares of the energy workbook.
+- Households receive `{python} pct(val(W, 6, "E30"), 1)` of road transport emissions, their share of purchases of fuel.
+
+## Tab 7: one formula for every cell {.example}
+
+```{python}
+sheet(W, 7, "AD44:AH45", hit="AF44", width=12)
+```
+
+- Row 44 is CO2 of cars (1.A.3.b.i); column AF is households. Click AF44.
+- If the method is a key, the emissions are multiplied by the share of the activity in tab 6; otherwise they go whole to the activity of the rule.
+- Column AH adds the row: it gives back column C. Allocation moves emissions without changing their total.
+
+# Residence {.theme-section}
+
+Tabs `{python} T[8]`, `{python} T[9]` and `{python} T[10]`
+
+## From territory to residence {.concept}
+
+- The inventory counts what is emitted **in Tunisia**; the accounts count what **Tunisian units** emit, at home or abroad [@seea2014].
+- Tunisian airlines and ships abroad are **added**; foreign carriers flying within Tunisia are **removed**.
+- The OECD estimates these flows from flight and ship tracking; tabs 8 and 9 hold its files as received [@oecd2024transport].
+
+## Tab 10: domestic flights {.example}
+
+```{python}
+sheet(W, 10, "A8:F9", hit="C9", width=14)
+```
+
+- Column B reads domestic aviation from the inventory; column C reads the OECD estimate for Tunisian carriers, divided by 1000 to give kilotonnes.
+- The difference belongs to foreign carriers: it leaves transport (49) and goes to non-residents.
+- Below, Tunisian carriers abroad add `{python} num(val(W, 10, "B19"), 1)` kt of CO2, and Tunisian ships add the OECD estimate.
+
+# The account {.theme-section}
+
+Tabs `{python} T[11]` and `{python} T[12]`
+
+## Tab 11: the air emissions account {.example}
+
+```{python}
+sheet(W, 11, "P7:R9", hit="Q8", width=12)
+```
+
+- Each cell adds, with SUMIF, the column of its activity in tab 7 for its gas.
+- Column Q, transport (49), also adds the adjustments of tab 10 (orange).
+- The account totals `{python} num(ghg_total)` kt of CO2 equivalent, the same as the published accounts.
+
+## The bridge table {.example}
+
+```{python}
+sheet(W, 11, "B17:G23", hit="G23", width=34)
+```
+
+- The bridge goes from the inventory total to the accounts total, one adjustment per line.
+- Remove land use, add residents abroad, remove non-residents on the territory.
+- Row 24 compares the result with the sum of the activities; row 25 shows the difference, zero.
+
+## Tab 12: checks {.example}
+
+```{python}
+sheet(W, 12, "B6:E10", hit="E10", width=12)
+```
+
+- Allocation keeps every total; the shares add up to 100%; the bridge equals the sum of the activities.
+- Row 10 compares the inventory with Summary2. The gap, `{python} num(val(W, 12, "B10"), 3)` kt, is N2O of 1.B.2.b.ii, a line of the Data sheet that Summary2 does not include.
+
+::: {.why}
+Open question: should this line enter the accounts as it does in the Data sheet, or follow Summary2?
+:::
+
+## The same steps in the pipeline {.script}
+
+:::: {.columns}
+::: {.column width="50%"}
+::: {.script-card}
+::: {.script-name}
+scripts/aea/22_compile_aea_tables.py
+:::
+- **Reads** the inventory, the rules, the keys and the OECD files.
+- **Does** tabs 3 to 11, for every year.
+- **Checks** the totals and the bridge, as tab 12.
+:::
+:::
+::: {.column width="50%"}
+::: {.script-card}
+::: {.script-name}
+scripts/report/31_build_step_workbooks.py
+:::
+- **Writes** this workbook and its formulas.
+- **Checks** that every cell of tab 11 equals the published accounts of `{python} Y`.
+:::
+:::
+::::
+
+## References
+
+::: {#refs}
+:::

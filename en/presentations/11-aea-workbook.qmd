@@ -1,0 +1,24 @@
+---
+title: "The air emissions accounts workbook, tab by tab"
+toc: false
+---
+
+::::{.slide-embed}
+<iframe class="slide-deck" src="../slides/11-aea-workbook/index.html" title="The air emissions accounts workbook, tab by tab" loading="lazy"></iframe>
+::::
+
+::::{.slide-links}
+[⛶ Full screen](../slides/11-aea-workbook/index.html){target="_blank"}
+::::
+
+Click inside the slides and use the arrow keys to move. Press `F` for full screen, `S` for the speaker view and `Esc` for an overview.
+
+## In this presentation
+
+- The inventory tables as received, and the inventory as one list in CO2 equivalent
+- Rules from inventory categories to industries and households, with the longest-prefix rule and one formula for every cell
+- Adjustments for residence, the account, the bridge table and the checks
+
+## Related page
+
+- [Downloads](../downloads.qmd)

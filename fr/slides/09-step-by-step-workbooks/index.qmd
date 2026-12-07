@@ -1,0 +1,138 @@
+---
+title: "Classeurs pas à pas : téléchargements et mode d'emploi"
+subtitle: "Les comptes d'une année reconstruits dans un tableur, une étape par onglet"
+author:
+  - name: Renato Vargas
+  - name: Achille Pegoue
+lang: fr-FR
+bibliography: ../../../assets/references.bib
+csl: ../../../assets/apa-fr.csl
+execute:
+  echo: false
+  warning: false
+format:
+  revealjs:
+    theme: [simple, ../../../assets/slides.scss]
+    footer: "Comptes de l'énergie et des émissions de la Tunisie"
+    slide-number: true
+    width: 1100
+    height: 700
+    title-slide-attributes:
+      class: theme-title
+      data-state: sans-pied
+---
+
+{{< include ../_setup.qmd >}}
+
+```{python}
+import step_workbook_texts as TX
+from IPython.display import HTML
+ok = read("checks").filter(pl.col("script") == "31_build_step_workbooks")
+n_ok, n_checks = int(ok["passed"].sum()), ok.height
+n_pefa, n_aea = len(tab_names("pefa")) - 1, len(tab_names("aea")) - 1
+Y = WORKBOOK_YEAR
+factor = val("pefa", 2, "Z4")
+```
+
+## Ce que couvre cette présentation {.theme-content}
+
+1. Pourquoi les comptes d'une année sont reconstruits dans un tableur.
+2. Où télécharger les classeurs, et comment les ouvrir.
+3. Comment lire une formule et remonter jusqu'à la source.
+
+# Une année, une étape par onglet {.theme-section}
+
+Les comptes de `{python} Y`, établis comme on les établirait dans un tableur
+
+## Un classeur pour chaque compte {.concept}
+
+- Le classeur de l'**énergie** (PEFA) compte `{python} n_pefa` onglets ; celui des **émissions atmosphériques** (AEA) en compte `{python} n_aea`.
+- Les premiers onglets sont les fichiers du pays, **tels que reçus** : le bilan énergétique, le tableau des ressources et des emplois, les tableaux de l'inventaire, les données de l'OCDE sur les transports.
+- Chaque onglet suivant est **une étape** de la méthode, et ne lit que les onglets précédents.
+- La méthode est la méthode principale de chaque compte, la même que dans le pipeline.
+
+::: {.roadmap .chain}
+[Sources]{} [Unités]{} [Correspondances]{} [Parts]{} [Tableaux]{} [Contrôles]{.end}
+:::
+
+## Trois sortes de nombres {.concept}
+
+```{python}
+fills = {"source": "#DDEBF7", "formula": "#FFFFFF", "decision": "#FFF2CC", "share": "#E4DFEC", "special": "#FCE4D6",
+         "total": "#E7E6E6", "result": "#E2EFDA", "check": "#C6EFCE"}
+rows = "".join(f'<tr><td class="sw" style="background:{fills[k]}"></td><td>{TX.pick(t, "fr")}</td></tr>' for k, t in TX.LEGEND)
+HTML(f'<table class="legend">{rows}</table>')
+```
+
+::: {.why}
+Un nombre est une **copie** d'une source, une **décision** du statisticien (en jaune) ou une **formule** qui renvoie à un onglet précédent.
+:::
+
+## Rien n'est collé {.decision}
+
+- Chaque nombre après les onglets sources est une **formule Excel** ; aucun résultat n'est saisi ni collé.
+- Modifier une cellule jaune modifie tous les onglets suivants, comme une décision se propage dans les comptes.
+- Les classeurs sont comparés aux comptes publiés à chaque construction : `{python} n_ok` comparaisons sur `{python} n_checks` concordent.
+- Le classeur montre **une année** avec la méthode principale ; le pipeline répète les mêmes étapes pour chaque année.
+
+# Téléchargements {.theme-section}
+
+Deux classeurs, en trois langues
+
+## Télécharger les classeurs
+
+```{python}
+names = {"en": "English", "fr": "Français", "ar": "العربية"}
+accounts = {"pefa": "Énergie (PEFA)", "aea": "Émissions atmosphériques (AEA)"}
+rows = "".join(f"<tr><th>{title}, {Y}</th>" + "".join(
+    f'<td><a class="btn-dl" href="{workbook_url(a, l)}" download="{workbook_file(a, l)}" target="_blank">{n}</a></td>'
+    for l, n in names.items()) + "</tr>" for a, title in accounts.items())
+HTML(f'<table class="downloads">{rows}</table>')
+```
+
+- Les liens pointent vers les fichiers du dépôt public du projet ; ils donnent toujours la dernière version.
+- Les trois langues contiennent les mêmes nombres ; seuls les libellés changent. Les onglets en arabe se lisent de droite à gauche, et les onglets sources gardent la présentation des fichiers reçus.
+
+## Ouvrir un classeur {.concept}
+
+- Excel ouvre un fichier téléchargé en **mode protégé** : cliquez sur **Activer la modification** pour travailler.
+- Les valeurs sont enregistrées dans le fichier, qui se lit donc avant tout calcul.
+- LibreOffice Calc ouvre aussi les fichiers.
+- Dans Excel en français, les fonctions apparaissent en français : `SUMIF` devient `SOMME.SI`, `IF` devient `SI`, et les arguments sont séparés par des points-virgules.
+
+# Lire une formule {.theme-section}
+
+Cliquer sur une cellule, lire la barre, suivre la flèche
+
+## Une cellule, une étape {.example}
+
+```{python}
+sheet("pefa", 2, "J45:L48", hit="L47")
+```
+
+- L'onglet 2 convertit le bilan en térajoules. La cellule L47 est le gasoil utilisé par le transport routier.
+- La formule prend la même cellule de l'onglet 1 et la multiplie par le facteur de la cellule jaune Z4, `{python} num(factor, 3)` térajoules par millier de tonnes d'équivalent pétrole.
+
+## Suivre les flèches {.concept}
+
+- **Formules › Repérer les antécédents** trace des flèches depuis les cellules que lit une formule.
+- **Ctrl + [** saute à la cellule que lit une formule, même dans un autre onglet ; **F5** puis **Entrée** ramène au point de départ.
+- **F2** colore chaque référence d'une formule dans la feuille.
+- **Formules › Afficher les formules** (Ctrl + \`) montre toutes les formules d'un onglet à la place des valeurs.
+
+## Essayez : modifier une décision {.example}
+
+1. Dans l'onglet 2, écrivez 1 dans la cellule jaune Z4.
+2. Tous les tableaux sont maintenant en milliers de tep au lieu de térajoules ; les contrôles affichent toujours **OK**.
+3. Appuyez sur **Ctrl + Z** pour revenir à `{python} num(factor, 3)`.
+
+::: {.why}
+Une décision se trouve dans une seule cellule, et chaque étape suivante la lit à cet endroit. C'est ainsi que les classeurs gardent chaque décision visible et facile à modifier.
+:::
+
+## Classeur et pipeline {.concept}
+
+- Le classeur et le pipeline appliquent les **mêmes règles** et donnent les mêmes nombres pour `{python} Y`.
+- Le classeur renvoie à des cellules ; le pipeline lit les sources par leurs **libellés** et ne dépend donc pas de la position des lignes et des colonnes.
+- Une nouvelle année dans le classeur demande la même présentation des fichiers sources ; quand une ligne se déplace, ses formules doivent être repointées.
+- Les deux présentations suivantes ouvrent chaque classeur onglet par onglet.

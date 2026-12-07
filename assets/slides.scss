@@ -524,12 +524,14 @@ html:lang(ar) .reveal section.script > h2::before { content: "في خط المع
     background: white;
     font-family: $font-family-monospace;
     b { color: #217346; margin-right: 0.8em; }
+    max-width: 1000px;
+    overflow-wrap: anywhere;
   }
   table { border-collapse: collapse; }
   th, td { border: 1px solid #D0D0D0; padding: 0.25em 0.6em; }
   th { background-color: #EFEFEF; color: #555; font-weight: 400; text-align: center; }
   td { text-align: right; min-width: 5em; }
-  td.text { text-align: left; }
+  td.text { text-align: left; white-space: nowrap; }
   td.hd { background-color: #E2EFDA; font-weight: 700; text-align: center; }
   td.hit { outline: 2px solid #217346; outline-offset: -2px; background-color: #F2FAF0; font-weight: 700; }
   tr.total td { font-weight: 700; border-top: 2px solid #888; }
@@ -571,3 +573,44 @@ html:lang(ar) .reveal section.script > h2::before { content: "في خط المع
 .reveal section.script div.sourceCode,
 .reveal section.script pre { font-size: 0.78em !important; }
 .reveal section.script pre code { max-height: 480px; line-height: 1.35; }
+
+// Name of the workbook tab above a spreadsheet mock-up.
+// Nom de l'onglet du classeur au-dessus d'une maquette de tableur.
+.reveal .excel .tabname {
+  display: inline-block;
+  margin-bottom: 3px;
+  padding: 0.1em 0.8em;
+  border: 1px solid #BBB;
+  border-bottom: 3px solid #217346;
+  background: white;
+  color: #217346;
+  font-weight: 700;
+}
+
+// Colour legend and download buttons of the step-by-step workbooks.
+// Légende des couleurs et boutons de téléchargement des classeurs pas à pas.
+.reveal table.legend {
+  margin: 0.2em auto;
+  font-size: 0.72em;
+  border-collapse: separate;
+  border-spacing: 4px;
+  td { border: none; padding: 0.15em 0.6em; vertical-align: middle; }
+  td.sw { width: 3.5em; border: 1px solid #BFBFBF; }
+}
+.reveal table.downloads {
+  margin: 0.8em auto;
+  font-size: 0.85em;
+  border-collapse: separate;
+  border-spacing: 10px;
+  th { text-align: start; color: $theme-IMFblue; padding-inline-end: 1em; }
+  td { border: none; }
+}
+.reveal a.btn-dl {
+  display: inline-block;
+  padding: 0.3em 1em;
+  border-radius: 6px;
+  background-color: #217346;
+  color: white;
+  font-weight: 600;
+}
+.reveal a.btn-dl::before { content: "⤓ "; }

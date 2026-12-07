@@ -1,0 +1,13 @@
+script,check,value,tolerance,unit,passed,description
+31_build_step_workbooks,pefa_en_equals_published,1.1261818144703284e-8,1e-6,TJ,true,PEFA workbook (en) against the published accounts of 2022
+31_build_step_workbooks,pefa_en_checks_ok,0.0,0.0,checks,true,Checks of the PEFA workbook (en) that are not OK
+31_build_step_workbooks,aea_en_equals_published,4.176285983703565e-10,1e-6,kt CO2 eq,true,AEA workbook (en) against the published accounts of 2022
+31_build_step_workbooks,aea_en_checks_ok,0.0,0.0,checks,true,Checks of the AEA workbook (en) that are not OK
+31_build_step_workbooks,pefa_fr_equals_published,1.1261818144703284e-8,1e-6,TJ,true,PEFA workbook (fr) against the published accounts of 2022
+31_build_step_workbooks,pefa_fr_checks_ok,0.0,0.0,checks,true,Checks of the PEFA workbook (fr) that are not OK
+31_build_step_workbooks,aea_fr_equals_published,4.176285983703565e-10,1e-6,kt CO2 eq,true,AEA workbook (fr) against the published accounts of 2022
+31_build_step_workbooks,aea_fr_checks_ok,0.0,0.0,checks,true,Checks of the AEA workbook (fr) that are not OK
+31_build_step_workbooks,pefa_ar_equals_published,1.1261818144703284e-8,1e-6,TJ,true,PEFA workbook (ar) against the published accounts of 2022
+31_build_step_workbooks,pefa_ar_checks_ok,0.0,0.0,checks,true,Checks of the PEFA workbook (ar) that are not OK
+31_build_step_workbooks,aea_ar_equals_published,4.176285983703565e-10,1e-6,kt CO2 eq,true,AEA workbook (ar) against the published accounts of 2022
+31_build_step_workbooks,aea_ar_checks_ok,0.0,0.0,checks,true,Checks of the AEA workbook (ar) that are not OK

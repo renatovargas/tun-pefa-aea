@@ -1,24 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://renatovargas.github.io/tun-pefa-aea/en/slides/08-alternative-allocation/index.html</loc>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/en/slides/11-aea-workbook/index.html</loc>
+    <lastmod>2026-12-07T19:24:43.274Z</lastmod>
+  </url>
+  <url>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/en/slides/09-step-by-step-workbooks/index.html</loc>
+    <lastmod>2026-12-07T19:21:38.541Z</lastmod>
+  </url>
+  <url>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/en/slides/07-indicators-way-forward/index.html</loc>
     <lastmod>2026-12-07T03:59:48.510Z</lastmod>
   </url>
   <url>
-    <loc>https://renatovargas.github.io/tun-pefa-aea/en/slides/06-emissions-allocation-results/index.html</loc>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/en/slides/05-emissions-sources-classifications/index.html</loc>
     <lastmod>2026-12-07T03:59:48.510Z</lastmod>
   </url>
   <url>
-    <loc>https://renatovargas.github.io/tun-pefa-aea/en/slides/04-energy-residence-results/index.html</loc>
-    <lastmod>2026-12-07T03:59:48.510Z</lastmod>
-  </url>
-  <url>
-    <loc>https://renatovargas.github.io/tun-pefa-aea/en/slides/02-tools-and-pipeline/index.html</loc>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/en/slides/03-energy-classifications-allocation/index.html</loc>
     <lastmod>2026-12-07T03:59:48.509Z</lastmod>
   </url>
   <url>
-    <loc>https://renatovargas.github.io/tun-pefa-aea/en/presentations/index.html</loc>
-    <lastmod>2026-12-07T04:00:02.573Z</lastmod>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/en/slides/01-framework-and-sources/index.html</loc>
+    <lastmod>2026-12-07T03:52:27.494Z</lastmod>
+  </url>
+  <url>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/en/presentations/11-aea-workbook.html</loc>
+    <lastmod>2026-12-07T19:30:21.955Z</lastmod>
+  </url>
+  <url>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/en/presentations/09-step-by-step-workbooks.html</loc>
+    <lastmod>2026-12-07T19:30:21.954Z</lastmod>
   </url>
   <url>
     <loc>https://renatovargas.github.io/tun-pefa-aea/en/presentations/07-indicators-way-forward.html</loc>
@@ -66,7 +78,7 @@
   </url>
   <url>
     <loc>https://renatovargas.github.io/tun-pefa-aea/en/downloads.html</loc>
-    <lastmod>2026-12-04T17:53:26.219Z</lastmod>
+    <lastmod>2026-12-07T19:30:42.422Z</lastmod>
   </url>
   <url>
     <loc>https://renatovargas.github.io/tun-pefa-aea/en/index.html</loc>
@@ -89,40 +101,64 @@
     <lastmod>2026-12-07T04:00:02.573Z</lastmod>
   </url>
   <url>
-    <loc>https://renatovargas.github.io/tun-pefa-aea/en/slides/01-framework-and-sources/index.html</loc>
-    <lastmod>2026-12-07T03:52:27.494Z</lastmod>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/en/presentations/10-pefa-workbook.html</loc>
+    <lastmod>2026-12-07T19:30:21.954Z</lastmod>
   </url>
   <url>
-    <loc>https://renatovargas.github.io/tun-pefa-aea/en/slides/03-energy-classifications-allocation/index.html</loc>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/en/presentations/index.html</loc>
+    <lastmod>2026-12-07T19:30:21.955Z</lastmod>
+  </url>
+  <url>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/en/slides/02-tools-and-pipeline/index.html</loc>
     <lastmod>2026-12-07T03:59:48.509Z</lastmod>
   </url>
   <url>
-    <loc>https://renatovargas.github.io/tun-pefa-aea/en/slides/05-emissions-sources-classifications/index.html</loc>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/en/slides/04-energy-residence-results/index.html</loc>
     <lastmod>2026-12-07T03:59:48.510Z</lastmod>
   </url>
   <url>
-    <loc>https://renatovargas.github.io/tun-pefa-aea/en/slides/07-indicators-way-forward/index.html</loc>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/en/slides/06-emissions-allocation-results/index.html</loc>
     <lastmod>2026-12-07T03:59:48.510Z</lastmod>
   </url>
   <url>
-    <loc>https://renatovargas.github.io/tun-pefa-aea/fr/slides/08-alternative-allocation/index.html</loc>
-    <lastmod>2026-12-07T04:06:48.795Z</lastmod>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/en/slides/08-alternative-allocation/index.html</loc>
+    <lastmod>2026-12-07T03:59:48.510Z</lastmod>
   </url>
   <url>
-    <loc>https://renatovargas.github.io/tun-pefa-aea/fr/slides/06-emissions-allocation-results/index.html</loc>
-    <lastmod>2026-12-07T04:06:05.197Z</lastmod>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/en/slides/10-pefa-workbook/index.html</loc>
+    <lastmod>2026-12-07T19:24:00.425Z</lastmod>
   </url>
   <url>
-    <loc>https://renatovargas.github.io/tun-pefa-aea/fr/slides/04-energy-residence-results/index.html</loc>
-    <lastmod>2026-12-07T04:04:39.596Z</lastmod>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/fr/slides/11-aea-workbook/index.html</loc>
+    <lastmod>2026-12-07T19:32:01.860Z</lastmod>
   </url>
   <url>
-    <loc>https://renatovargas.github.io/tun-pefa-aea/fr/slides/02-tools-and-pipeline/index.html</loc>
-    <lastmod>2026-12-07T04:02:46.504Z</lastmod>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/fr/slides/09-step-by-step-workbooks/index.html</loc>
+    <lastmod>2026-12-07T19:27:04.178Z</lastmod>
   </url>
   <url>
-    <loc>https://renatovargas.github.io/tun-pefa-aea/fr/presentations/index.html</loc>
-    <lastmod>2026-12-07T04:07:18.807Z</lastmod>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/fr/slides/07-indicators-way-forward/index.html</loc>
+    <lastmod>2026-12-07T04:06:48.793Z</lastmod>
+  </url>
+  <url>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/fr/slides/05-emissions-sources-classifications/index.html</loc>
+    <lastmod>2026-12-07T04:05:28.365Z</lastmod>
+  </url>
+  <url>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/fr/slides/03-energy-classifications-allocation/index.html</loc>
+    <lastmod>2026-12-07T04:03:55.586Z</lastmod>
+  </url>
+  <url>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/fr/slides/01-framework-and-sources/index.html</loc>
+    <lastmod>2026-12-07T04:02:00.856Z</lastmod>
+  </url>
+  <url>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/fr/presentations/11-aea-workbook.html</loc>
+    <lastmod>2026-12-07T19:30:21.955Z</lastmod>
+  </url>
+  <url>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/fr/presentations/09-step-by-step-workbooks.html</loc>
+    <lastmod>2026-12-07T19:30:21.954Z</lastmod>
   </url>
   <url>
     <loc>https://renatovargas.github.io/tun-pefa-aea/fr/presentations/07-indicators-way-forward.html</loc>
@@ -166,7 +202,7 @@
   </url>
   <url>
     <loc>https://renatovargas.github.io/tun-pefa-aea/fr/downloads.html</loc>
-    <lastmod>2026-12-04T17:53:26.220Z</lastmod>
+    <lastmod>2026-12-07T19:30:42.422Z</lastmod>
   </url>
   <url>
     <loc>https://renatovargas.github.io/tun-pefa-aea/fr/index.html</loc>
@@ -189,40 +225,64 @@
     <lastmod>2026-12-07T04:07:18.806Z</lastmod>
   </url>
   <url>
-    <loc>https://renatovargas.github.io/tun-pefa-aea/fr/slides/01-framework-and-sources/index.html</loc>
-    <lastmod>2026-12-07T04:02:00.856Z</lastmod>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/fr/presentations/10-pefa-workbook.html</loc>
+    <lastmod>2026-12-07T19:30:21.955Z</lastmod>
   </url>
   <url>
-    <loc>https://renatovargas.github.io/tun-pefa-aea/fr/slides/03-energy-classifications-allocation/index.html</loc>
-    <lastmod>2026-12-07T04:03:55.586Z</lastmod>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/fr/presentations/index.html</loc>
+    <lastmod>2026-12-07T19:30:21.955Z</lastmod>
   </url>
   <url>
-    <loc>https://renatovargas.github.io/tun-pefa-aea/fr/slides/05-emissions-sources-classifications/index.html</loc>
-    <lastmod>2026-12-07T04:05:28.365Z</lastmod>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/fr/slides/02-tools-and-pipeline/index.html</loc>
+    <lastmod>2026-12-07T04:02:46.504Z</lastmod>
   </url>
   <url>
-    <loc>https://renatovargas.github.io/tun-pefa-aea/fr/slides/07-indicators-way-forward/index.html</loc>
-    <lastmod>2026-12-07T04:06:48.793Z</lastmod>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/fr/slides/04-energy-residence-results/index.html</loc>
+    <lastmod>2026-12-07T04:04:39.596Z</lastmod>
   </url>
   <url>
-    <loc>https://renatovargas.github.io/tun-pefa-aea/ar/slides/08-alternative-allocation/index.html</loc>
-    <lastmod>2026-12-07T04:06:48.797Z</lastmod>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/fr/slides/06-emissions-allocation-results/index.html</loc>
+    <lastmod>2026-12-07T04:06:05.197Z</lastmod>
   </url>
   <url>
-    <loc>https://renatovargas.github.io/tun-pefa-aea/ar/slides/06-emissions-allocation-results/index.html</loc>
-    <lastmod>2026-12-07T04:06:05.199Z</lastmod>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/fr/slides/08-alternative-allocation/index.html</loc>
+    <lastmod>2026-12-07T04:06:48.795Z</lastmod>
   </url>
   <url>
-    <loc>https://renatovargas.github.io/tun-pefa-aea/ar/slides/04-energy-residence-results/index.html</loc>
-    <lastmod>2026-12-07T04:04:32.793Z</lastmod>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/fr/slides/10-pefa-workbook/index.html</loc>
+    <lastmod>2026-12-07T19:32:01.859Z</lastmod>
   </url>
   <url>
-    <loc>https://renatovargas.github.io/tun-pefa-aea/ar/slides/02-tools-and-pipeline/index.html</loc>
-    <lastmod>2026-12-07T04:02:52.743Z</lastmod>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/ar/slides/11-aea-workbook/index.html</loc>
+    <lastmod>2026-12-07T19:30:00.857Z</lastmod>
   </url>
   <url>
-    <loc>https://renatovargas.github.io/tun-pefa-aea/ar/presentations/index.html</loc>
-    <lastmod>2026-12-07T04:07:18.810Z</lastmod>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/ar/slides/09-step-by-step-workbooks/index.html</loc>
+    <lastmod>2026-12-07T19:28:44.445Z</lastmod>
+  </url>
+  <url>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/ar/slides/07-indicators-way-forward/index.html</loc>
+    <lastmod>2026-12-07T04:06:48.796Z</lastmod>
+  </url>
+  <url>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/ar/slides/05-emissions-sources-classifications/index.html</loc>
+    <lastmod>2026-12-07T04:05:28.367Z</lastmod>
+  </url>
+  <url>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/ar/slides/03-energy-classifications-allocation/index.html</loc>
+    <lastmod>2026-12-07T04:03:55.588Z</lastmod>
+  </url>
+  <url>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/ar/slides/01-framework-and-sources/index.html</loc>
+    <lastmod>2026-12-07T04:02:00.859Z</lastmod>
+  </url>
+  <url>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/ar/presentations/11-aea-workbook.html</loc>
+    <lastmod>2026-12-07T19:30:21.955Z</lastmod>
+  </url>
+  <url>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/ar/presentations/09-step-by-step-workbooks.html</loc>
+    <lastmod>2026-12-07T19:30:21.954Z</lastmod>
   </url>
   <url>
     <loc>https://renatovargas.github.io/tun-pefa-aea/ar/presentations/07-indicators-way-forward.html</loc>
@@ -266,7 +326,7 @@
   </url>
   <url>
     <loc>https://renatovargas.github.io/tun-pefa-aea/ar/downloads.html</loc>
-    <lastmod>2026-12-04T17:53:26.076Z</lastmod>
+    <lastmod>2026-12-07T19:30:42.422Z</lastmod>
   </url>
   <url>
     <loc>https://renatovargas.github.io/tun-pefa-aea/ar/index.html</loc>
@@ -289,19 +349,31 @@
     <lastmod>2026-12-07T04:07:18.810Z</lastmod>
   </url>
   <url>
-    <loc>https://renatovargas.github.io/tun-pefa-aea/ar/slides/01-framework-and-sources/index.html</loc>
-    <lastmod>2026-12-07T04:02:00.859Z</lastmod>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/ar/presentations/10-pefa-workbook.html</loc>
+    <lastmod>2026-12-07T19:30:21.955Z</lastmod>
   </url>
   <url>
-    <loc>https://renatovargas.github.io/tun-pefa-aea/ar/slides/03-energy-classifications-allocation/index.html</loc>
-    <lastmod>2026-12-07T04:03:55.588Z</lastmod>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/ar/presentations/index.html</loc>
+    <lastmod>2026-12-07T19:30:21.955Z</lastmod>
   </url>
   <url>
-    <loc>https://renatovargas.github.io/tun-pefa-aea/ar/slides/05-emissions-sources-classifications/index.html</loc>
-    <lastmod>2026-12-07T04:05:28.367Z</lastmod>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/ar/slides/02-tools-and-pipeline/index.html</loc>
+    <lastmod>2026-12-07T04:02:52.743Z</lastmod>
   </url>
   <url>
-    <loc>https://renatovargas.github.io/tun-pefa-aea/ar/slides/07-indicators-way-forward/index.html</loc>
-    <lastmod>2026-12-07T04:06:48.796Z</lastmod>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/ar/slides/04-energy-residence-results/index.html</loc>
+    <lastmod>2026-12-07T04:04:32.793Z</lastmod>
+  </url>
+  <url>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/ar/slides/06-emissions-allocation-results/index.html</loc>
+    <lastmod>2026-12-07T04:06:05.199Z</lastmod>
+  </url>
+  <url>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/ar/slides/08-alternative-allocation/index.html</loc>
+    <lastmod>2026-12-07T04:06:48.797Z</lastmod>
+  </url>
+  <url>
+    <loc>https://renatovargas.github.io/tun-pefa-aea/ar/slides/10-pefa-workbook/index.html</loc>
+    <lastmod>2026-12-07T19:29:26.805Z</lastmod>
   </url>
 </urlset>
