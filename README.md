@@ -6,6 +6,8 @@ Website: <https://renatovargas.github.io/tun-pefa-aea/>
 
 Install uv from: <https://docs.astral.sh/uv/#installation/>
 
+Install Quarto from: <https://quarto.org//>
+
 ## Quick start
 
 ```bash
