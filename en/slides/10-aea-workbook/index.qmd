@@ -1,0 +1,491 @@
+---
+title: "Air emissions accounts, step by step"
+subtitle: "What the air emissions accounts are, and how the workbook of 2022 builds them from the greenhouse gas inventory"
+author:
+  - name: Renato Vargas
+  - name: Achille Pegoue
+lang: en-US
+bibliography: ../../../assets/references.bib
+csl: ../../../assets/apa-en.csl
+execute:
+  echo: false
+  warning: false
+format:
+  revealjs:
+    theme: [simple, ../../../assets/slides.scss]
+    footer: "Energy and emissions accounts for Tunisia"
+    slide-number: true
+    width: 1100
+    height: 700
+    title-slide-attributes:
+      class: theme-title
+      data-state: sans-pied
+---
+
+{{< include ../_setup.qmd >}}
+
+```{python}
+import step_workbook_texts as TX
+from IPython.display import HTML
+W = "aea"
+T = tab_names(W)
+Y = WORKBOOK_YEAR
+a = aea.filter(pl.col("year") == Y)
+ghg_total = a.filter(pl.col("gas") == "GHG", pl.col("activity") == "AEA-TOTAL")["kt_co2_eq"].sum()
+ok = read("checks").filter(pl.col("script") == "31_build_step_workbooks", pl.col("check").str.starts_with(W))
+n_ok, n_checks = int(ok["passed"].sum()), ok.height
+gwp = {val(W, 3, f"K{r}"): val(W, 3, f"L{r}") for r in range(5, 9)}
+fills = {"source": "#DDEBF7", "formula": "#FFFFFF", "decision": "#FFF2CC", "share": "#E4DFEC", "special": "#FCE4D6",
+         "total": "#E7E6E6", "result": "#E2EFDA", "check": "#C6EFCE"}
+```
+
+## What this presentation covers {.theme-content}
+
+1. What the air emissions accounts are, the words they use and the questions they answer.
+2. Why the inventory must go through several steps to become accounts.
+3. How to download, open and read the workbook of `{python} Y`.
+4. The workbook tab by tab, from the inventory tables as received to the checks.
+
+# What the air emissions accounts are {.theme-section}
+
+The questions they answer, and the words they use
+
+## Why air emissions accounts? {.concept}
+
+- The greenhouse gas **inventory** classifies emissions by **process**: combustion in power plants, road transport, livestock, landfills [@ipcc2006].
+- It does not say which **economic units** emit: which industries, and how much households emit directly.
+- The air emissions accounts reorganise the same emissions by **industry** and for **households**, as in the national accounts [@eurostat2015aea].
+- Emissions can then be compared with output, value added, employment and the energy accounts, industry by industry.
+
+## Words of the economy {.concept}
+
+| Word | Meaning |
+|:--|:------|
+| **Industry** | A group of producers with the same main activity, coded with the International Standard Industrial Classification (ISIC). Agriculture, cement making, electricity and transport are industries. |
+| **Household** | People as consumers. Households emit directly when they drive their cars or burn gas for cooking. |
+| **Emitting unit** | The industry or household that operates the source of the emission: the boiler, the truck, the herd. |
+| **Resident** | A unit whose centre of economic interest is in Tunisia, wherever it operates. |
+| **Supply and use table** | Two tables that show, product by product, who provides it and who takes it. The national accounts publish one in dinars. |
+
+: {tbl-colwidths="[25,75]"}
+
+## Words of emissions {.concept}
+
+| Word | Meaning |
+|:--|:------|
+| **Greenhouse gas** | A gas that traps heat in the atmosphere: carbon dioxide (CO2), methane (CH4), nitrous oxide (N2O), fluorinated gases. |
+| **Inventory** | The national report of greenhouse gas emissions to the United Nations, prepared with the guidelines of the IPCC. |
+| **CRT category** | A code of the inventory for a process, for example 1.A.3.b for road transport. CRT stands for Common Reporting Tables. |
+| **CO2 equivalent** | The quantity of CO2 that would warm the climate as much as a given quantity of another gas. |
+| **LULUCF** | Land use, land-use change and forestry: emissions and removals of land and forests. |
+| **Bridge table** | The table that goes from the inventory total to the accounts total, one adjustment at a time. |
+
+: {tbl-colwidths="[25,75]"}
+
+## Greenhouse gases and their common unit {.concept}
+
+| Gas | Main sources | Global warming potential |
+|:--|:--|--:|
+| Carbon dioxide (CO2) | Burning fossil fuels, cement | `{python} num(gwp["CO2"])` |
+| Methane (CH4) | Livestock, landfills, gas leaks | `{python} num(gwp["CH4"])` |
+| Nitrous oxide (N2O) | Agricultural soils, manure | `{python} num(gwp["N2O"])` |
+| Fluorinated gases | Refrigeration, air conditioning, electrical equipment | by gas |
+
+- One tonne of methane warms the climate as much as `{python} num(gwp["CH4"])` tonnes of CO2 over one hundred years [@ipcc2014ar5].
+- Multiplying each gas by its potential gives **kilotonnes of CO2 equivalent** (kt CO2 eq), so that all gases add up.
+
+## The emissions account as a table {.concept}
+
+<table class="psut">
+<tr><th></th><th class="block" colspan="2">Supply: who emits</th></tr>
+<tr><th></th><th>Industries</th><th>Households</th></tr>
+<tr><td class="rowhead">CO2</td><td class="er">Fuels, cement</td><td class="er">Cars, cooking gas</td></tr>
+<tr><td class="rowhead">CH4</td><td class="er">Livestock, landfills, gas leaks</td><td></td></tr>
+<tr><td class="rowhead">N2O</td><td class="er">Soils, manure</td><td></td></tr>
+<tr><td class="rowhead">Fluorinated gases</td><td class="er">Refrigeration, switchgear</td><td></td></tr>
+</table>
+
+<table class="psut">
+<tr><th></th><th class="block" colspan="1">Use: who receives</th></tr>
+<tr><th></th><th>Environment</th></tr>
+<tr><td class="rowhead">All gases</td><td class="ni">The atmosphere</td></tr>
+</table>
+
+- Emissions are **residual flows**: they leave the economy and enter the atmosphere [@seea2014].
+- The columns are the same as in the national accounts and the energy accounts. A **bridge table** below the account leads to the inventory total.
+
+## Same total, different question {.concept}
+
+```{mermaid}
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
+flowchart LR
+  A["Inventory 1.A.3.b<br/>Road transport"] --> H["Accounts: households"]
+  A --> T["Accounts: 49 Transport"]
+  A --> O["Accounts: other industries"]
+  B["Inventory 1.A.4.b<br/>Residential"] --> H
+  C["Inventory 5.A<br/>Landfills"] --> WS["Accounts:<br/>36 Water and waste"]
+  classDef inv fill:#F7C7AC,stroke:#ED7D31,color:#191919
+  classDef acc fill:#A6C9EC,stroke:#204B92,color:#191919
+  classDef hh fill:#E4DFEC,stroke:#6A4CE2,color:#191919
+  class A,B,C inv
+  class T,O,WS acc
+  class H hh
+```
+
+The same tonnes are sorted again. An inventory category (orange) may go to one industry (blue) or to households (purple), or be shared among several.
+
+## Territory and residence {.concept}
+
+<table class="residence">
+<tr><th></th><th>On the Tunisian territory</th><th>Abroad</th></tr>
+<tr><th>Resident unit</th><td class="both"><b>Inventory and accounts</b>A Tunisian truck driving in Sfax</td><td class="accounts"><b>Accounts only</b>A Tunisian airline flying to Paris</td></tr>
+<tr><th>Non-resident unit</th><td class="territory"><b>Inventory only</b>A foreign airline flying from Tunis to Djerba</td><td class="none"><b>Neither</b>A foreign airline flying to Lyon</td></tr>
+</table>
+
+- The inventory follows the **territory**; the accounts follow **residence**, as the national accounts do [@eurostat2015aea].
+- The workbook uses OECD estimates of aviation and shipping by Tunisian carriers to move from one to the other [@oecd2024transport].
+
+## The emissions of `{python} Y` in one picture
+
+```{python}
+charts.emissions_sankey(Y, height=460)
+```
+
+Read from left to right: inventory sectors, then the industries and households that emit. The workbook builds every flow of this picture.
+
+# From the inventory to the accounts {.theme-section}
+
+Why each step is needed
+
+## Same tonnes, two tables {.concept}
+
+| | Inventory | Air emissions accounts |
+|:--|:----|:----|
+| **Classified by** | Process (CRT categories) | Emitting unit: industries and households |
+| **Scope** | Territory of Tunisia | Residents of Tunisia, at home and abroad |
+| **Land use** | Included (LULUCF) | Excluded, shown in the bridge table |
+| **Unit** | Kilotonnes of each gas | Kilotonnes of CO2 equivalent, by gas |
+| **Format** | Many tables, values stored as text | One table by gas and activity |
+
+: {tbl-colwidths="[18,41,41]"}
+
+Each difference in this table is one step of the workbook.
+
+## Six questions, six steps {.concept}
+
+| Question | Step | Tabs |
+|:------|:------|:--|
+| What does the inventory say, gas by gas? | Copy the CRT tables and read their values as numbers | 1 and 2 |
+| How much in a common unit, and what is inside the accounts? | List every category in CO2 equivalent, by scope | 3 |
+| Which industry operates each source? | Write one rule per category | 4 |
+| What if a category covers several industries? | Split it with shares from the supply and use tables | 5 and 6 |
+| Where does each tonne go? | Apply the rules to every row | 7 |
+| What do residents emit abroad? | Adjust with the OECD data on transport | 8, 9 and 10 |
+| What is the account, and does it add up? | Add by activity, bridge to the inventory, check | 11 and 12 |
+
+: {tbl-colwidths="[38,47,15]"}
+
+# The workbook {.theme-section}
+
+How to get it, open it and read it
+
+## Get the workbook
+
+```{python}
+names = {"en": "English", "fr": "Français", "ar": "العربية"}
+rows = "<tr><th>Air emissions accounts, " + str(Y) + "</th>" + "".join(
+    f'<td><a class="btn-dl" href="{workbook_url(W, l)}" download="{workbook_file(W, l)}" target="_blank">{n}</a></td>'
+    for l, n in names.items()) + "</tr>"
+HTML(f'<table class="downloads">{rows}</table>')
+```
+
+- The same buttons are on the page of this presentation and on the Downloads page.
+- The three languages hold the same numbers; only labels change. Arabic tabs read from right to left, while the tabs copied from the sources keep the layout of the files received.
+
+## The workbook at a glance {.concept}
+
+::: {.roadmap .chain}
+[`{python} T[1]`]{} [`{python} T[2]`]{} [`{python} T[3]`]{} [`{python} T[4]`]{} [`{python} T[5]`]{} [`{python} T[6]`]{}
+:::
+
+::: {.roadmap .chain}
+[`{python} T[7]`]{} [`{python} T[8]`]{} [`{python} T[9]`]{} [`{python} T[10]`]{} [`{python} T[11]`]{} [`{python} T[12]`]{.end}
+:::
+
+- The first tab, **Guide**, lists every tab and the meaning of each colour.
+- Blue tabs are files received: the inventory tables, the supply and use tables and the OECD data on transport. Each later tab is one step and reads only earlier tabs.
+
+## Three kinds of numbers {.concept}
+
+```{python}
+rows = "".join(f'<tr><td class="sw" style="background:{fills[k]}"></td><td>{TX.pick(t, "en")}</td></tr>' for k, t in TX.LEGEND)
+HTML(f'<table class="legend">{rows}</table>')
+```
+
+::: {.why}
+A number is a **copy** of a source, a **decision** of the compiler (yellow), or a **formula** that points to an earlier tab.
+:::
+
+## Nothing is pasted {.decision}
+
+- Every number after the source tabs is an **Excel formula**. No result is typed or pasted.
+- Changing a yellow cell changes every later tab, just as a decision travels through the accounts.
+- Each time the workbook is built, it is compared with the published accounts: `{python} n_ok` of `{python} n_checks` comparisons agree.
+
+## Opening the workbook {.concept}
+
+1. Excel opens a downloaded file in **Protected View**. Click **Enable Editing** at the top to work with it.
+2. The values are stored in the file, so you can read it before Excel calculates anything.
+3. LibreOffice Calc opens the file as well. Tab 1 is long, with one row for each value of the inventory, so the file may take a few seconds to open.
+4. In French Excel, the functions appear in French: `SUMIFS` is `SOMME.SI.ENS`, `VLOOKUP` is `RECHERCHEV`, and arguments are separated by semicolons.
+
+## How to follow a formula {.concept}
+
+1. Click a cell and read the **formula bar** above the grid. It shows where the number comes from.
+2. Press **Ctrl + [** to jump to the cell that the formula reads, even in another tab. Press **F5** and then **Enter** to come back.
+3. Use **Formulas › Trace Precedents** to draw arrows from the cells that a formula reads.
+4. Use **Data › Filter** in tab 1 to show only the rows of one category or one gas.
+
+# From the inventory to one list {.theme-section}
+
+Tabs `{python} T[1]`, `{python} T[2]` and `{python} T[3]`
+
+## Tab 1: the Data sheet of the CRT file {.example}
+
+:::: {.columns}
+::: {.column width="48%"}
+```{python}
+sheet(W, 1, "G1281:I1285", hit="I1281", width=12)
+```
+:::
+::: {.column width="52%"}
+1. Open tab 1. Each row is one value of the CRT tables: category in column B, parameter in C, fuel in E, gas in F, unit in G and value in H.
+2. Click a cell of column H. The value is aligned to the left, because it is stored **as text**, as received. Excel cannot add text.
+3. Click I1281, in purple. The formula reads the text of H1281 as a number: `{python} num(val(W, 1, "I1281"), 1)` kt of CO2 from gasoline in cars.
+4. Use the filter in row 1 to show only category 1.A.3.b.i and gas CO2.
+:::
+::::
+
+## Tab 3: the inventory as one list {.example}
+
+:::: {.columns}
+::: {.column width="48%"}
+```{python}
+sheet(W, 3, "B44:D46", hit="D45", width=12)
+```
+:::
+::: {.column width="52%"}
+1. Open tab 3. Each row is one category and one gas.
+2. Click D45. SUMIFS adds every row of tab 1 for category 1.A.3.b.i, parameter "emission" and gas CO2: `{python} num(val(W, 3, "D45"), 1)` kt.
+3. Look at column E. It reads the warming potential of the gas from the yellow table in K5:L8. Column F multiplies the two.
+4. Scroll down to the fluorinated gases. They are read in CO2 equivalent from tab 2, Summary2.
+:::
+::::
+
+## Three scopes {.decision}
+
+- **Inside the accounts**: every category except land use and memo items, `{python} num(val(W, 3, "L13"))` kt of CO2.
+- **Land use (LULUCF)**: emissions and removals of land and forests. They stay outside the accounts, following the Eurostat manual [@eurostat2015aea].
+- **Memo items**: international bunkers and CO2 from biomass, outside the inventory total. Residents abroad are estimated with OECD data instead (tab 10).
+- In tab 3, the subtotals in K11:N18 add column F by gas and scope.
+
+## Try it: change a decision {.example}
+
+1. In tab 3, type 25 in the yellow cell L6, the warming potential of methane.
+2. Look at tab 11. Every methane cell changes, and so does the total of greenhouse gases.
+3. Open tab 12. Allocation and the bridge still say **OK**. The comparison with Summary2 turns red, because Summary2 was computed with the potentials of the fifth IPCC assessment report (AR5).
+4. Press **Ctrl + Z** to put back `{python} num(gwp["CH4"])`.
+
+::: {.why}
+A decision sits in one cell, and every later step reads it from there. A red check tells which step no longer agrees with its source.
+:::
+
+# Allocation {.theme-section}
+
+Tabs `{python} T[4]`, `{python} T[5]`, `{python} T[6]` and `{python} T[7]`
+
+## Who operates the source? {.concept}
+
+- An emission belongs to the unit that **operates** the source: the power plant, the truck, the herd [@eurostat2015aea].
+- Most inventory categories name a process that only one industry runs: power plants are industry 35, cement kilns are industry 23.
+- Two categories mix many users: road transport (1.A.3.b) and commercial and public services (1.A.4.a). They are split with a **key**, as in the energy accounts.
+
+## Tab 4: one rule per category {.decision}
+
+:::: {.columns}
+::: {.column width="48%"}
+```{python}
+sheet(W, 4, "A24:D26", hit="D25", width=8)
+```
+:::
+::: {.column width="52%"}
+1. Open tab 4. Each row is a decision: a CRT code in yellow, the activity that operates the source, the method, the key and the reason.
+2. Read row 24. Domestic aviation (1.A.3.a) goes directly to transport (49).
+3. Click D25. Road transport (1.A.3.b) has no single activity: its method is a **key**, and column E names the key of road transport.
+:::
+::::
+
+## The longest prefix decides {.concept}
+
+- A category takes the rule with the **longest code that starts it**.
+- 1.A.3.b.i (cars) starts with 1.A.3 and with 1.A.3.b. The rule of 1.A.3.b is longer, so it wins, and the key of road transport applies.
+- 1.A.1.a.i (public electricity) takes the rule of 1.A.1.a: electricity, industry 35.
+- In tab 7, column D shows the rule chosen, in yellow. Columns E to G read the activity, method and key from tab 4 with VLOOKUP.
+
+## Tab 6: the same shares as in energy {.example}
+
+:::: {.columns}
+::: {.column width="48%"}
+```{python}
+sheet(W, 6, "C29:E31", hit="E30", width=12)
+```
+:::
+::: {.column width="52%"}
+1. Open tab 5. It is the supply and use table of `{python} Y` in dinars, as received.
+2. Go to tab 6. It computes each buyer's share of purchases of fuel (product 19) and of electricity and gas (product 35), as in the energy workbook.
+3. Click E30. Households receive `{python} pct(val(W, 6, "E30"), 1)` of road transport emissions, their share of fuel purchases.
+:::
+::::
+
+## Tab 7: one formula for every cell {.example}
+
+:::: {.columns}
+::: {.column width="48%"}
+```{python}
+sheet(W, 7, "AE44:AF45", hit="AF44", width=12)
+```
+:::
+::: {.column width="52%"}
+1. Open tab 7. Each row is a row of tab 3; each column from H onwards is an activity.
+2. Find row 44, CO2 of cars (1.A.3.b.i), and column AF, households. Click AF44.
+3. Read the formula. If the method is a key, it multiplies the emissions by the share of the activity in tab 6; otherwise it gives the whole row to the activity of the rule.
+4. Scroll right to column AH. It adds the row and gives back column C, so allocation moves emissions without changing their total.
+:::
+::::
+
+# Residence {.theme-section}
+
+Tabs `{python} T[8]`, `{python} T[9]` and `{python} T[10]`
+
+## From territory to residence {.concept}
+
+- The inventory counts what is emitted **in Tunisia**. The accounts count what **Tunisian units** emit, at home or abroad [@seea2014].
+- Tunisian airlines and ships operating abroad are **added**. Foreign carriers flying within Tunisia are **removed**.
+- The OECD estimates these flows from flight and ship tracking. Tabs 8 and 9 hold its files as received [@oecd2024transport].
+
+## Tab 10: domestic flights {.example}
+
+:::: {.columns}
+::: {.column width="48%"}
+```{python}
+sheet(W, 10, "A8:C9", hit="C9", width=14)
+```
+:::
+::: {.column width="52%"}
+1. Open tab 10. Column B reads domestic aviation from the inventory (tab 3).
+2. Click C9. SUMIFS reads, in tab 8, the OECD estimate for Tunisian carriers on domestic flights, and divides it by 1000 to give kilotonnes.
+3. Column D gives the difference. It belongs to foreign carriers: it leaves transport (49) and goes to non-residents.
+4. Look below. Tunisian carriers abroad add `{python} num(val(W, 10, "B19"), 1)` kt of CO2, and Tunisian ships add the OECD estimate from tab 9.
+:::
+::::
+
+# The account {.theme-section}
+
+Tabs `{python} T[11]` and `{python} T[12]`
+
+## Tab 11: the air emissions account {.example}
+
+:::: {.columns}
+::: {.column width="48%"}
+```{python}
+sheet(W, 11, "P7:R9", hit="Q8", width=12)
+```
+:::
+::: {.column width="52%"}
+1. Open tab 11. Rows are gases; columns are activities.
+2. Click Q8, CO2 of transport (49). SUMIF adds column V of tab 7 for CO2, and the formula then adds the adjustment of tab 10.
+3. Cells that receive the adjustment are orange. Every other cell only adds its column of tab 7.
+4. The account totals `{python} num(ghg_total)` kt of CO2 equivalent, the same as the published accounts.
+:::
+::::
+
+## The bridge table {.example}
+
+:::: {.columns}
+::: {.column width="55%"}
+```{python}
+sheet(W, 11, "B17:C23", hit="C23", width=34)
+```
+:::
+::: {.column width="45%"}
+1. Scroll down in tab 11 to the bridge table. It goes from the inventory total to the accounts total, one adjustment per line.
+2. Read the lines in order: remove land use, add residents abroad, remove non-residents on the territory.
+3. Row 24 compares the result with the sum of the activities. Row 25 shows the difference, zero.
+:::
+::::
+
+## Tab 12: checks {.example}
+
+:::: {.columns}
+::: {.column width="48%"}
+```{python}
+sheet(W, 12, "B6:E10", hit="E10", width=10)
+```
+:::
+::: {.column width="52%"}
+1. Open tab 12. Allocation keeps every total, the shares add up to 100%, and the bridge equals the sum of the activities.
+2. Look at row 10. It compares the inventory with Summary2. The gap, `{python} num(val(W, 12, "B10"), 3)` kt, is the N2O of 1.B.2.b.ii, a line of the Data sheet that Summary2 does not include.
+3. Column E says **OK** because the gap equals this known line.
+:::
+::::
+
+::: {.why}
+Open question: should this line enter the accounts as it does in the Data sheet, or follow Summary2?
+:::
+
+# What the accounts show {.theme-section}
+
+The question of the first slide, answered
+
+## Who emits in `{python} Y`
+
+```{python}
+charts.emitters(Y, n=10, figsize=(10, 3.8))
+```
+
+The inventory could only say which processes emit. The accounts say which **industries** and how much **households** emit, so that emissions can be compared with output and value added.
+
+## Workbook and pipeline {.concept}
+
+- The workbook and the pipeline apply the **same rules** and give the same numbers for `{python} Y`.
+- The workbook points to cells. The pipeline reads the sources by their **labels**, so it does not depend on the position of rows and columns, and it repeats the steps for every year.
+- A new year in the workbook needs the same layout of the source files. When a row moves, its formulas must be pointed to the new row.
+
+## The same steps in the pipeline {.script}
+
+:::: {.columns}
+::: {.column width="50%"}
+::: {.script-card}
+::: {.script-name}
+scripts/aea/22_compile_aea_tables.py
+:::
+- **Reads** the inventory, the rules, the keys and the OECD files.
+- **Does** tabs 3 to 11, for every year.
+- **Checks** the totals and the bridge, as tab 12.
+:::
+:::
+::: {.column width="50%"}
+::: {.script-card}
+::: {.script-name}
+scripts/report/31_build_step_workbooks.py
+:::
+- **Writes** this workbook and its formulas.
+- **Checks** that every cell of tab 11 equals the published accounts of `{python} Y`.
+:::
+:::
+::::
+
+## References
+
+::: {#refs}
+:::

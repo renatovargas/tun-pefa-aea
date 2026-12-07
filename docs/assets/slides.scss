@@ -357,6 +357,10 @@ $code-block-font-size: 0.5em;
     direction: ltr;
     text-align: left;
   }
+  // Lists keep their markers inside the column in right-to-left slides
+  // Les listes gardent leurs puces dans la colonne en arabe
+  ol, ul { margin: 0 1.2em 0 0; }
+  .columns .column { min-width: 0; }
 }
 
 // Page de titre en arabe : le texte reste dans la zone blanche mais s'aligne à droite
@@ -472,7 +476,12 @@ html:lang(ar) .reveal section.script > h2::before { content: "في خط المع
 // Schematic supply and use tables: grey labels, coloured cells where entries exist.
 // Tableaux schématiques des ressources et des emplois : cellules colorées là où il y a des écritures.
 .reveal table.psut {
-  margin: 0.2em auto;
+  // Supply and use are two stacked tables of the same width.
+  // Ressources et emplois : deux tableaux superposés de même largeur.
+  margin: 0.1em auto 0.4em auto;
+  width: 94%;
+  table-layout: fixed;
+  tr > :first-child { width: 15%; }
   border-collapse: separate;
   border-spacing: 4px;
   font-size: 0.6em;
@@ -484,8 +493,8 @@ html:lang(ar) .reveal section.script > h2::before { content: "في خط المع
   }
   th { color: $theme-IMFgrey; font-weight: 600; }
   th.block { color: $theme-IMFblue; font-size: 1.25em; font-weight: 700; }
-  td { border-radius: 5px; background-color: #F3F3F3; color: #999; min-width: 6.2em; height: 2.4em; }
-  td.rowhead { background: none; color: black; font-weight: 700; text-align: left; min-width: 8em; }
+  td { border-radius: 5px; background-color: #F3F3F3; color: #999; min-width: 9em; height: 2.1em; }
+  td.rowhead { background: none; color: black; font-weight: 700; text-align: start; min-width: 9em; }
   td.ni { background-color: #B5E6A2; color: black; }
   td.ep { background-color: #A6C9EC; color: black; }
   td.er { background-color: #F7C7AC; color: black; }
@@ -517,6 +526,7 @@ html:lang(ar) .reveal section.script > h2::before { content: "في خط المع
   font-family: "Roboto", sans-serif;
   font-size: 0.8em;
   direction: ltr;
+  max-width: 100%;
   .fx {
     margin-bottom: 4px;
     padding: 0.3em 0.6em;
@@ -524,7 +534,7 @@ html:lang(ar) .reveal section.script > h2::before { content: "في خط المع
     background: white;
     font-family: $font-family-monospace;
     b { color: #217346; margin-right: 0.8em; }
-    max-width: 1000px;
+    max-width: min(1000px, 100%);
     overflow-wrap: anywhere;
   }
   table { border-collapse: collapse; }
@@ -614,3 +624,19 @@ html:lang(ar) .reveal section.script > h2::before { content: "في خط المع
   font-weight: 600;
 }
 .reveal a.btn-dl::before { content: "⤓ "; }
+
+// Mermaid diagrams embedded as SVG: labels keep the font and size that Mermaid measured at render time.
+// Diagrammes Mermaid intégrés en SVG : les libellés gardent la police et la taille mesurées au rendu.
+svg[id^="mermaid-figure"] {
+  font-family: Arial, sans-serif !important;
+  foreignObject { overflow: visible; }
+  foreignObject div, foreignObject span, foreignObject p {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+    color: #191919;
+  }
+  text, tspan { font-family: Arial, sans-serif !important; }
+}

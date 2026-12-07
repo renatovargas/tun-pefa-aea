@@ -134,6 +134,7 @@ Les comptes respectent le principe de conservation de l'énergie. L'énergie n'e
 %%| label: fig-flows
 %%| fig-cap: "Flux d'énergie enregistrés dans les comptes physiques des flux d'énergie."
 %%| fig-width: 6.3
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
   ENV1["Environnement"] -- "ressources naturelles<br/>(pétrole brut, gaz, soleil, vent, biomasse)" --> IND["Branches résidentes"]
   ROW1["Reste du monde"] -- "importations de<br/>produits énergétiques" --> IND
@@ -187,6 +188,7 @@ La @fig-pipeline montre l'enchaînement des étapes. Les scripts d'extraction li
 %%| label: fig-pipeline
 %%| fig-cap: "Étapes de la compilation des comptes de l'énergie. Les numéros sont ceux des scripts."
 %%| fig-width: 6.3
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
   B["Bilans énergétiques<br/>(ONEM)"] --> S01["01 extraction"]
   T["Tableaux des ressources<br/>et des emplois (INS)"] --> S03["03 extraction"]

@@ -25,6 +25,7 @@ $link-color: $theme-IMFblue;
 .slide-links {
   text-align: end;
   margin-bottom: 1.5rem;
+  .btn { margin-inline-start: 0.8rem; }
 }
 
 // Cards of the downloads page
@@ -116,3 +117,19 @@ td .btn {
   background: var(--soft); font-weight: 600; font-size: 0.8rem;
 }
 .explorer .pill::before { content: ""; width: 0.6em; height: 0.6em; border-radius: 50%; background: var(--c); }
+
+// Mermaid diagrams embedded as SVG: labels keep the font and size that Mermaid measured at render time.
+// Diagrammes Mermaid intégrés en SVG : les libellés gardent la police et la taille mesurées au rendu.
+svg[id^="mermaid-figure"] {
+  font-family: Arial, sans-serif !important;
+  foreignObject { overflow: visible; }
+  foreignObject div, foreignObject span, foreignObject p {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+    color: #191919;
+  }
+  text, tspan { font-family: Arial, sans-serif !important; }
+}

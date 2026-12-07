@@ -56,12 +56,21 @@ L'inventaire compte déjà chaque tonne. Qu'apportent les comptes ?
 ## Le compte des émissions sous forme de tableau {.concept}
 
 <table class="psut">
-<tr><th></th><th class="block" colspan="4">Ressources : qui émet</th><th class="gap"></th><th class="block">Emplois : qui reçoit</th></tr>
-<tr><th></th><th>24 branches</th><th>Ménages : transport</th><th>Ménages : chauffage et froid</th><th>Ménages : autres</th><th class="gap"></th><th>Environnement</th></tr>
-<tr><td class="rowhead">CO2</td><td class="er">Combustibles, ciment</td><td class="er">Voitures</td><td class="er">Gaz, GPL</td><td></td><td class="gap"></td><td class="er">L'atmosphère</td></tr>
-<tr><td class="rowhead">CH4</td><td class="er">Élevage, décharges, fuites de gaz</td><td></td><td></td><td></td><td class="gap"></td><td class="er">L'atmosphère</td></tr>
-<tr><td class="rowhead">N2O</td><td class="er">Sols, effluents</td><td></td><td></td><td></td><td class="gap"></td><td class="er">L'atmosphère</td></tr>
-<tr><td class="rowhead">Gaz fluorés</td><td class="er">Réfrigération, appareillage électrique</td><td class="er">Climatisation des voitures</td><td class="er">Réfrigérateurs</td><td class="er">Aérosols</td><td class="gap"></td><td class="er">L'atmosphère</td></tr>
+<tr><th></th><th class="block" colspan="4">Ressources : qui émet</th></tr>
+<tr><th></th><th>24 branches</th><th>Ménages : transport</th><th>Ménages : chauffage et froid</th><th>Ménages : autres</th></tr>
+<tr><td class="rowhead">CO2</td><td class="er">Combustibles, ciment</td><td class="er">Voitures</td><td class="er">Gaz, GPL</td><td></td></tr>
+<tr><td class="rowhead">CH4</td><td class="er">Élevage, décharges, fuites de gaz</td><td></td><td></td><td></td></tr>
+<tr><td class="rowhead">N2O</td><td class="er">Sols, effluents</td><td></td><td></td><td></td></tr>
+<tr><td class="rowhead">Gaz fluorés</td><td class="er">Réfrigération, appareillage électrique</td><td class="er">Climatisation des voitures</td><td class="er">Réfrigérateurs</td><td class="er">Aérosols</td></tr>
+</table>
+
+<table class="psut">
+<tr><th></th><th class="block">Emplois : qui reçoit</th></tr>
+<tr><th></th><th>Environnement</th></tr>
+<tr><td class="rowhead">CO2</td><td class="er">L'atmosphère</td></tr>
+<tr><td class="rowhead">CH4</td><td class="er">L'atmosphère</td></tr>
+<tr><td class="rowhead">N2O</td><td class="er">L'atmosphère</td></tr>
+<tr><td class="rowhead">Gaz fluorés</td><td class="er">L'atmosphère</td></tr>
 </table>
 
 - Les émissions sont des **résidus**, la ligne orange du tableau de l'énergie, ici détaillée par gaz [@seea2014].
@@ -70,6 +79,7 @@ L'inventaire compte déjà chaque tonne. Qu'apportent les comptes ?
 ## Même total, autre question {.concept}
 
 ```{mermaid}
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
   A["Inventaire 1.A.3.b<br/>Transport routier"] --> H["Comptes : ménages"]
   A --> T["Comptes : 49 Transport"]

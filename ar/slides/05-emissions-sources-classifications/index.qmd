@@ -59,12 +59,21 @@ def covering(code):
 ## حساب الانبعاثات في شكل جدول {.concept}
 
 <table class="psut">
-<tr><th></th><th class="block" colspan="4">الموارد: من يطلق</th><th class="gap"></th><th class="block">الاستخدامات: من يتلقى</th></tr>
-<tr><th></th><th>24 فرعًا</th><th>الأسر: النقل</th><th>الأسر: التدفئة والتبريد</th><th>الأسر: أخرى</th><th class="gap"></th><th>البيئة</th></tr>
-<tr><td class="rowhead">CO2</td><td class="er">الوقود، الإسمنت</td><td class="er">السيارات</td><td class="er">الغاز، غاز البترول المسال</td><td></td><td class="gap"></td><td class="er">الغلاف الجوي</td></tr>
-<tr><td class="rowhead">CH4</td><td class="er">الماشية، المصبات، تسربات الغاز</td><td></td><td></td><td></td><td class="gap"></td><td class="er">الغلاف الجوي</td></tr>
-<tr><td class="rowhead">N2O</td><td class="er">التربة، السماد</td><td></td><td></td><td></td><td class="gap"></td><td class="er">الغلاف الجوي</td></tr>
-<tr><td class="rowhead">الغازات المفلورة</td><td class="er">التبريد، المعدات الكهربائية</td><td class="er">تكييف السيارات</td><td class="er">الثلاجات</td><td class="er">الهباء الجوي</td><td class="gap"></td><td class="er">الغلاف الجوي</td></tr>
+<tr><th></th><th class="block" colspan="4">الموارد: من يطلق</th></tr>
+<tr><th></th><th>24 فرعًا</th><th>الأسر: النقل</th><th>الأسر: التدفئة والتبريد</th><th>الأسر: أخرى</th></tr>
+<tr><td class="rowhead">CO2</td><td class="er">الوقود، الإسمنت</td><td class="er">السيارات</td><td class="er">الغاز، غاز البترول المسال</td><td></td></tr>
+<tr><td class="rowhead">CH4</td><td class="er">الماشية، المصبات، تسربات الغاز</td><td></td><td></td><td></td></tr>
+<tr><td class="rowhead">N2O</td><td class="er">التربة، السماد</td><td></td><td></td><td></td></tr>
+<tr><td class="rowhead">الغازات المفلورة</td><td class="er">التبريد، المعدات الكهربائية</td><td class="er">تكييف السيارات</td><td class="er">الثلاجات</td><td class="er">الهباء الجوي</td></tr>
+</table>
+
+<table class="psut">
+<tr><th></th><th class="block">الاستخدامات: من يتلقى</th></tr>
+<tr><th></th><th>البيئة</th></tr>
+<tr><td class="rowhead">CO2</td><td class="er">الغلاف الجوي</td></tr>
+<tr><td class="rowhead">CH4</td><td class="er">الغلاف الجوي</td></tr>
+<tr><td class="rowhead">N2O</td><td class="er">الغلاف الجوي</td></tr>
+<tr><td class="rowhead">الغازات المفلورة</td><td class="er">الغلاف الجوي</td></tr>
 </table>
 
 - الانبعاثات **بقايا**، أي السطر البرتقالي في جدول الطاقة، مفصلة هنا حسب الغاز [@seea2014].
@@ -73,6 +82,7 @@ def covering(code):
 ## المجموع نفسه، وسؤال مختلف {.concept}
 
 ```{mermaid}
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
   A["الجرد 1.A.3.b<br/>النقل البري"] --> H["الحسابات: الأسر"]
   A --> T["الحسابات: 49 النقل"]

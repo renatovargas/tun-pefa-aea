@@ -113,6 +113,7 @@ excel([["التدفق", "المنتج", "الطاقة (تيراجول)", "الح
 ## كيف تعمل الأداتان {.concept}
 
 ```{mermaid}
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
   EB["ميزان الطاقة<br/>(صيغة الوكالة، تيراجول)"] --> CM{{"مصفوفة التوافق<br/>تدفق × منتج → نشاط"}}
   CM --> PSUT["جداول الموارد<br/>والاستخدامات (بيتاجول)"]
@@ -231,6 +232,7 @@ checks.add("factors_sum_to_one",
 ## من القرارات إلى المنتجات {.concept}
 
 ```{mermaid}
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
   S["data/sources/<br/>الملفات كما وردت"] --> P(["السكربتات المرقمة<br/>01 إلى 30"])
   L["data/lookups/<br/>القرارات وأسبابها"] --> P

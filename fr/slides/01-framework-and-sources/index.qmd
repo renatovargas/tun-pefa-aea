@@ -110,6 +110,7 @@ D'où vient l'énergie, où va-t-elle, et qui est responsable de chaque flux ?
 ## Les flux en image
 
 ```{mermaid}
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
   ENV1["Environnement"] -- "ressources naturelles" --> IND["Branches résidentes"]
   ROW1["Reste du monde"] -- "importations" --> IND
@@ -130,11 +131,19 @@ flowchart LR
 ## Le tableau physique des ressources et des emplois {.concept}
 
 <table class="psut">
-<tr><th></th><th class="block" colspan="5">Ressources : qui fournit</th><th class="gap"></th><th class="block" colspan="5">Emplois : qui reçoit</th></tr>
-<tr><th></th><th>Branches</th><th>Ménages</th><th>Accumulation</th><th>Reste du monde</th><th>Environnement</th><th class="gap"></th><th>Branches</th><th>Ménages</th><th>Accumulation</th><th>Reste du monde</th><th>Environnement</th></tr>
-<tr><td class="rowhead">Ressources naturelles</td><td></td><td></td><td></td><td></td><td class="ni">Pétrole, gaz, soleil, vent, bois</td><td class="gap"></td><td class="ni">Extraction</td><td></td><td></td><td></td><td></td></tr>
-<tr><td class="rowhead">Produits énergétiques</td><td class="ep">Production</td><td></td><td></td><td class="ep">Importations</td><td></td><td class="gap"></td><td class="ep">Consommation intermédiaire</td><td class="ep">Consommation finale</td><td class="ep">Variation de stocks</td><td class="ep">Exportations</td><td></td></tr>
-<tr><td class="rowhead">Résidus d'énergie</td><td class="er">Pertes et usages finals</td><td class="er">Usages finals</td><td></td><td></td><td></td><td class="gap"></td><td></td><td></td><td class="er">Conservés dans des produits</td><td></td><td class="er">Chaleur, pertes, torchage</td></tr>
+<tr><th></th><th class="block" colspan="5">Ressources : qui fournit</th></tr>
+<tr><th></th><th>Branches</th><th>Ménages</th><th>Accumulation</th><th>Reste du monde</th><th>Environnement</th></tr>
+<tr><td class="rowhead">Ressources naturelles</td><td></td><td></td><td></td><td></td><td class="ni">Pétrole, gaz, soleil, vent, bois</td></tr>
+<tr><td class="rowhead">Produits énergétiques</td><td class="ep">Production</td><td></td><td></td><td class="ep">Importations</td><td></td></tr>
+<tr><td class="rowhead">Résidus d'énergie</td><td class="er">Pertes et usages finals</td><td class="er">Usages finals</td><td></td><td></td><td></td></tr>
+</table>
+
+<table class="psut">
+<tr><th></th><th class="block" colspan="5">Emplois : qui reçoit</th></tr>
+<tr><th></th><th>Branches</th><th>Ménages</th><th>Accumulation</th><th>Reste du monde</th><th>Environnement</th></tr>
+<tr><td class="rowhead">Ressources naturelles</td><td class="ni">Extraction</td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="rowhead">Produits énergétiques</td><td class="ep">Consommation intermédiaire</td><td class="ep">Consommation finale</td><td class="ep">Variation de stocks</td><td class="ep">Exportations</td><td></td></tr>
+<tr><td class="rowhead">Résidus d'énergie</td><td></td><td></td><td class="er">Conservés dans des produits</td><td></td><td class="er">Chaleur, pertes, torchage</td></tr>
 </table>
 
 Pour chaque ligne, **les ressources égalent les emplois**. Les colonnes sont les unités des comptes nationaux [@seeaenergy2019; @eurostat2014pefa].
@@ -149,6 +158,7 @@ Pour chaque ligne, **les ressources égalent les emplois**. Les colonnes sont le
 ## Une seule série de colonnes, deux unités {.concept}
 
 ```{mermaid}
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
   SUT["TRE en valeur<br/>valeur ajoutée de la branche 23<br/>(millions de TND)"] --> IND{{"Même branche<br/>même résidence"}}
   PEFA["Comptes de l'énergie<br/>énergie utilisée par la branche 23<br/>(TJ)"] --> IND

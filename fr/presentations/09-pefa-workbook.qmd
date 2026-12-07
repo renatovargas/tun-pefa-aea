@@ -1,0 +1,27 @@
+---
+title: "Les comptes de l'énergie, pas à pas"
+toc: false
+---
+
+::::{.slide-embed}
+<iframe class="slide-deck" src="../slides/09-pefa-workbook/index.html" title="Les comptes de l'énergie, pas à pas" loading="lazy"></iframe>
+::::
+
+::::{.slide-links}
+[⛶ Plein écran](../slides/09-pefa-workbook/index.html){target="_blank"}
+[⬇ Télécharger le classeur (Excel, français)](https://github.com/renatovargas/tun-pefa-aea/raw/main/data/outputs/workbooks/fr/pefa-2022-step-by-step-fr.xlsx){.btn .btn-sm .btn-primary download="pefa-2022-step-by-step-fr.xlsx"}
+::::
+
+Cliquez dans les diapositives et utilisez les flèches pour avancer. Appuyez sur `F` pour le plein écran, sur `S` pour la vue de l'orateur et sur `Échap` pour une vue d'ensemble. Le même classeur existe en anglais et en arabe sur la page Téléchargements.
+
+## Dans cette présentation
+
+- Ce que sont les comptes de l'énergie : les mots de l'économie et de l'énergie, les trois sortes de flux et le tableau physique des ressources et des emplois
+- Pourquoi le bilan énergétique passe par plusieurs étapes pour devenir des comptes
+- Comment télécharger, ouvrir et lire le classeur, et comment suivre une formule
+- Le classeur onglet par onglet : unités, correspondances, parts, tableaux des ressources et des emplois, résidus et contrôles
+- Ce que montrent les comptes de 2022
+
+## Page associée
+
+- [Téléchargements](../downloads.qmd) : les classeurs dans les trois langues

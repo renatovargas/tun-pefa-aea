@@ -1,0 +1,558 @@
+---
+title: "Energy accounts, step by step"
+subtitle: "What the physical energy flow accounts are, and how the workbook of 2022 builds them from the energy balance"
+author:
+  - name: Renato Vargas
+  - name: Achille Pegoue
+lang: en-US
+bibliography: ../../../assets/references.bib
+csl: ../../../assets/apa-en.csl
+execute:
+  echo: false
+  warning: false
+format:
+  revealjs:
+    theme: [simple, ../../../assets/slides.scss]
+    footer: "Energy and emissions accounts for Tunisia"
+    slide-number: true
+    width: 1100
+    height: 700
+    title-slide-attributes:
+      class: theme-title
+      data-state: sans-pied
+---
+
+{{< include ../_setup.qmd >}}
+
+```{python}
+import step_workbook_texts as TX
+from IPython.display import HTML
+W = "pefa"
+T = tab_names(W)
+Y = WORKBOOK_YEAR
+p = pefa.filter(pl.col("year") == Y)
+supply_total = p.filter(pl.col("quadrant") == "Supply")["tj"].sum()
+use_total = p.filter(pl.col("quadrant") == "Use")["tj"].sum()
+n_columns = int(val(W, 13, "C18"))
+ok = read("checks").filter(pl.col("script") == "31_build_step_workbooks", pl.col("check").str.starts_with(W))
+n_ok, n_checks = int(ok["passed"].sum()), ok.height
+factor = val(W, 2, "Z4")
+fills = {"source": "#DDEBF7", "formula": "#FFFFFF", "decision": "#FFF2CC", "share": "#E4DFEC", "special": "#FCE4D6",
+         "total": "#E7E6E6", "result": "#E2EFDA", "check": "#C6EFCE"}
+```
+
+## What this presentation covers {.theme-content}
+
+1. What the energy accounts are, the words they use and the questions they answer.
+2. Why the energy balance must go through several steps to become accounts.
+3. How to download, open and read the workbook of `{python} Y`.
+4. The workbook tab by tab, from the balance as received to the checks.
+
+# What the energy accounts are {.theme-section}
+
+The questions they answer, and the words they use
+
+## Why energy accounts? {.concept}
+
+- The energy balance answers questions about **energy**: how much gasoil the country imports, how much electricity the power plants produce, how much fuel road transport burns.
+- Economic and climate policy asks questions about **economic activities**: how much energy each industry needs to produce one dinar of value added, which industries depend on imported fuel, how much energy households use.
+- The energy accounts answer these questions. They record energy for the **industries and households** of the national accounts [@seeaenergy2019; @eurostat2014pefa].
+- They follow the System of Environmental-Economic Accounting (SEEA), an international statistical standard adopted by the United Nations [@seea2014].
+
+## Words of the economy {.concept}
+
+| Word | Meaning |
+|:--|:------|
+| **Industry** | A group of producers with the same main activity, coded with the International Standard Industrial Classification (ISIC). Agriculture, petroleum refining, electricity and transport are industries. |
+| **Household** | People as consumers: fuel for their cars, gas for cooking, electricity at home. |
+| **Rest of the world** | Units outside Tunisia. They supply imports and receive exports. |
+| **Resident** | A unit whose centre of economic interest is in Tunisia, wherever it operates. |
+| **Supply and use table** | Two tables that show, product by product, who provides it and who takes it. The national accounts publish one in dinars. |
+
+: {tbl-colwidths="[25,75]"}
+
+## Words of energy {.concept}
+
+| Word | Meaning |
+|:--|:------|
+| **Energy balance** | The national table of energy products, from production to final consumption, by technical sector. |
+| **Energy product** | A product used for its energy: crude oil, gasoil, natural gas, electricity, wood. |
+| **Natural input** | Energy taken from the environment: oil and gas extracted from the ground, sun, wind, biomass. |
+| **Energy residual** | Energy that goes back to the environment: heat from burning fuels, electricity lost in the grid. |
+| **ktoe and TJ** | Thousand tonnes of oil equivalent, the unit of the balance; terajoule, the unit of the accounts. |
+
+: {tbl-colwidths="[25,75]"}
+
+## Three kinds of energy flows {.concept}
+
+- **Energy from natural inputs** flows from the environment into the economy: crude oil and gas when extracted, sun, wind, biomass.
+- **Energy products** circulate within the economy. They are produced, traded, transformed and used: natural gas, gasoil, electricity.
+- **Energy residuals** flow back to the environment: heat from burning fuels, electricity lost in the grid, gas flared at the well.
+
+## The flows in a picture {.concept}
+
+```{mermaid}
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
+flowchart LR
+  ENV1["Environment"] -- "natural inputs" --> IND["Industries"]
+  ROW1["Rest of the world"] -- "imports" --> IND
+  IND -- "energy products" --> HH["Households"]
+  IND -- "exports" --> ROW2["Rest of the world"]
+  IND -- "residuals" --> ENV2["Environment"]
+  HH -- "residuals" --> ENV2
+  classDef env fill:#B5E6A2,stroke:#2E7D32,color:#191919
+  classDef eco fill:#A6C9EC,stroke:#204B92,color:#191919
+  classDef hh fill:#E4DFEC,stroke:#6A4CE2,color:#191919
+  classDef row fill:#E7E6E6,stroke:#666666,color:#191919
+  class ENV1,ENV2 env
+  class IND eco
+  class HH hh
+  class ROW1,ROW2 row
+```
+
+Energy enters from the environment (green) and from abroad (grey). Industries (blue) transform it and pass it on to other industries and to households (purple). In the end, all of it returns to the environment as residuals.
+
+## The physical supply and use table {.concept}
+
+<table class="psut">
+<tr><th></th><th class="block" colspan="5">Supply: who provides</th></tr>
+<tr><th></th><th>Industries</th><th>Households</th><th>Accumulation</th><th>Rest of the world</th><th>Environment</th></tr>
+<tr><td class="rowhead">Natural inputs</td><td></td><td></td><td></td><td></td><td class="ni">Oil, gas, sun, wind, wood</td></tr>
+<tr><td class="rowhead">Energy products</td><td class="ep">Output</td><td></td><td></td><td class="ep">Imports</td><td></td></tr>
+<tr><td class="rowhead">Energy residuals</td><td class="er">Losses and end use</td><td class="er">End use</td><td></td><td></td><td></td></tr>
+</table>
+
+<table class="psut">
+<tr><th></th><th class="block" colspan="5">Use: who receives</th></tr>
+<tr><th></th><th>Industries</th><th>Households</th><th>Accumulation</th><th>Rest of the world</th><th>Environment</th></tr>
+<tr><td class="rowhead">Natural inputs</td><td class="ni">Extraction</td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="rowhead">Energy products</td><td class="ep">Intermediate consumption</td><td class="ep">Final consumption</td><td class="ep">Stock changes</td><td class="ep">Exports</td><td></td></tr>
+<tr><td class="rowhead">Energy residuals</td><td></td><td></td><td class="er">Kept in products</td><td></td><td class="er">Heat, losses, flaring</td></tr>
+</table>
+
+For every row, **supply equals use** [@seeaenergy2019; @eurostat2014pefa].
+
+## Reading the table {.concept}
+
+- **Green**: the environment supplies natural inputs, and the industry that extracts them receives them.
+- **Blue**: energy products are produced or imported, then consumed, stored or exported, as in the supply and use tables in dinars.
+- **Orange**: every use of energy returns to the environment as a residual, or stays in products such as bitumen.
+- A grey cell is a flow that the framework rules out. Each coloured cell is a number that the workbook finds in the sources.
+
+## Energy is conserved {.concept}
+
+- Energy is neither created nor destroyed; it changes form [@seeaenergy2019].
+- A power plant burns gas. Part of the energy becomes **electricity**, a product; the rest is lost as **heat**, a residual.
+- A household uses that electricity, and its energy also ends as **residual heat**.
+- Every use of energy therefore has a matching residual. This is why the totals of the tables are larger than the energy actually consumed.
+
+## Territory and residence {.concept}
+
+<table class="residence">
+<tr><th></th><th>On the Tunisian territory</th><th>Abroad</th></tr>
+<tr><th>Resident unit</th><td class="both"><b>Balance and accounts</b>A Tunisian truck refuelling in Sfax</td><td class="accounts"><b>Accounts only</b>A Tunisian airline refuelling in Paris</td></tr>
+<tr><th>Non-resident unit</th><td class="territory"><b>Balance only</b>A foreign ship refuelling in Radès</td><td class="none"><b>Neither</b>A foreign airline refuelling in Lyon</td></tr>
+</table>
+
+- The energy balance follows the **territory**; the accounts follow **residence**, as the national accounts do [@eurostat2014pefa].
+- In the workbook, fuel sold for international transport (bunkers) goes to the transport industry (49). This assumes that resident carriers buy it.
+
+## The accounts of `{python} Y` in one picture
+
+```{python}
+charts.energy_sankey(Y, height=460)
+```
+
+Read from left to right: natural inputs and imports enter, transformation turns them into products, users take them, and residuals leave. The workbook builds every flow of this picture.
+
+# From the balance to the accounts {.theme-section}
+
+Why each step is needed
+
+## Same energy, two tables {.concept}
+
+| | Energy balance | Energy accounts |
+|:--|:----|:----|
+| **Unit** | Thousand tonnes of oil equivalent | Terajoules |
+| **Products** | Detailed products in columns | Groups of products in rows |
+| **Users** | Technical sectors: road transport, industry, residential | Industries of the national accounts and households |
+| **Layout** | One table; the side of a flow is implied | Two tables: supply and use |
+| **Residuals** | Not shown | Shown, so that energy is conserved |
+
+: {tbl-colwidths="[18,41,41]"}
+
+Each difference in this table is one step of the workbook.
+
+## Six questions, six steps {.concept}
+
+| Question | Step | Tabs |
+|:------|:------|:--|
+| Is the source complete and does it add up? | Copy the balance and check its columns | 1 and 3 |
+| In which unit? | Convert thousand tonnes of oil equivalent to terajoules | 2 |
+| Which product of the accounts? | Match each column of the balance with a product | 4 and 5 |
+| Which industry? | Match each line of the balance with an industry | 6 |
+| What if a line covers several industries? | Split it with shares from the supply and use tables | 7, 8 and 9 |
+| Who supplies, who uses, where does energy go? | Fill the supply table, the use table and the residuals | 10, 11 and 12 |
+| Does everything add up? | Compare supply with use for every product | 13 |
+
+: {tbl-colwidths="[38,47,15]"}
+
+# The workbook {.theme-section}
+
+How to get it, open it and read it
+
+## Get the workbook
+
+```{python}
+names = {"en": "English", "fr": "Français", "ar": "العربية"}
+rows = "<tr><th>Energy accounts, " + str(Y) + "</th>" + "".join(
+    f'<td><a class="btn-dl" href="{workbook_url(W, l)}" download="{workbook_file(W, l)}" target="_blank">{n}</a></td>'
+    for l, n in names.items()) + "</tr>"
+HTML(f'<table class="downloads">{rows}</table>')
+```
+
+- The same buttons are on the page of this presentation and on the Downloads page.
+- The three languages hold the same numbers; only labels change. Arabic tabs read from right to left, while the tabs copied from the sources keep the layout of the files received.
+
+## The workbook at a glance {.concept}
+
+::: {.roadmap .chain}
+[`{python} T[1]`]{} [`{python} T[2]`]{} [`{python} T[3]`]{} [`{python} T[4]`]{} [`{python} T[5]`]{} [`{python} T[6]`]{} [`{python} T[7]`]{}
+:::
+
+::: {.roadmap .chain}
+[`{python} T[8]`]{} [`{python} T[9]`]{} [`{python} T[10]`]{} [`{python} T[11]`]{} [`{python} T[12]`]{} [`{python} T[13]`]{.end}
+:::
+
+- The first tab, **Guide**, lists every tab and the meaning of each colour.
+- Blue tabs are files received from the country; each later tab is one step and reads only earlier tabs. The red tabs check.
+
+## Three kinds of numbers {.concept}
+
+```{python}
+rows = "".join(f'<tr><td class="sw" style="background:{fills[k]}"></td><td>{TX.pick(t, "en")}</td></tr>' for k, t in TX.LEGEND)
+HTML(f'<table class="legend">{rows}</table>')
+```
+
+::: {.why}
+A number is a **copy** of a source, a **decision** of the compiler (yellow), or a **formula** that points to an earlier tab.
+:::
+
+## Nothing is pasted {.decision}
+
+- Every number after the source tabs is an **Excel formula**. No result is typed or pasted.
+- Changing a yellow cell changes every later tab, just as a decision travels through the accounts.
+- Each time the workbook is built, it is compared with the published accounts: `{python} n_ok` of `{python} n_checks` comparisons agree.
+
+## Opening the workbook {.concept}
+
+1. Excel opens a downloaded file in **Protected View**. Click **Enable Editing** at the top to work with it.
+2. The values are stored in the file, so you can read it before Excel calculates anything.
+3. LibreOffice Calc opens the file as well.
+4. In French Excel, the functions appear in French: `SUMIF` is `SOMME.SI`, `IF` is `SI`, and arguments are separated by semicolons.
+
+## How to follow a formula {.concept}
+
+1. Click a cell and read the **formula bar** above the grid. It shows where the number comes from.
+2. Press **Ctrl + [** to jump to the cell that the formula reads, even in another tab. Press **F5** and then **Enter** to come back.
+3. Use **Formulas › Trace Precedents** to draw arrows from the cells that a formula reads.
+4. Use **Formulas › Show Formulas** (Ctrl + \`) to see every formula of a tab instead of its values.
+
+# Start from the balance {.theme-section}
+
+Tabs `{python} T[1]`, `{python} T[2]` and `{python} T[3]`
+
+## Tab 1: the balance as received {.example}
+
+:::: {.columns}
+::: {.column width="45%"}
+```{python}
+sheet(W, 1, "J45:L48", hit="L47")
+```
+:::
+::: {.column width="55%"}
+1. Open tab 1. It is the national energy balance of `{python} Y`, copied cell by cell with nothing changed.
+2. Find row 47. It is road transport, written "Routes" in column A.
+3. Click cell L47, in the gasoil column. It holds `{python} num(val(W, 1, "L47"))` thousand tonnes of oil equivalent.
+4. Look at the formula bar. It shows a plain number and no formula, because this cell is a source.
+:::
+::::
+
+## Why terajoules? {.concept}
+
+- The SEEA measures energy in **joules**, so that energy from all sources adds up and compares across countries [@seea2014].
+- One tonne of oil equivalent is `{python} num(factor, 3)` gigajoules. One thousand tonnes are therefore `{python} num(factor, 3)` terajoules (TJ).
+- The factor is a **decision**. It sits in one yellow cell, and every other cell reads it from there.
+
+## Tab 2: the same grid in terajoules {.example}
+
+:::: {.columns}
+::: {.column width="45%"}
+```{python}
+sheet(W, 2, "J45:L48", hit="L47")
+```
+:::
+::: {.column width="55%"}
+1. Go to tab 2 and click the same cell, L47.
+2. Read the formula bar. The formula takes cell L47 of tab 1 and multiplies it by cell Z4.
+3. Scroll right to column Z. Cell Z4 is yellow and holds the factor, `{python} num(factor, 3)`.
+4. Compare with tab 1. The layout is identical; only the unit has changed. The dollar signs in $Z$4 keep the formula pointing at Z4 when it is copied to other cells.
+:::
+::::
+
+## Try it: change a decision {.example}
+
+1. In tab 2, type 1 in the yellow cell Z4 and press Enter.
+2. Look at tabs 10 and 11. Every table is now in thousand tonnes of oil equivalent instead of terajoules.
+3. Open tab 13. The checks still say **OK**, because the conversion does not change whether the accounts balance.
+4. Press **Ctrl + Z** to put back `{python} num(factor, 3)`.
+
+::: {.why}
+A decision sits in one cell, and every later step reads it from there. This keeps each decision visible and easy to change.
+:::
+
+## Does the balance add up? {.concept}
+
+- In each column of the balance, supply (production, imports) equals uses (exports, transformation, consumption), up to rounding.
+- The balance shows all flows as positive numbers. Its reader knows which lines are supply and which are uses.
+- The workbook makes this knowledge explicit: it repeats every cell with a **sign**, +1 for supply and −1 for uses. Each column then adds up to zero.
+- Totals of the balance are left out (grey), since they would count each flow twice.
+
+## Tab 3: signs and the column sum {.example}
+
+:::: {.columns}
+::: {.column width="45%"}
+```{python}
+sheet(W, 3, "K56:M58", hit="L58")
+```
+:::
+::: {.column width="55%"}
+1. Go to tab 3 and scroll right to column Y. It holds the sign of each line, in yellow. Exports, in row 11, have `{python} num(val(W, 3, "Y11"))`.
+2. Click any number in the grid. Its formula multiplies the cell of tab 2 by the sign in column Y.
+3. Look at row 56: it adds up each column. Row 57 converts the sum back to thousand tonnes of oil equivalent.
+4. Row 58 says **OK** when the sum is within `{python} num(2.5, 1)` ktoe of zero. All `{python} n_columns` columns say OK.
+:::
+::::
+
+# Two correspondences {.theme-section}
+
+Tabs `{python} T[4]`, `{python} T[5]` and `{python} T[6]`
+
+## Why group the products? {.concept}
+
+- The balance has a column for each detailed product: crude oil, LPG, gasoline, gasoil, fuel oil, natural gas, solar, wind...
+- The accounts use a few **groups of products** from the Standard International Energy Product Classification (SIEC): oil, natural gas, electricity, heat and biofuels [@ires2018].
+- A **correspondence** says which group each column belongs to. It is a decision, written once and used everywhere.
+
+## Tab 4: each column goes to one product {.decision}
+
+:::: {.columns}
+::: {.column width="45%"}
+```{python}
+sheet(W, 4, "B6:D10", hit="C9", width=12)
+```
+:::
+::: {.column width="55%"}
+1. Open tab 4. Rows 6 and 7 repeat the headings of the balance; row 9 gives, in yellow, the product of the accounts for each column.
+2. Click C9. Crude oil goes to **oil**. Gasoil and fuel oil also go to oil; solar and wind give **electricity**.
+3. Notice the grey cells in the total columns. They are left out, so that nothing is counted twice.
+4. Row 10 says which natural input each production draws from, for example crude oil from the subsoil.
+:::
+::::
+
+## Tab 5: the columns grouped with SUMIF {.example}
+
+:::: {.columns}
+::: {.column width="45%"}
+```{python}
+sheet(W, 5, "C46:E48", hit="C47")
+```
+:::
+::: {.column width="55%"}
+1. Open tab 5. Its rows are the rows of the balance; its columns are the five products of the accounts.
+2. Click C47. SUMIF adds the cells of row 47 in tab 2 whose product in tab 4 is the heading of column C, oil: `{python} num(val(W, 5, "C47"))` TJ.
+3. Scroll right. Column H adds the five products and column I repeats the total of the balance.
+4. Column J shows the difference: `{python} num(val(W, 5, "J47"), 1)` TJ, one ktoe, which comes from the rounding of the published balance.
+:::
+::::
+
+## Tab 6: each line goes to an industry {.decision}
+
+- The balance groups users by **technology or purpose**; the accounts group them by **main activity** [@seea2014].
+- Open tab 6. Each line of the balance has, in yellow, the industry that receives it and, in column E, the reason.
+- Most lines go to one industry: chemicals to industry 20, households to HH, exports to the rest of the world.
+- Two lines are **split with a key**, in purple: road transport and services. The balance knows the fuel but not who uses it.
+- Own use and losses (orange) go to the industry that produces each product.
+
+# Shares for the lines that cover several industries {.theme-section}
+
+Tabs `{python} T[7]`, `{python} T[8]` and `{python} T[9]`
+
+## Why a key? {.concept}
+
+- All the gasoil of road transport sits in one line of the balance, whoever drives the truck or the car.
+- The supply and use tables in dinars show who **buys** refined petroleum products (product 19): every industry and the households.
+- The workbook uses each buyer's share of these purchases as its share of road fuel. For services, it uses purchases of electricity and gas (product 35).
+- This is an assumption. It is stated in the guide of the workbook, and it can be replaced when better data exist.
+
+## Tab 8: the share of households {.example}
+
+:::: {.columns}
+::: {.column width="45%"}
+```{python}
+sheet(W, 8, "C29:E31", hit="E30", width=12)
+```
+:::
+::: {.column width="55%"}
+1. Open tab 7. It is the supply and use table of `{python} Y` in dinars, as received. Row 9 is product 19, refined petroleum products.
+2. Go to tab 8 and click D30. It reads household purchases from tab 7: `{python} num(val(W, 8, "D30"))` million dinars.
+3. Click E30. The share divides this purchase by the total in row 31: `{python} pct(val(W, 8, "E30"), 1)`.
+4. Look at the total of column E. The shares of each block add up to 100%.
+:::
+::::
+
+## Tab 9: road transport split {.example}
+
+:::: {.columns}
+::: {.column width="45%"}
+```{python}
+sheet(W, 9, "B29:D31", hit="D30", width=14)
+```
+:::
+::: {.column width="55%"}
+1. Open tab 9. Row 7 repeats the line to split from tab 5: `{python} num(val(W, 9, "D7"))` TJ of oil used in road transport.
+2. Column C repeats the shares of tab 8, one per row.
+3. Click D30. The formula multiplies row 7 by the share of households: `{python} num(val(W, 9, "D30"))` TJ.
+4. Check the total row of the block. It gives back the line to split, so no energy is lost or added.
+:::
+::::
+
+# The supply and use tables {.theme-section}
+
+Tabs `{python} T[10]`, `{python} T[11]` and `{python} T[12]`
+
+## Supply and use {.concept}
+
+- The **supply table** says who provides each product: industries, imports from the rest of the world, and the environment for natural inputs.
+- The **use table** says who takes it: transformation, final use by industries and households, exports, stocks.
+- For each product, total supply equals total use [@eurostat2014pefa].
+- Each cell of these tabs adds the cells of earlier tabs that belong to it. Select a cell and press **Ctrl + [** to visit them.
+
+## Tab 10: imports of oil {.example}
+
+:::: {.columns}
+::: {.column width="45%"}
+```{python}
+sheet(W, 10, "AA9:AB11", hit="AB10", width=10)
+```
+:::
+::: {.column width="55%"}
+1. Open tab 10. Its columns are the industries, households, the rest of the world (ROW), accumulation (ACC) and the environment (ENV).
+2. Click AB10, where the oil row meets the ROW column. The formula reads imports of oil from row 9 of tab 5.
+3. Look at the first two rows. The environment supplies the natural inputs, and the next tab shows the industries that use them.
+:::
+::::
+
+## Tab 11: oil used by agriculture {.example}
+
+:::: {.columns}
+::: {.column width="45%"}
+```{python}
+sheet(W, 11, "B14:D16", hit="C15", width=12)
+```
+:::
+::: {.column width="55%"}
+1. Open tab 11 and click C15, where oil for end use meets agriculture (01).
+2. Read the formula. It adds two cells: agriculture's own line of the balance (row 53 of tab 5) and its share of road transport (tab 9).
+3. Press **Ctrl + [** and visit both cells.
+4. Compare with tab 10. In the use table, a draw on stocks enters with the opposite sign, and the statistical difference has its own column.
+:::
+::::
+
+## Energy is never lost {.concept}
+
+- Energy used by an industry comes back to the environment as heat and exhaust. This is an **energy residual** [@seea2014].
+- Energy that enters a power plant or a refinery and does not come out as a product is a residual from **losses**.
+- Tab 12 computes both for each industry, from the use table and the outputs of transformation.
+
+## Tab 12: residuals of electricity {.example}
+
+:::: {.columns}
+::: {.column width="45%"}
+```{python}
+sheet(W, 12, "L8:M13", hit="M13", width=10)
+```
+:::
+::: {.column width="55%"}
+1. Open tab 12. Column M is industry 35, electricity and gas.
+2. Row 11 is the energy it takes into transformation; row 12 is the energy that comes out as products.
+3. Click M13. The residual from losses is row 11 minus row 12, plus the losses of the grid in row 9: `{python} num(val(W, 12, "M13"))` TJ.
+:::
+::::
+
+# Checks {.theme-section}
+
+Tab `{python} T[13]`
+
+## Tab 13: supply equals use {.example}
+
+:::: {.columns}
+::: {.column width="45%"}
+```{python}
+sheet(W, 13, "E15:G18", hit="G17", width=10)
+```
+:::
+::: {.column width="55%"}
+1. Open tab 13. Each row compares the supply and use of one product.
+2. Look at row 17, the total. Supply is `{python} pj(supply_total)` PJ and use is `{python} pj(use_total)` PJ, the same as the published accounts.
+3. Column G says **OK** in green when the gap is within the tolerance in yellow, and **Check** in red otherwise.
+4. Scroll down. The accounts fit in one screen, by group of users.
+:::
+::::
+
+# What the accounts show {.theme-section}
+
+The question of the first slide, answered
+
+## Who uses energy in `{python} Y`
+
+```{python}
+charts.energy_users(Y, n=10, figsize=(10, 3.8))
+```
+
+The balance could only say how much energy each technical sector uses. The accounts say which **industries** use it, so that energy can be compared with their output and value added.
+
+## Workbook and pipeline {.concept}
+
+- The workbook and the pipeline apply the **same rules** and give the same numbers for `{python} Y`.
+- The workbook points to cells. The pipeline reads the sources by their **labels**, so it does not depend on the position of rows and columns, and it repeats the steps for every year.
+- A new year in the workbook needs the same layout of the source files. When a row moves, its formulas must be pointed to the new row.
+
+## The same steps in the pipeline {.script}
+
+:::: {.columns}
+::: {.column width="50%"}
+::: {.script-card}
+::: {.script-name}
+scripts/pefa/13_compile_pefa_tables.py
+:::
+- **Reads** the balance, the keys and the concordance.
+- **Does** tabs 2 to 12, for every year.
+- **Checks** supply equals use, as tab 13.
+:::
+:::
+::: {.column width="50%"}
+::: {.script-card}
+::: {.script-name}
+scripts/report/31_build_step_workbooks.py
+:::
+- **Writes** this workbook and its formulas.
+- **Checks** that every cell of tabs 10 and 11 equals the published accounts of `{python} Y`.
+:::
+:::
+::::
+
+## References
+
+::: {#refs}
+:::

@@ -26,6 +26,9 @@ website:
 
 format:
   html:
+    # Mermaid diagrams are drawn at render time and embedded as SVG, so pages need no diagram script.
+    # Les diagrammes Mermaid sont dessinés au rendu et intégrés en SVG ; les pages n'ont besoin d'aucun script.
+    mermaid-format: svg
     css: assets/styles.css
     toc: true
     include-after-body: assets/lang-switch.html

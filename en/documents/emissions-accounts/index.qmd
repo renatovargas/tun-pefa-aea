@@ -132,6 +132,7 @@ The inventory records emissions that occur on the national territory, whoever ca
 %%| label: fig-scope
 %%| fig-cap: "From the air emissions accounts to the inventory total: the bridging items."
 %%| fig-width: 6.3
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
   AEA["Accounts total<br/>(industries + households,<br/>residence principle)"] --> M1["minus residents abroad<br/>(air and sea transport)"]
   M1 --> P1["plus non-residents<br/>on the territory"]

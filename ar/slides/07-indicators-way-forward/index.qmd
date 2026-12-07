@@ -131,6 +131,7 @@ fig.tight_layout(); plt.close(fig); fig
 ## دورة سنوية
 
 ```{mermaid}
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
   A["ميزان جديد (المرصد)،<br/>جرد (الوكالة)،<br/>جداول الموارد والاستخدامات (المعهد)"] --> B["إضافة الملفات<br/>إلى data/sources/"]
   B --> C["تشغيل خط المعالجة<br/>واختباراته"]
