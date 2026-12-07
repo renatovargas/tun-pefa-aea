@@ -65,6 +65,12 @@ website:
               text: "Indicators and the way forward"
             - href: en/presentations/08-alternative-allocation.qmd
               text: "Emissions: alternative allocation"
+            - href: en/presentations/09-step-by-step-workbooks.qmd
+              text: "Step-by-step workbooks"
+            - href: en/presentations/10-pefa-workbook.qmd
+              text: "Energy workbook, tab by tab"
+            - href: en/presentations/11-aea-workbook.qmd
+              text: "Emissions workbook, tab by tab"
 
 format:
   html:

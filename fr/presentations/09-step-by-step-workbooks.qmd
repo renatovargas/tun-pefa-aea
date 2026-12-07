@@ -1,0 +1,24 @@
+---
+title: "Classeurs pas à pas : téléchargements et mode d'emploi"
+toc: false
+---
+
+::::{.slide-embed}
+<iframe class="slide-deck" src="../slides/09-step-by-step-workbooks/index.html" title="Classeurs pas à pas : téléchargements et mode d'emploi" loading="lazy"></iframe>
+::::
+
+::::{.slide-links}
+[⛶ Plein écran](../slides/09-step-by-step-workbooks/index.html){target="_blank"}
+::::
+
+Cliquez dans les diapositives et utilisez les flèches pour avancer. Appuyez sur `F` pour le plein écran, sur `S` pour la vue de l'orateur et sur `Échap` pour une vue d'ensemble.
+
+## Dans cette présentation
+
+- Pourquoi les comptes d'une année sont reconstruits dans un tableur, une étape par onglet
+- Liens de téléchargement des classeurs de l'énergie et des émissions atmosphériques, en trois langues
+- Lire une formule, remonter jusqu'à la source et modifier une décision
+
+## Page associée
+
+- [Téléchargements](../downloads.qmd)

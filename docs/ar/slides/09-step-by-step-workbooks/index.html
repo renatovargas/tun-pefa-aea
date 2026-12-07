@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ar-TN" dir="rtl"><head>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.18">
+
+  <meta name="author" content="Renato Vargas">
+  <meta name="author" content="Achille Pegoue">
+  <title>TUN: PEFA AEA – مصنفات خطوة بخطوة: التنزيل وطريقة الاستعمال</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-cb3c2849b7ada35417317276fb1d67f3.css">
+  <link href="../../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../../../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+  
+  <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="theme-title center" data-state="sans-pied">
+  <h1 class="title">مصنفات خطوة بخطوة: التنزيل وطريقة الاستعمال</h1>
+  <p class="subtitle">حسابات سنة واحدة مُعاد بناؤها في جدول بيانات، خطوة في كل ورقة</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Renato Vargas
+</div>
+</div>
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Achille Pegoue
+</div>
+</div>
+</div>
+
+</section>
+<section id="ما-يغطيه-هذا-العرض" class="slide level2 theme-content">
+<h2>ما يغطيه هذا العرض</h2>
+<ol type="1">
+<li>لماذا يُعاد بناء حسابات سنة واحدة في جدول بيانات.</li>
+<li>أين تُنزَّل المصنفات، وكيف تُفتح.</li>
+<li>كيف تُقرأ صيغة وكيف يُتتبَّع أثرها حتى المصدر.</li>
+</ol>
+</section>
+<section>
+<section id="سنة-واحدة-خطوة-في-كل-ورقة" class="title-slide slide level1 theme-section center">
+<h1>سنة واحدة، خطوة في كل ورقة</h1>
+<p>حسابات سنة 2022، مُعدّة كما تُعدّ في جدول بيانات</p>
+</section>
+<section id="مصنف-لكل-حساب" class="slide level2 concept">
+<h2>مصنف لكل حساب</h2>
+<ul>
+<li>يضم مصنف <strong>الطاقة</strong> (PEFA) 13 ورقة، ويضم مصنف <strong>الانبعاثات الجوية</strong> (AEA) 12 ورقة.</li>
+<li>الأوراق الأولى هي ملفات البلد نفسها <strong>كما وردت</strong>: ميزان الطاقة، وجداول الموارد والاستخدامات، وجداول الجرد، وبيانات منظمة التعاون والتنمية الاقتصادية عن النقل.</li>
+<li>كل ورقة لاحقة هي <strong>خطوة واحدة</strong> من الطريقة، ولا تقرأ إلا الأوراق السابقة.</li>
+<li>الطريقة هي الطريقة الرئيسية لكل حساب، وهي نفسها المعتمدة في خط المعالجة.</li>
+</ul>
+<div class="roadmap chain">
+<p><span>المصادر</span> <span>الوحدات</span> <span>التقابلات</span> <span>الحصص</span> <span>الجداول</span> <span class="end">التحققات</span></p>
+</div>
+</section>
+<section id="ثلاثة-أنواع-من-الأرقام" class="slide level2 concept">
+<h2>ثلاثة أنواع من الأرقام</h2>
+<div id="fb6c4ad0" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display" data-execution_count="3">
+<table class="legend caption-top">
+<tbody>
+<tr class="odd">
+<td class="sw" style="background: #DDEBF7"></td>
+<td>رقم منقول من ملف مصدر كما ورد</td>
+</tr>
+<tr class="even">
+<td class="sw" style="background: #FFFFFF"></td>
+<td>صيغة Excel تقرأ ورقة سابقة</td>
+</tr>
+<tr class="odd">
+<td class="sw" style="background: #FFF2CC"></td>
+<td>قرار المُعِدّ: قيمة أو مقابلة مختارة مع سببها</td>
+</tr>
+<tr class="even">
+<td class="sw" style="background: #E4DFEC"></td>
+<td>حصة (مفتاح توزيع) محسوبة من جداول الموارد والاستخدامات</td>
+</tr>
+<tr class="odd">
+<td class="sw" style="background: #FCE4D6"></td>
+<td>حالة خاصة: خلية تعالج على حدة، مشروحة في تعليق</td>
+</tr>
+<tr class="even">
+<td class="sw" style="background: #E7E6E6"></td>
+<td>مجموع المصدر، غير مستعمل حتى لا يحسب شيء مرتين</td>
+</tr>
+<tr class="odd">
+<td class="sw" style="background: #E2EFDA"></td>
+<td>نتيجة: جدول من الحسابات</td>
+</tr>
+<tr class="even">
+<td class="sw" style="background: #C6EFCE"></td>
+<td>تحقق: OK بالأخضر، للتحقق بالأحمر</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="why">
+<p>الرقم إما <strong>نسخة</strong> من مصدر، أو <strong>قرار</strong> من المُعِدّ (بالأصفر)، أو <strong>صيغة</strong> تحيل إلى ورقة سابقة.</p>
+</div>
+</section>
+<section id="لا-شيء-ملصوق" class="slide level2 decision">
+<h2>لا شيء ملصوق</h2>
+<ul>
+<li>كل رقم بعد أوراق المصادر <strong>صيغة Excel</strong>؛ لا تُكتب أي نتيجة يدويًا ولا تُلصق.</li>
+<li>تغيير خلية صفراء يغيّر كل الأوراق اللاحقة، كما ينتقل القرار عبر الحسابات.</li>
+<li>تُقارَن المصنفات بالحسابات المنشورة في كل مرة تُبنى فيها: تتطابق 12 مقارنة من أصل 12.</li>
+<li>يعرض المصنف <strong>سنة واحدة</strong> بالطريقة الرئيسية؛ ويكرر خط المعالجة الخطوات نفسها لكل سنة.</li>
+</ul>
+</section></section>
+<section>
+<section id="التنزيل" class="title-slide slide level1 theme-section center">
+<h1>التنزيل</h1>
+<p>مصنفان، بثلاث لغات</p>
+</section>
+<section id="تنزيل-المصنفات" class="slide level2">
+<h2>تنزيل المصنفات</h2>
+<div id="2e83af5c" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display" data-execution_count="4">
+<table class="downloads caption-top">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">الطاقة (PEFA)، 2022</th>
+<td><a href="https://github.com/renatovargas/tun-pefa-aea/raw/main/data/outputs/workbooks/en/pefa-2022-step-by-step-en.xlsx" class="btn-dl" download="pefa-2022-step-by-step-en.xlsx" target="_blank">English</a></td>
+<td><a href="https://github.com/renatovargas/tun-pefa-aea/raw/main/data/outputs/workbooks/fr/pefa-2022-step-by-step-fr.xlsx" class="btn-dl" download="pefa-2022-step-by-step-fr.xlsx" target="_blank">Français</a></td>
+<td><a href="https://github.com/renatovargas/tun-pefa-aea/raw/main/data/outputs/workbooks/ar/pefa-2022-step-by-step-ar.xlsx" class="btn-dl" download="pefa-2022-step-by-step-ar.xlsx" target="_blank">العربية</a></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">الانبعاثات الجوية (AEA)، 2022</th>
+<td><a href="https://github.com/renatovargas/tun-pefa-aea/raw/main/data/outputs/workbooks/en/aea-2022-step-by-step-en.xlsx" class="btn-dl" download="aea-2022-step-by-step-en.xlsx" target="_blank">English</a></td>
+<td><a href="https://github.com/renatovargas/tun-pefa-aea/raw/main/data/outputs/workbooks/fr/aea-2022-step-by-step-fr.xlsx" class="btn-dl" download="aea-2022-step-by-step-fr.xlsx" target="_blank">Français</a></td>
+<td><a href="https://github.com/renatovargas/tun-pefa-aea/raw/main/data/outputs/workbooks/ar/aea-2022-step-by-step-ar.xlsx" class="btn-dl" download="aea-2022-step-by-step-ar.xlsx" target="_blank">العربية</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ul>
+<li>تحيل الروابط إلى الملفات في المستودع العام للمشروع؛ وهي تعطي دائمًا أحدث نسخة.</li>
+<li>تحتوي اللغات الثلاث على الأرقام نفسها؛ ولا تتغير إلا التسميات. تُقرأ الأوراق العربية من اليمين إلى اليسار، بينما تحافظ أوراق المصادر على تخطيط الملفات الواردة.</li>
+</ul>
+</section>
+<section id="فتح-مصنف" class="slide level2 concept">
+<h2>فتح مصنف</h2>
+<ul>
+<li>يفتح Excel الملف المُنزَّل في <strong>طريقة العرض المحمية</strong>: انقر على <strong>تمكين التحرير</strong> للعمل عليه.</li>
+<li>القيم محفوظة في الملف، لذا يمكن قراءته قبل أي حساب.</li>
+<li>يفتح LibreOffice Calc الملفات أيضًا.</li>
+<li>في Excel بالفرنسية تظهر الدوال بالفرنسية: <code>SUMIF</code> تصبح <code>SOMME.SI</code>، و<code>IF</code> تصبح <code>SI</code>، وتُفصل الوسائط بفواصل منقوطة.</li>
+</ul>
+</section></section>
+<section>
+<section id="قراءة-صيغة" class="title-slide slide level1 theme-section center">
+<h1>قراءة صيغة</h1>
+<p>انقر على خلية، اقرأ الشريط، اتبع السهم</p>
+</section>
+<section id="خلية-واحدة-خطوة-واحدة" class="slide level2 example">
+<h2>خلية واحدة، خطوة واحدة</h2>
+<div id="f5c44de0" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display" data-execution_count="5">
+<div class="excel"><div class="tabname">2 TJ</div><div class="fx"><b>L47</b>fx&nbsp;&nbsp;='1 الميزان'!L47*$Z$4</div>
+<table class="caption-top">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">J</th>
+<th data-quarto-table-cell-role="th">K</th>
+<th data-quarto-table-cell-role="th">L</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">45</th>
+<td>125.6</td>
+<td class="text"></td>
+<td>66,612.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">46</th>
+<td class="text"></td>
+<td class="text"></td>
+<td>460.5</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">47</th>
+<td class="text"></td>
+<td class="text"></td>
+<td class="hit">66,151.4</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">48</th>
+<td>125.6</td>
+<td class="text"></td>
+<td class="text"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<ul>
+<li>تحوّل الورقة 2 الميزان إلى تيراجول. الخلية L47 هي الغازوال المستعمل في النقل البري.</li>
+<li>تأخذ الصيغة الخلية نفسها من الورقة 1 وتضربها في المعامل الموجود في الخلية الصفراء Z4، أي 41.868 تيراجول لكل ألف طن مكافئ نفط.</li>
+</ul>
+</section>
+<section id="اتبع-الأسهم" class="slide level2 concept">
+<h2>اتبع الأسهم</h2>
+<ul>
+<li><strong>صيغ › تتبع السابقات</strong> يرسم أسهمًا من الخلايا التي تقرؤها الصيغة.</li>
+<li><strong>Ctrl + [</strong> ينقل إلى الخلية التي تقرؤها الصيغة، ولو في ورقة أخرى؛ ثم <strong>F5</strong> و<strong>Enter</strong> للعودة.</li>
+<li><strong>F2</strong> يلوّن كل مرجع من مراجع الصيغة في الورقة.</li>
+<li><strong>صيغ › إظهار الصيغ</strong> (Ctrl + `) يعرض كل صيغ الورقة بدل قيمها.</li>
+</ul>
+</section>
+<section id="جرب-غير-قرارا" class="slide level2 example">
+<h2>جرّب: غيّر قرارًا</h2>
+<ol type="1">
+<li>في الورقة 2، اكتب 1 في الخلية الصفراء Z4.</li>
+<li>أصبحت كل الجداول بآلاف الأطنان المكافئة للنفط بدل التيراجول؛ وما زالت التحققات تعرض <strong>OK</strong>.</li>
+<li>اضغط <strong>Ctrl + Z</strong> للعودة إلى 41.868.</li>
+</ol>
+<div class="why">
+<p>يوجد القرار في خلية واحدة، وكل خطوة لاحقة تقرؤه من هناك. بهذا تُبقي المصنفات كل قرار ظاهرًا وسهل التغيير.</p>
+</div>
+</section>
+<section id="المصنف-وخط-المعالجة" class="slide level2 concept">
+<h2>المصنف وخط المعالجة</h2>
+<ul>
+<li>يطبّق المصنف وخط المعالجة <strong>القواعد نفسها</strong> ويعطيان الأرقام نفسها لسنة 2022.</li>
+<li>يحيل المصنف إلى خلايا؛ أما خط المعالجة فيقرأ المصادر <strong>بتسمياتها</strong>، فلا يتأثر بموضع الأسطر والأعمدة.</li>
+<li>تتطلب سنة جديدة في المصنف التخطيط نفسه لملفات المصادر؛ وإذا تغيّر موضع سطر وجب توجيه صيغه من جديد.</li>
+<li>يفتح العرضان التاليان كل مصنف ورقةً ورقة.</li>
+</ul>
+
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+<p>حسابات الطاقة والانبعاثات في تونس</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../../../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../../../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: true,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1100,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "تم النسخ");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "تم النسخ");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/renatovargas\.github\.io\/tun-pefa-aea\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
