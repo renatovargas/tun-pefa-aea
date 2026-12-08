@@ -60,7 +60,7 @@
     "href": "en/slides/10-aea-workbook/index.html#who-counts-territory-and-residence",
     "title": "Air emissions accounts, step by step",
     "section": "Who counts: territory and residence",
-    "text": "Who counts: territory and residence\n\n\n\n\n\nOn the Tunisian territory\n\n\nAbroad\n\n\n\n\nResident unit\n\n\nInventory and accountsA Tunisian truck driving in Sfax\n\n\nAccounts onlyA Tunisian airline flying to Paris\n\n\n\n\nNon-resident unit\n\n\nInventory onlyA foreign airline flying from Tunis to Djerba\n\n\nNeitherA foreign airline flying to Lyon\n\n\n\n\nThere is one more rule. Because the accounts speak the language of the national accounts, they follow residence, while the inventory follows the territory (Eurostat, 2015).\nSo the two totals differ by the emissions of Tunisian carriers abroad and of foreign carriers in Tunisia."
+    "text": "Who counts: territory and residence\n\n\n\n\n\nOn the Tunisian territory\n\n\nAbroad\n\n\n\n\nResident unit\n\n\nInventory and accountsA Tunisian truck driving in Sfax\n\n\nAccounts; reported separately in the inventoryA Tunisian airline flying to Paris\n\n\n\n\nNon-resident unit\n\n\nInventory onlyA foreign airline flying from Tunis to Djerba\n\n\nNeitherA foreign airline flying to Lyon\n\n\n\n\nThere is one more rule. Because the accounts speak the language of the national accounts, they follow residence, while the inventory follows the territory (Eurostat, 2015).\nInventories report international aviation separately, as a memo item outside the national total, where applicable.\nSo the two totals differ by the emissions of Tunisian carriers abroad and of foreign carriers in Tunisia."
   },
   {
     "objectID": "en/slides/10-aea-workbook/index.html#where-we-are-heading",
@@ -2052,7 +2052,7 @@
     "href": "en/slides/01-framework-and-sources/index.html#what-an-account-is",
     "title": "Energy and emissions accounts",
     "section": "What an account is",
-    "text": "What an account is\n\nAn account is a table that records flows between economic units with one set of classifications and one rule: for every item, what is supplied equals what is used.\nA business keeps accounts in money; the SEEA keeps the same kind of accounts in joules and in tonnes.\nThe columns are the units of the national accounts: industries, households, the rest of the world.\nThe rows are what flows: energy products, natural inputs, residuals, gases.\n\n\nBecause the rows must balance and the columns are those of the national accounts, energy and emissions can be added up, checked and divided by output or value added."
+    "text": "What an account is\n\nAn account is a structured and internally consistent presentation of information on economic and environmental flows or stocks, organised according to accounting concepts, classifications and rules.\nEconomic accounts track economic activity in money. Environmental-economic accounts track flows or stocks in physical units, such as energy in joules and emissions in tonnes.\nIn a physical supply and use table, the columns tell us who: industries, households, the rest of the world and the environment, as applicable.\nThe rows tell us what flows: natural inputs, products and residuals, including energy, water and emissions.\n\n\nBecause supply equals use in every row and the columns are those of the national accounts, energy and emissions can be added up, checked and divided by output or value added."
   },
   {
     "objectID": "en/slides/01-framework-and-sources/index.html#why-accounts-are-worth-the-effort",
@@ -2080,7 +2080,7 @@
     "href": "en/slides/01-framework-and-sources/index.html#the-flows-in-a-picture",
     "title": "Energy and emissions accounts",
     "section": "The flows in a picture",
-    "text": "The flows in a picture\n\n\n\n\n\n\n\nnatural inputsimportsenergy productsenergy productsexportsresidualsresiduals\n\n\n\nEnvironment\n\n\n\n\n\n\n\nResident industries\n\n\n\n\n\n\n\nRest of the world\n\n\n\n\n\n\n\nHouseholds\n\n\n\n\n\n\n\nRest of the world\n\n\n\n\n\n\n\nEnvironment"
+    "text": "The flows in a picture\n\n\n\n\n\n\n\nnatural inputsimportsenergy productsexportsresidualsresiduals\n\n\n\nEnvironment\n\n\n\n\n\n\n\nIndustries\n\n\n\n\n\n\n\nRest of the world\n\n\n\n\n\n\n\nHouseholds\n\n\n\n\n\n\n\nRest of the world\n\n\n\n\n\n\n\nEnvironment\n\n\n\n\n\n\n\n\n\n\nEnergy enters from the environment (green) and from abroad (grey). Industries (blue) transform it and pass it to other industries and to households (purple). In the end all of it returns to the environment as residuals."
   },
   {
     "objectID": "en/slides/01-framework-and-sources/index.html#energy-is-conserved",
@@ -2104,18 +2104,18 @@
     "text": "Reading the table\n\nGreen: the environment supplies natural inputs; the extracting industry receives them.\nBlue: energy products are produced or imported, then consumed, stored or exported, as in the monetary supply and use tables.\nOrange: every use of energy returns as a residual to the environment, or stays in products such as bitumen.\nA blank cell is a flow the framework rules out. Each filled cell is a number the compiler must find in the sources."
   },
   {
-    "objectID": "en/slides/01-framework-and-sources/index.html#one-set-of-columns-two-units",
-    "href": "en/slides/01-framework-and-sources/index.html#one-set-of-columns-two-units",
+    "objectID": "en/slides/01-framework-and-sources/index.html#one-set-of-columns-three-units",
+    "href": "en/slides/01-framework-and-sources/index.html#one-set-of-columns-three-units",
     "title": "Energy and emissions accounts",
-    "section": "One set of columns, two units",
-    "text": "One set of columns, two units\n\n\n\n\n\n\n\n\n\n\n\nMonetary supply and use tablesvalue added of industry 23(million TND)\n\n\n\n\n\n\n\nSame industrysame residence\n\n\n\n\n\n\n\nEnergy accountsenergy used by industry 23(TJ)\n\n\n\n\n\n\n\nEmissions accountsemissions of industry 23(kt CO2 eq)\n\n\n\n\n\n\n\nEnergy intensity, emission intensity,input-output and scenario models\n\n\n\n\n\n\n\n\n\n\nBecause the energy and emissions accounts reuse the columns of the national accounts, their numbers can be divided by money values without any further correspondence."
+    "section": "One set of columns, three units",
+    "text": "One set of columns, three units\n\n\n\n\n\n\n\n\n\n\n\nNational accountsvalue added ofbuilding materialsin million TND\n\n\n\n\n\n\n\nSame industrysame residence\n\n\n\n\n\n\n\nEnergy accountsenergy used bybuilding materialsin TJ\n\n\n\n\n\n\n\nEmissions accountsemissions ofbuilding materialsin kt CO2 eq\n\n\n\n\n\n\n\nEnergy intensityemission intensityinput-output modelsscenario models\n\n\n\n\n\n\n\n\n\n\nBecause the energy and emissions accounts reuse the columns of the national accounts, their numbers can be divided by money values directly. No conversion factor links the three units; a ratio keeps both, such as TJ per million TND."
   },
   {
     "objectID": "en/slides/01-framework-and-sources/index.html#territory-and-residence",
     "href": "en/slides/01-framework-and-sources/index.html#territory-and-residence",
     "title": "Energy and emissions accounts",
     "section": "Territory and residence",
-    "text": "Territory and residence\n\n\n\n\n\nOn the Tunisian territory\n\n\nAbroad\n\n\n\n\nResident unit\n\n\nBalance and accountsA Tunisian truck refuelling in Sfax\n\n\nAccounts onlyA Tunisian airline refuelling in Paris\n\n\n\n\nNon-resident unit\n\n\nBalance onlyA foreign ship refuelling in Radès\n\n\nNeitherA foreign airline refuelling in Lyon\n\n\n\n\nThe energy balance and the inventory follow the territory; the accounts follow residence, as the national accounts do (Eurostat, 2014, paras 41 to 48).\nA bridge table reconciles the two totals, item by item."
+    "text": "Territory and residence\n\n\n\n\n\nOn the Tunisian territory\n\n\nAbroad\n\n\n\n\nResident unit\n\n\nBalance and accountsA Tunisian truck refuelling in Sfax\n\n\nAccounts onlyA Tunisian airline refuelling in Paris\n\n\n\n\nNon-resident unit\n\n\nBalance; an export in the accountsA non-resident shipping operator refuelling in Radès\n\n\nNeitherA foreign airline refuelling in Lyon\n\n\n\n\nThe energy balance and the inventory follow the territory; the accounts follow residence, as the national accounts do (Eurostat, 2014, paras 41 to 48).\nEnergy balances identify international marine and aviation bunkers separately. The accounts record fuel sold to non-resident operators as an export of the resident supplier.\nA bridge table reconciles the two totals, item by item."
   },
   {
     "objectID": "en/slides/01-framework-and-sources/index.html#emissions-in-the-seea",
@@ -2188,11 +2188,11 @@
     "text": "The greenhouse gas inventory\n\nOne CRT workbook a year; the Data sheet holds every reported value in long format.\nEmissions by category, fuel and gas, and fuel use in terajoules.\nIn 2022: 45.8 Mt CO2 eq excluding land use, and a land-use sink of -10.8 Mt.\nData matches the published Summary2 for every category, with one small exception (N2O of 1.B.2.b.ii from 2019)."
   },
   {
-    "objectID": "en/slides/01-framework-and-sources/index.html#emissions-by-gas",
-    "href": "en/slides/01-framework-and-sources/index.html#emissions-by-gas",
+    "objectID": "en/slides/01-framework-and-sources/index.html#emissions-by-process",
+    "href": "en/slides/01-framework-and-sources/index.html#emissions-by-process",
     "title": "Energy and emissions accounts",
-    "section": "Emissions by gas",
-    "text": "Emissions by gas"
+    "section": "Emissions by process",
+    "text": "Emissions by process\n\n\n\n\n\n\n\n\n\nThe inventory groups emitting processes into sectors. In 2022, the burning and handling of fuels (energy) accounts for 68 percent of emissions excluding land use."
   },
   {
     "objectID": "en/slides/01-framework-and-sources/index.html#reading-files-that-change",
@@ -2780,7 +2780,7 @@
     "href": "en/slides/09-pefa-workbook/index.html#who-counts-territory-and-residence",
     "title": "Energy accounts, step by step",
     "section": "Who counts: territory and residence",
-    "text": "Who counts: territory and residence\n\n\n\n\n\nOn the Tunisian territory\n\n\nAbroad\n\n\n\n\nResident unit\n\n\nBalance and accountsA Tunisian truck filling up in Sfax\n\n\nAccounts onlyA Tunisian airline filling up in Paris\n\n\n\n\nNon-resident unit\n\n\nBalance onlyA foreign ship filling up in Radès\n\n\nNeitherA foreign airline filling up in Lyon\n\n\n\n\nThe table has one more rule. Because the accounts speak the language of the national accounts, they follow residence, while the balance follows the territory (Eurostat, 2014).\nThe workbook keeps this simple. It assigns fuel sold to international transport (bunkers) to transport (49), on the assumption that resident carriers buy it."
+    "text": "Who counts: territory and residence\n\n\n\n\n\nOn the Tunisian territory\n\n\nAbroad\n\n\n\n\nResident unit\n\n\nBalance and accountsA Tunisian truck filling up in Sfax\n\n\nAccounts onlyA Tunisian airline filling up in Paris\n\n\n\n\nNon-resident unit\n\n\nBalance; an export in the accountsA non-resident shipping operator filling up in Radès\n\n\nNeitherA foreign airline filling up in Lyon\n\n\n\n\nThe table has one more rule. Because the accounts speak the language of the national accounts, they follow residence, while the balance follows the territory (Eurostat, 2014).\nEnergy balances identify international marine and aviation bunkers separately. The accounts record fuel sold to non-resident operators as an export of the resident supplier.\nThe workbook keeps this simple. It assigns fuel sold to international transport (bunkers) to transport (49), on the assumption that resident carriers buy it."
   },
   {
     "objectID": "en/slides/09-pefa-workbook/index.html#where-we-are-heading",
@@ -3109,7 +3109,7 @@
     "href": "fr/slides/10-aea-workbook/index.html#qui-compte-territoire-et-résidence",
     "title": "Les comptes des émissions atmosphériques, pas à pas",
     "section": "Qui compte : territoire et résidence",
-    "text": "Qui compte : territoire et résidence\n\n\n\n\n\nSur le territoire tunisien\n\n\nÀ l’étranger\n\n\n\n\nUnité résidente\n\n\nInventaire et comptesUn camion tunisien qui roule à Sfax\n\n\nComptes seulementUne compagnie aérienne tunisienne qui vole vers Paris\n\n\n\n\nUnité non résidente\n\n\nInventaire seulementUne compagnie aérienne étrangère qui vole de Tunis à Djerba\n\n\nNi l’un ni l’autreUne compagnie aérienne étrangère qui vole vers Lyon\n\n\n\n\nIl y a une règle de plus. Comme les comptes parlent la langue de la comptabilité nationale, ils suivent la résidence, tandis que l’inventaire suit le territoire (Eurostat, 2015).\nLes deux totaux diffèrent donc des émissions des transporteurs tunisiens à l’étranger et des transporteurs étrangers en Tunisie."
+    "text": "Qui compte : territoire et résidence\n\n\n\n\n\nSur le territoire tunisien\n\n\nÀ l’étranger\n\n\n\n\nUnité résidente\n\n\nInventaire et comptesUn camion tunisien qui roule à Sfax\n\n\nComptes ; déclarée à part dans l’inventaireUne compagnie aérienne tunisienne qui vole vers Paris\n\n\n\n\nUnité non résidente\n\n\nInventaire seulementUne compagnie aérienne étrangère qui vole de Tunis à Djerba\n\n\nNi l’un ni l’autreUne compagnie aérienne étrangère qui vole vers Lyon\n\n\n\n\nIl y a une règle de plus. Comme les comptes parlent la langue de la comptabilité nationale, ils suivent la résidence, tandis que l’inventaire suit le territoire (Eurostat, 2015).\nLes inventaires déclarent l’aviation internationale à part, comme poste pour mémoire hors du total national, le cas échéant.\nLes deux totaux diffèrent donc des émissions des transporteurs tunisiens à l’étranger et des transporteurs étrangers en Tunisie."
   },
   {
     "objectID": "fr/slides/10-aea-workbook/index.html#là-où-nous-allons",
@@ -3788,7 +3788,7 @@
     "href": "fr/slides/04-energy-residence-results/index.html#emplois-de-produits-énergétiques-2022",
     "title": "Comptes de l’énergie : résidence, contrôles et résultats",
     "section": "Emplois de produits énergétiques, 2022",
-    "text": "Emplois de produits énergétiques, 2022\n\n\n\n\n\n\n\n\nEmplois (PJ)\nA\nB\nC\nD\nE\nF\nH\nAutres\nMénages\nExportations\n\n\n\n\nBiocombustibles\n18\n0\n1\n0\n0\n0\n0\n1\n35\n0\n\n\nGaz naturel\n2\n7\n44\n144\n2\n0\n14\n7\n12\n0\n\n\nPétrole et produits pétroliers\n19\n6\n110\n0\n1\n6\n37\n14\n61\n81\n\n\nÉlectricité\n5\n1\n20\n22\n3\n0\n0\n14\n22\n1\n\n\nUtilisation de produits énergétiques à des fins non énergétiques\n0\n0\n0\n0\n0\n7\n0\n0\n0\n0\n\n\nChaleur\n0\n0\n3\n0\n0\n0\n0\n0\n3\n0"
+    "text": "Emplois de produits énergétiques, 2022\n\n\n\n\n\n\n\n\nEmplois (PJ)\nA\nB\nC\nD\nE\nF\nH\nAutres\nMénages\nExportations\n\n\n\n\nChaleur\n0\n0\n3\n0\n0\n0\n0\n0\n3\n0\n\n\nÉlectricité\n5\n1\n20\n22\n3\n0\n0\n14\n22\n1\n\n\nPétrole et produits pétroliers\n19\n6\n110\n0\n1\n6\n37\n14\n61\n81\n\n\nGaz naturel\n2\n7\n44\n144\n2\n0\n14\n7\n12\n0\n\n\nBiocombustibles\n18\n0\n1\n0\n0\n0\n0\n1\n35\n0\n\n\nUtilisation de produits énergétiques à des fins non énergétiques\n0\n0\n0\n0\n0\n7\n0\n0\n0\n0"
   },
   {
     "objectID": "fr/slides/04-energy-residence-results/index.html#diffusion",
@@ -4763,7 +4763,7 @@
     "href": "fr/documents/energy-accounts/index.html#tableaux-des-ressources-et-des-emplois",
     "title": "Comptes physiques des flux d’énergie de la Tunisie",
     "section": "5.6 Tableaux des ressources et des emplois",
-    "text": "5.6 Tableaux des ressources et des emplois\nLe tableau 6 présente les ressources et les emplois de produits énergétiques en 2022, agrégés par section de la CITI pour tenir sur une page. Le détail par les 24 branches figure dans les classeurs Excel.\n\n\n\n\nTable 6: Ressources et emplois de produits énergétiques par section de la CITI, dernière année (PJ).\n\n\n\n\n\n\n\n\n\n\nA\nB\nC\nD\nE\nF\nH\nAutres\nMénages\nAcc.\nRdM\nTotal\n\n\n\n\nEmplois\n\n\nBiocombustibles\n17,6\n0,0\n0,6\n0,0\n0,1\n0,0\n0,0\n0,6\n35,4\n0,0\n0,0\n54,3\n\n\nÉlectricité\n5,4\n1,1\n20,1\n22,0\n3,3\n0,0\n0,2\n14,5\n22,0\n0,0\n0,5\n89,0\n\n\nPétrole et produits pétroliers\n18,8\n5,7\n110,2\n0,0\n1,0\n6,5\n37,4\n14,3\n61,0\n−18,9\n81,0\n316,8\n\n\nGaz naturel\n1,5\n7,3\n43,5\n144,0\n1,6\n0,0\n13,8\n6,8\n11,5\n0,0\n0,0\n230,0\n\n\nChaleur\n0,0\n0,0\n3,1\n0,0\n0,0\n0,0\n0,0\n0,1\n2,6\n0,0\n0,0\n5,9\n\n\nUtilisation de produits énergétiques à des fins non énergétiques\n0,0\n0,0\n0,0\n0,0\n0,0\n7,1\n0,0\n0,0\n0,0\n0,0\n0,0\n7,1\n\n\nRessources\n\n\nChaleur\n0,0\n0,0\n3,1\n0,0\n0,0\n0,0\n0,0\n0,0\n2,7\n0,0\n0,0\n5,9\n\n\nPétrole et produits pétroliers\n0,0\n75,7\n62,2\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n187,0\n324,8\n\n\nGaz naturel\n0,0\n88,4\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n142,9\n231,3\n\n\nÉlectricité\n0,0\n0,0\n4,8\n74,7\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n9,8\n89,3\n\n\nBiocombustibles\n54,3\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n54,3",
+    "text": "5.6 Tableaux des ressources et des emplois\nLe tableau 6 présente les ressources et les emplois de produits énergétiques en 2022, agrégés par section de la CITI pour tenir sur une page. Le détail par les 24 branches figure dans les classeurs Excel.\n\n\n\n\nTable 6: Ressources et emplois de produits énergétiques par section de la CITI, dernière année (PJ).\n\n\n\n\n\n\n\n\n\n\nA\nB\nC\nD\nE\nF\nH\nAutres\nMénages\nAcc.\nRdM\nTotal\n\n\n\n\nEmplois\n\n\nPétrole et produits pétroliers\n18,8\n5,7\n110,2\n0,0\n1,0\n6,5\n37,4\n14,3\n61,0\n−18,9\n81,0\n316,8\n\n\nChaleur\n0,0\n0,0\n3,1\n0,0\n0,0\n0,0\n0,0\n0,1\n2,6\n0,0\n0,0\n5,9\n\n\nBiocombustibles\n17,6\n0,0\n0,6\n0,0\n0,1\n0,0\n0,0\n0,6\n35,4\n0,0\n0,0\n54,3\n\n\nGaz naturel\n1,5\n7,3\n43,5\n144,0\n1,6\n0,0\n13,8\n6,8\n11,5\n0,0\n0,0\n230,0\n\n\nÉlectricité\n5,4\n1,1\n20,1\n22,0\n3,3\n0,0\n0,2\n14,5\n22,0\n0,0\n0,5\n89,0\n\n\nUtilisation de produits énergétiques à des fins non énergétiques\n0,0\n0,0\n0,0\n0,0\n0,0\n7,1\n0,0\n0,0\n0,0\n0,0\n0,0\n7,1\n\n\nRessources\n\n\nPétrole et produits pétroliers\n0,0\n75,7\n62,2\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n187,0\n324,8\n\n\nÉlectricité\n0,0\n0,0\n4,8\n74,7\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n9,8\n89,3\n\n\nChaleur\n0,0\n0,0\n3,1\n0,0\n0,0\n0,0\n0,0\n0,0\n2,7\n0,0\n0,0\n5,9\n\n\nGaz naturel\n0,0\n88,4\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n142,9\n231,3\n\n\nBiocombustibles\n54,3\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n54,3",
     "crumbs": [
       "Documents",
       "Comptes de l'énergie (PEFA)"
@@ -5094,7 +5094,7 @@
     "href": "fr/slides/01-framework-and-sources/index.html#ce-quest-un-compte",
     "title": "Comptes de l’énergie et des émissions",
     "section": "Ce qu’est un compte",
-    "text": "Ce qu’est un compte\n\nUn compte est un tableau qui enregistre des flux entre unités économiques selon une seule série de nomenclatures et une seule règle : pour chaque élément, ce qui est fourni égale ce qui est employé.\nUne entreprise tient ses comptes en monnaie ; le SCEE tient le même type de comptes en joules et en tonnes.\nLes colonnes sont les unités des comptes nationaux : branches, ménages, reste du monde.\nLes lignes sont ce qui circule : produits énergétiques, ressources naturelles, résidus, gaz.\n\n\nComme les lignes doivent s’équilibrer et que les colonnes sont celles des comptes nationaux, l’énergie et les émissions peuvent être additionnées, contrôlées et rapportées à la production ou à la valeur ajoutée."
+    "text": "Ce qu’est un compte\n\nUn compte est une présentation structurée et cohérente d’informations sur des flux ou des stocks économiques et environnementaux, organisée selon des concepts, des nomenclatures et des règles comptables.\nLes comptes économiques suivent l’activité économique en monnaie. Les comptes économiques et environnementaux suivent des flux ou des stocks en unités physiques, par exemple l’énergie en joules et les émissions en tonnes.\nDans un tableau des ressources et des emplois physiques, les colonnes disent qui : branches, ménages, reste du monde et environnement, selon le cas.\nLes lignes disent ce qui circule : ressources naturelles, produits et résidus, dont l’énergie, l’eau et les émissions.\n\n\nComme les ressources égalent les emplois sur chaque ligne et que les colonnes sont celles des comptes nationaux, l’énergie et les émissions peuvent être additionnées, contrôlées et rapportées à la production ou à la valeur ajoutée."
   },
   {
     "objectID": "fr/slides/01-framework-and-sources/index.html#pourquoi-les-comptes-valent-leffort",
@@ -5122,7 +5122,7 @@
     "href": "fr/slides/01-framework-and-sources/index.html#les-flux-en-image",
     "title": "Comptes de l’énergie et des émissions",
     "section": "Les flux en image",
-    "text": "Les flux en image\n\n\n\n\n\n\n\nressources naturellesimportationsproduits énergétiquesproduits énergétiquesexportationsrésidusrésidus\n\n\n\nEnvironnement\n\n\n\n\n\n\n\nBranches résidentes\n\n\n\n\n\n\n\nReste du monde\n\n\n\n\n\n\n\nMénages\n\n\n\n\n\n\n\nReste du monde\n\n\n\n\n\n\n\nEnvironnement"
+    "text": "Les flux en image\n\n\n\n\n\n\n\nressources naturellesimportationsproduits énergétiquesexportationsrésidusrésidus\n\n\n\nEnvironnement\n\n\n\n\n\n\n\nBranches\n\n\n\n\n\n\n\nReste du monde\n\n\n\n\n\n\n\nMénages\n\n\n\n\n\n\n\nReste du monde\n\n\n\n\n\n\n\nEnvironnement\n\n\n\n\n\n\n\n\n\n\nL’énergie entre depuis l’environnement (vert) et depuis l’étranger (gris). Les branches (bleu) la transforment et la transmettent à d’autres branches et aux ménages (violet). À la fin, elle retourne entièrement à l’environnement sous forme de résidus."
   },
   {
     "objectID": "fr/slides/01-framework-and-sources/index.html#lénergie-se-conserve",
@@ -5146,18 +5146,18 @@
     "text": "Lecture du tableau\n\nVert : l’environnement fournit les ressources naturelles ; la branche qui extrait les reçoit.\nBleu : les produits énergétiques sont produits ou importés, puis consommés, stockés ou exportés, comme dans les tableaux des ressources et des emplois en valeur.\nOrange : tout emploi d’énergie revient à l’environnement sous forme de résidu, ou reste dans des produits comme le bitume.\nUne case vide est un flux que le cadre exclut. Chaque case remplie est un nombre que le comptable doit trouver dans les sources."
   },
   {
-    "objectID": "fr/slides/01-framework-and-sources/index.html#une-seule-série-de-colonnes-deux-unités",
-    "href": "fr/slides/01-framework-and-sources/index.html#une-seule-série-de-colonnes-deux-unités",
+    "objectID": "fr/slides/01-framework-and-sources/index.html#une-seule-série-de-colonnes-trois-unités",
+    "href": "fr/slides/01-framework-and-sources/index.html#une-seule-série-de-colonnes-trois-unités",
     "title": "Comptes de l’énergie et des émissions",
-    "section": "Une seule série de colonnes, deux unités",
-    "text": "Une seule série de colonnes, deux unités\n\n\n\n\n\n\n\n\n\n\n\nTRE en valeurvaleur ajoutée de la branche 23(millions de TND)\n\n\n\n\n\n\n\nMême branchemême résidence\n\n\n\n\n\n\n\nComptes de l’énergieénergie utilisée par la branche 23(TJ)\n\n\n\n\n\n\n\nComptes des émissionsémissions de la branche 23(kt éq. CO2)\n\n\n\n\n\n\n\nIntensité énergétique, intensité d’émission,modèles entrées-sorties et scénarios\n\n\n\n\n\n\n\n\n\n\nComme les comptes de l’énergie et des émissions reprennent les colonnes des comptes nationaux, leurs nombres peuvent être divisés par des valeurs monétaires sans autre correspondance."
+    "section": "Une seule série de colonnes, trois unités",
+    "text": "Une seule série de colonnes, trois unités\n\n\n\n\n\n\n\n\n\n\n\nComptes nationauxvaleur ajoutée desmatériaux de constructionen millions de TND\n\n\n\n\n\n\n\nMême branchemême résidence\n\n\n\n\n\n\n\nComptes de l’énergieénergie utilisée par lesmatériaux de constructionen TJ\n\n\n\n\n\n\n\nComptes des émissionsémissions desmatériaux de constructionen kt éq. CO2\n\n\n\n\n\n\n\nIntensité énergétiqueintensité d’émissionmodèles entrées-sortiesmodèles de scénarios\n\n\n\n\n\n\n\n\n\n\nComme les comptes de l’énergie et des émissions reprennent les colonnes des comptes nationaux, leurs nombres se divisent directement par des valeurs monétaires. Aucun facteur de conversion ne relie les trois unités ; un ratio garde les deux, par exemple des TJ par million de TND."
   },
   {
     "objectID": "fr/slides/01-framework-and-sources/index.html#territoire-et-résidence",
     "href": "fr/slides/01-framework-and-sources/index.html#territoire-et-résidence",
     "title": "Comptes de l’énergie et des émissions",
     "section": "Territoire et résidence",
-    "text": "Territoire et résidence\n\n\n\n\n\nSur le territoire tunisien\n\n\nÀ l’étranger\n\n\n\n\nUnité résidente\n\n\nBilan et comptesUn camion tunisien qui fait le plein à Sfax\n\n\nComptes seulementUne compagnie aérienne tunisienne qui fait le plein à Paris\n\n\n\n\nUnité non résidente\n\n\nBilan seulementUn navire étranger qui fait le plein à Radès\n\n\nNi l’un ni l’autreUne compagnie aérienne étrangère qui fait le plein à Lyon\n\n\n\n\nLe bilan énergétique et l’inventaire suivent le territoire ; les comptes suivent la résidence, comme les comptes nationaux (Eurostat, 2014, paragr. 41 à 48).\nUn tableau de passage concilie les deux totaux, poste par poste."
+    "text": "Territoire et résidence\n\n\n\n\n\nSur le territoire tunisien\n\n\nÀ l’étranger\n\n\n\n\nUnité résidente\n\n\nBilan et comptesUn camion tunisien qui fait le plein à Sfax\n\n\nComptes seulementUne compagnie aérienne tunisienne qui fait le plein à Paris\n\n\n\n\nUnité non résidente\n\n\nBilan ; une exportation dans les comptesUn armateur non résident qui fait le plein à Radès\n\n\nNi l’un ni l’autreUne compagnie aérienne étrangère qui fait le plein à Lyon\n\n\n\n\nLe bilan énergétique et l’inventaire suivent le territoire ; les comptes suivent la résidence, comme les comptes nationaux (Eurostat, 2014, paragr. 41 à 48).\nLes bilans énergétiques identifient à part les soutes maritimes et aériennes internationales. Les comptes enregistrent le carburant vendu à des opérateurs non résidents comme une exportation du fournisseur résident.\nUn tableau de passage concilie les deux totaux, poste par poste."
   },
   {
     "objectID": "fr/slides/01-framework-and-sources/index.html#les-émissions-dans-le-scee",
@@ -5230,11 +5230,11 @@
     "text": "L’inventaire des gaz à effet de serre\n\nUn classeur CRT par année ; la feuille Data contient toutes les valeurs déclarées en format long.\nÉmissions par catégorie, combustible et gaz, et consommation de combustibles en térajoules.\nEn 2022 : 45,8 Mt éq. CO2 hors utilisation des terres, et un puits de -10,8 Mt pour l’utilisation des terres.\nData concorde avec la feuille publiée Summary2 pour chaque catégorie, à une petite exception près (N2O de 1.B.2.b.ii à partir de 2019)."
   },
   {
-    "objectID": "fr/slides/01-framework-and-sources/index.html#émissions-par-gaz",
-    "href": "fr/slides/01-framework-and-sources/index.html#émissions-par-gaz",
+    "objectID": "fr/slides/01-framework-and-sources/index.html#émissions-par-procédé",
+    "href": "fr/slides/01-framework-and-sources/index.html#émissions-par-procédé",
     "title": "Comptes de l’énergie et des émissions",
-    "section": "Émissions par gaz",
-    "text": "Émissions par gaz"
+    "section": "Émissions par procédé",
+    "text": "Émissions par procédé\n\n\n\n\n\n\n\n\n\nL’inventaire regroupe les procédés émetteurs en secteurs. En 2022, la combustion et la manutention des combustibles (énergie) représentent 68 pour cent des émissions hors utilisation des terres."
   },
   {
     "objectID": "fr/slides/01-framework-and-sources/index.html#lire-des-fichiers-qui-changent",
@@ -5822,7 +5822,7 @@
     "href": "fr/slides/09-pefa-workbook/index.html#qui-compte-territoire-et-résidence",
     "title": "Les comptes de l’énergie, pas à pas",
     "section": "Qui compte : territoire et résidence",
-    "text": "Qui compte : territoire et résidence\n\n\n\n\n\nSur le territoire tunisien\n\n\nÀ l’étranger\n\n\n\n\nUnité résidente\n\n\nBilan et comptesUn camion tunisien qui fait le plein à Sfax\n\n\nComptes seulementUne compagnie aérienne tunisienne qui fait le plein à Paris\n\n\n\n\nUnité non résidente\n\n\nBilan seulementUn navire étranger qui fait le plein à Radès\n\n\nNi l’un ni l’autreUne compagnie aérienne étrangère qui fait le plein à Lyon\n\n\n\n\nLe tableau a une règle de plus. Comme les comptes parlent la langue de la comptabilité nationale, ils suivent la résidence, tandis que le bilan suit le territoire (Eurostat, 2014).\nLe classeur reste simple sur ce point. Il attribue le carburant vendu au transport international (soutes) aux transports (49), en supposant que des transporteurs résidents l’achètent."
+    "text": "Qui compte : territoire et résidence\n\n\n\n\n\nSur le territoire tunisien\n\n\nÀ l’étranger\n\n\n\n\nUnité résidente\n\n\nBilan et comptesUn camion tunisien qui fait le plein à Sfax\n\n\nComptes seulementUne compagnie aérienne tunisienne qui fait le plein à Paris\n\n\n\n\nUnité non résidente\n\n\nBilan ; une exportation dans les comptesUn armateur non résident qui fait le plein à Radès\n\n\nNi l’un ni l’autreUne compagnie aérienne étrangère qui fait le plein à Lyon\n\n\n\n\nLe tableau a une règle de plus. Comme les comptes parlent la langue de la comptabilité nationale, ils suivent la résidence, tandis que le bilan suit le territoire (Eurostat, 2014).\nLes bilans énergétiques identifient à part les soutes maritimes et aériennes internationales. Les comptes enregistrent le carburant vendu à des opérateurs non résidents comme une exportation du fournisseur résident.\nLe classeur reste simple sur ce point. Il attribue le carburant vendu au transport international (soutes) aux transports (49), en supposant que des transporteurs résidents l’achètent."
   },
   {
     "objectID": "fr/slides/09-pefa-workbook/index.html#là-où-nous-allons",
@@ -6151,7 +6151,7 @@
     "href": "ar/slides/10-aea-workbook/index.html#من-يحسب-الإقليم-والإقامة",
     "title": "حسابات الانبعاثات في الهواء، خطوة بخطوة",
     "section": "من يُحسب: الإقليم والإقامة",
-    "text": "من يُحسب: الإقليم والإقامة\n\n\n\n\n\nعلى التراب التونسي\n\n\nفي الخارج\n\n\n\n\nوحدة مقيمة\n\n\nالجرد والحساباتشاحنة تونسية تسير في صفاقس\n\n\nالحسابات فقطشركة طيران تونسية تطير إلى باريس\n\n\n\n\nوحدة غير مقيمة\n\n\nالجرد فقطشركة طيران أجنبية تطير من تونس إلى جربة\n\n\nلا هذا ولا ذاكشركة طيران أجنبية تطير إلى ليون\n\n\n\n\nهناك قاعدة أخرى. لأن الحسابات تتكلم لغة الحسابات القومية، فهي تتبع الإقامة، بينما يتبع الجرد الإقليم (Eurostat, 2015).\nلذلك يختلف المجموعان بانبعاثات الناقلين التونسيين في الخارج والناقلين الأجانب في تونس."
+    "text": "من يُحسب: الإقليم والإقامة\n\n\n\n\n\nعلى التراب التونسي\n\n\nفي الخارج\n\n\n\n\nوحدة مقيمة\n\n\nالجرد والحساباتشاحنة تونسية تسير في صفاقس\n\n\nالحسابات؛ ويُبلغ عنها على حدة في الجردشركة طيران تونسية تطير إلى باريس\n\n\n\n\nوحدة غير مقيمة\n\n\nالجرد فقطشركة طيران أجنبية تطير من تونس إلى جربة\n\n\nلا هذا ولا ذاكشركة طيران أجنبية تطير إلى ليون\n\n\n\n\nهناك قاعدة أخرى. لأن الحسابات تتكلم لغة الحسابات القومية، فهي تتبع الإقامة، بينما يتبع الجرد الإقليم (Eurostat, 2015).\nتبلغ قوائم الجرد عن الطيران الدولي على حدة، كبند للتذكير خارج المجموع الوطني، حيثما ينطبق ذلك.\nلذلك يختلف المجموعان بانبعاثات الناقلين التونسيين في الخارج والناقلين الأجانب في تونس."
   },
   {
     "objectID": "ar/slides/10-aea-workbook/index.html#إلى-أين-نتجه",
@@ -6830,7 +6830,7 @@
     "href": "ar/slides/04-energy-residence-results/index.html#استخدامات-المنتجات-الطاقوية-2022",
     "title": "حسابات الطاقة: الإقامة والاختبارات والنتائج",
     "section": "استخدامات المنتجات الطاقوية، 2022",
-    "text": "استخدامات المنتجات الطاقوية، 2022\n\n\n\n\n\n\n\n\nالاستخدامات (بيتاجول)\nA\nB\nC\nD\nE\nF\nH\nأخرى\nالأسر\nالصادرات\n\n\n\n\nالحرارة\n0\n0\n3\n0\n0\n0\n0\n0\n3\n0\n\n\nالنفط والمنتجات النفطية\n19\n6\n110\n0\n1\n6\n37\n14\n61\n81\n\n\nالغاز الطبيعي\n2\n7\n44\n144\n2\n0\n14\n7\n12\n0\n\n\nاستخدام المنتجات الطاقوية لأغراض غير طاقوية\n0\n0\n0\n0\n0\n7\n0\n0\n0\n0\n\n\nالكهرباء\n5\n1\n20\n22\n3\n0\n0\n14\n22\n1\n\n\nالوقود الحيوي\n18\n0\n1\n0\n0\n0\n0\n1\n35\n0"
+    "text": "استخدامات المنتجات الطاقوية، 2022\n\n\n\n\n\n\n\n\nالاستخدامات (بيتاجول)\nA\nB\nC\nD\nE\nF\nH\nأخرى\nالأسر\nالصادرات\n\n\n\n\nالنفط والمنتجات النفطية\n19\n6\n110\n0\n1\n6\n37\n14\n61\n81\n\n\nالوقود الحيوي\n18\n0\n1\n0\n0\n0\n0\n1\n35\n0\n\n\nالغاز الطبيعي\n2\n7\n44\n144\n2\n0\n14\n7\n12\n0\n\n\nالحرارة\n0\n0\n3\n0\n0\n0\n0\n0\n3\n0\n\n\nالكهرباء\n5\n1\n20\n22\n3\n0\n0\n14\n22\n1\n\n\nاستخدام المنتجات الطاقوية لأغراض غير طاقوية\n0\n0\n0\n0\n0\n7\n0\n0\n0\n0"
   },
   {
     "objectID": "ar/slides/04-energy-residence-results/index.html#النشر",
@@ -7805,7 +7805,7 @@
     "href": "ar/documents/energy-accounts/index.html#جداول-الموارد-والاستخدامات",
     "title": "حسابات التدفقات المادية للطاقة في تونس",
     "section": "5.6 جداول الموارد والاستخدامات",
-    "text": "5.6 جداول الموارد والاستخدامات\nيعرض الجدول 6 موارد المنتجات الطاقوية واستخداماتها في 2022، مجمعة حسب أبواب التصنيف الصناعي الدولي لتتسع لها صفحة واحدة. ويوجد التفصيل حسب الفروع الأربعة والعشرين في مصنفات إكسل.\n\n\n\n\nالجدول 6: موارد المنتجات الطاقوية واستخداماتها حسب أبواب التصنيف الصناعي الدولي، السنة الأخيرة (بيتاجول).\n\n\n\n\n\n\n\n\n\n\nA\nB\nC\nD\nE\nF\nH\nأخرى\nالأسر\nالتراكم\nبقية العالم\nالمجموع\n\n\n\n\nالاستخدامات\n\n\nالوقود الحيوي\n17.6\n0.0\n0.6\n0.0\n0.1\n0.0\n0.0\n0.6\n35.4\n0.0\n0.0\n54.3\n\n\nالكهرباء\n5.4\n1.1\n20.1\n22.0\n3.3\n0.0\n0.2\n14.5\n22.0\n0.0\n0.5\n89.0\n\n\nالغاز الطبيعي\n1.5\n7.3\n43.5\n144.0\n1.6\n0.0\n13.8\n6.8\n11.5\n0.0\n0.0\n230.0\n\n\nالحرارة\n0.0\n0.0\n3.1\n0.0\n0.0\n0.0\n0.0\n0.1\n2.6\n0.0\n0.0\n5.9\n\n\nالنفط والمنتجات النفطية\n18.8\n5.7\n110.2\n0.0\n1.0\n6.5\n37.4\n14.3\n61.0\n−18.9\n81.0\n316.8\n\n\nاستخدام المنتجات الطاقوية لأغراض غير طاقوية\n0.0\n0.0\n0.0\n0.0\n0.0\n7.1\n0.0\n0.0\n0.0\n0.0\n0.0\n7.1\n\n\nالموارد\n\n\nالحرارة\n0.0\n0.0\n3.1\n0.0\n0.0\n0.0\n0.0\n0.0\n2.7\n0.0\n0.0\n5.9\n\n\nالغاز الطبيعي\n0.0\n88.4\n0.0\n0.0\n0.0\n0.0\n0.0\n0.0\n0.0\n0.0\n142.9\n231.3\n\n\nالنفط والمنتجات النفطية\n0.0\n75.7\n62.2\n0.0\n0.0\n0.0\n0.0\n0.0\n0.0\n0.0\n187.0\n324.8\n\n\nالوقود الحيوي\n54.3\n0.0\n0.0\n0.0\n0.0\n0.0\n0.0\n0.0\n0.0\n0.0\n0.0\n54.3\n\n\nالكهرباء\n0.0\n0.0\n4.8\n74.7\n0.0\n0.0\n0.0\n0.0\n0.0\n0.0\n9.8\n89.3",
+    "text": "5.6 جداول الموارد والاستخدامات\nيعرض الجدول 6 موارد المنتجات الطاقوية واستخداماتها في 2022، مجمعة حسب أبواب التصنيف الصناعي الدولي لتتسع لها صفحة واحدة. ويوجد التفصيل حسب الفروع الأربعة والعشرين في مصنفات إكسل.\n\n\n\n\nالجدول 6: موارد المنتجات الطاقوية واستخداماتها حسب أبواب التصنيف الصناعي الدولي، السنة الأخيرة (بيتاجول).\n\n\n\n\n\n\n\n\n\n\nA\nB\nC\nD\nE\nF\nH\nأخرى\nالأسر\nالتراكم\nبقية العالم\nالمجموع\n\n\n\n\nالاستخدامات\n\n\nاستخدام المنتجات الطاقوية لأغراض غير طاقوية\n0.0\n0.0\n0.0\n0.0\n0.0\n7.1\n0.0\n0.0\n0.0\n0.0\n0.0\n7.1\n\n\nالوقود الحيوي\n17.6\n0.0\n0.6\n0.0\n0.1\n0.0\n0.0\n0.6\n35.4\n0.0\n0.0\n54.3\n\n\nالكهرباء\n5.4\n1.1\n20.1\n22.0\n3.3\n0.0\n0.2\n14.5\n22.0\n0.0\n0.5\n89.0\n\n\nالغاز الطبيعي\n1.5\n7.3\n43.5\n144.0\n1.6\n0.0\n13.8\n6.8\n11.5\n0.0\n0.0\n230.0\n\n\nالنفط والمنتجات النفطية\n18.8\n5.7\n110.2\n0.0\n1.0\n6.5\n37.4\n14.3\n61.0\n−18.9\n81.0\n316.8\n\n\nالحرارة\n0.0\n0.0\n3.1\n0.0\n0.0\n0.0\n0.0\n0.1\n2.6\n0.0\n0.0\n5.9\n\n\nالموارد\n\n\nالحرارة\n0.0\n0.0\n3.1\n0.0\n0.0\n0.0\n0.0\n0.0\n2.7\n0.0\n0.0\n5.9\n\n\nالنفط والمنتجات النفطية\n0.0\n75.7\n62.2\n0.0\n0.0\n0.0\n0.0\n0.0\n0.0\n0.0\n187.0\n324.8\n\n\nالكهرباء\n0.0\n0.0\n4.8\n74.7\n0.0\n0.0\n0.0\n0.0\n0.0\n0.0\n9.8\n89.3\n\n\nالوقود الحيوي\n54.3\n0.0\n0.0\n0.0\n0.0\n0.0\n0.0\n0.0\n0.0\n0.0\n0.0\n54.3\n\n\nالغاز الطبيعي\n0.0\n88.4\n0.0\n0.0\n0.0\n0.0\n0.0\n0.0\n0.0\n0.0\n142.9\n231.3",
     "crumbs": [
       "الوثائق",
       "حسابات الطاقة (PEFA)"
@@ -8136,7 +8136,7 @@
     "href": "ar/slides/01-framework-and-sources/index.html#ما-هو-الحساب",
     "title": "حسابات الطاقة والانبعاثات",
     "section": "ما هو الحساب",
-    "text": "ما هو الحساب\n\nالحساب جدول يسجل التدفقات بين الوحدات الاقتصادية وفق مجموعة واحدة من التصنيفات وقاعدة واحدة: لكل عنصر، ما يُعرض يساوي ما يُستخدم.\nتمسك المؤسسة حساباتها بالنقود؛ ويمسك النظام النوع نفسه من الحسابات بالجول وبالطن.\nالأعمدة هي وحدات الحسابات القومية: فروع النشاط والأسر وبقية العالم.\nالأسطر هي ما يتدفق: المنتجات الطاقوية والمدخلات الطبيعية والبقايا والغازات.\n\n\nلأن الأسطر يجب أن تتوازن ولأن الأعمدة هي أعمدة الحسابات القومية، يمكن جمع الطاقة والانبعاثات وتدقيقها وقسمتها على الإنتاج أو القيمة المضافة."
+    "text": "ما هو الحساب\n\nالحساب عرض منظم ومتسق داخليًا لمعلومات عن تدفقات أو أرصدة اقتصادية وبيئية، مرتب وفق مفاهيم وتصنيفات وقواعد محاسبية.\nتتابع الحسابات الاقتصادية النشاط الاقتصادي بالنقود. وتتابع الحسابات البيئية الاقتصادية تدفقات أو أرصدة بوحدات فيزيائية، مثل الطاقة بالجول والانبعاثات بالطن.\nفي جدول الموارد والاستخدامات الفيزيائي، تقول الأعمدة من: فروع النشاط والأسر وبقية العالم والبيئة، حسب الحالة.\nوتقول الأسطر ما الذي يتدفق: المدخلات الطبيعية والمنتجات والبقايا، ومنها الطاقة والمياه والانبعاثات.\n\n\nلأن الموارد تساوي الاستخدامات في كل سطر ولأن الأعمدة هي أعمدة الحسابات القومية، يمكن جمع الطاقة والانبعاثات وتدقيقها وقسمتها على الإنتاج أو القيمة المضافة."
   },
   {
     "objectID": "ar/slides/01-framework-and-sources/index.html#لماذا-تستحق-الحسابات-الجهد",
@@ -8164,7 +8164,7 @@
     "href": "ar/slides/01-framework-and-sources/index.html#التدفقات-في-صورة",
     "title": "حسابات الطاقة والانبعاثات",
     "section": "التدفقات في صورة",
-    "text": "التدفقات في صورة\n\n\n\n\n\n\n\nالمدخلات الطبيعيةالوارداتمنتجات طاقويةمنتجات طاقويةالصادراتالبقاياالبقايا\n\n\n\nالبيئة\n\n\n\n\n\n\n\nالفروع المقيمة\n\n\n\n\n\n\n\nبقية العالم\n\n\n\n\n\n\n\nالأسر\n\n\n\n\n\n\n\nبقية العالم\n\n\n\n\n\n\n\nالبيئة"
+    "text": "التدفقات في صورة\n\n\n\n\n\n\n\nالمدخلات الطبيعيةالوارداتمنتجات طاقويةالصادراتالبقاياالبقايا\n\n\n\nالبيئة\n\n\n\n\n\n\n\nفروع النشاط\n\n\n\n\n\n\n\nبقية العالم\n\n\n\n\n\n\n\nالأسر\n\n\n\n\n\n\n\nبقية العالم\n\n\n\n\n\n\n\nالبيئة\n\n\n\n\n\n\n\n\n\n\nتدخل الطاقة من البيئة (بالأخضر) ومن الخارج (بالرمادي). تحوّلها فروع النشاط (بالأزرق) وتمررها إلى فروع أخرى وإلى الأسر (بالبنفسجي). وفي النهاية تعود كلها إلى البيئة في شكل بقايا."
   },
   {
     "objectID": "ar/slides/01-framework-and-sources/index.html#الطاقة-محفوظة",
@@ -8188,18 +8188,18 @@
     "text": "قراءة الجدول\n\nالأخضر: توفر البيئة المدخلات الطبيعية، ويتلقاها الفرع المستخرج.\nالأزرق: تُنتج المنتجات الطاقوية أو تُستورد، ثم تُستهلك أو تُخزن أو تُصدر، كما في جداول الموارد والاستخدامات النقدية.\nالبرتقالي: يعود كل استخدام للطاقة إلى البيئة في شكل بقايا، أو يبقى في منتجات مثل الإسفلت.\nالخانة الفارغة تدفق يستبعده الإطار. وكل خانة مملوءة رقم يجب على المعد أن يجده في المصادر."
   },
   {
-    "objectID": "ar/slides/01-framework-and-sources/index.html#مجموعة-واحدة-من-الأعمدة-ووحدتان",
-    "href": "ar/slides/01-framework-and-sources/index.html#مجموعة-واحدة-من-الأعمدة-ووحدتان",
+    "objectID": "ar/slides/01-framework-and-sources/index.html#مجموعة-واحدة-من-الأعمدة-وثلاث-وحدات",
+    "href": "ar/slides/01-framework-and-sources/index.html#مجموعة-واحدة-من-الأعمدة-وثلاث-وحدات",
     "title": "حسابات الطاقة والانبعاثات",
-    "section": "مجموعة واحدة من الأعمدة، ووحدتان",
-    "text": "مجموعة واحدة من الأعمدة، ووحدتان\n\n\n\n\n\n\n\n\n\n\n\nجداول الموارد والاستخدامات النقديةالقيمة المضافة للفرع 23(مليون دينار)\n\n\n\n\n\n\n\nالفرع نفسهوالإقامة نفسها\n\n\n\n\n\n\n\nحسابات الطاقةالطاقة المستخدمة في الفرع 23(تيراجول)\n\n\n\n\n\n\n\nحسابات الانبعاثاتانبعاثات الفرع 23(ألف طن مكافئ CO2)\n\n\n\n\n\n\n\nالكثافة الطاقوية وكثافة الانبعاثونماذج المدخلات والمخرجات والسيناريوهات\n\n\n\n\n\n\n\n\n\n\nلأن حسابات الطاقة والانبعاثات تعيد استخدام أعمدة الحسابات القومية، يمكن قسمة أرقامها على القيم النقدية دون أي مطابقة إضافية."
+    "section": "مجموعة واحدة من الأعمدة، وثلاث وحدات",
+    "text": "مجموعة واحدة من الأعمدة، وثلاث وحدات\n\n\n\n\n\n\n\n\n\n\n\nالحسابات القوميةالقيمة المضافةلصناعات مواد البناءبملايين الدنانير\n\n\n\n\n\n\n\nالفرع نفسهوالإقامة نفسها\n\n\n\n\n\n\n\nحسابات الطاقةالطاقة المستخدمة فيصناعات مواد البناءبالتيراجول\n\n\n\n\n\n\n\nحسابات الانبعاثاتانبعاثاتصناعات مواد البناءبآلاف الأطنان مكافئ CO2\n\n\n\n\n\n\n\nالكثافة الطاقويةكثافة الانبعاثنماذج المدخلات والمخرجاتنماذج السيناريوهات\n\n\n\n\n\n\n\n\n\n\nلأن حسابات الطاقة والانبعاثات تعيد استخدام أعمدة الحسابات القومية، يمكن قسمة أرقامها مباشرة على القيم النقدية. لا يربط أي معامل تحويل بين الوحدات الثلاث؛ وتحتفظ النسبة بالوحدتين، مثل التيراجول لكل مليون دينار."
   },
   {
     "objectID": "ar/slides/01-framework-and-sources/index.html#الإقليم-والإقامة",
     "href": "ar/slides/01-framework-and-sources/index.html#الإقليم-والإقامة",
     "title": "حسابات الطاقة والانبعاثات",
     "section": "الإقليم والإقامة",
-    "text": "الإقليم والإقامة\n\n\n\n\n\nعلى التراب التونسي\n\n\nفي الخارج\n\n\n\n\nوحدة مقيمة\n\n\nالميزان والحساباتشاحنة تونسية تتزود بالوقود في صفاقس\n\n\nالحسابات فقطشركة طيران تونسية تتزود بالوقود في باريس\n\n\n\n\nوحدة غير مقيمة\n\n\nالميزان فقطسفينة أجنبية تتزود بالوقود في رادس\n\n\nلا هذا ولا ذاكشركة طيران أجنبية تتزود بالوقود في ليون\n\n\n\n\nيتبع ميزان الطاقة والجرد الإقليم؛ وتتبع الحسابات الإقامة، كما تفعل الحسابات القومية (Eurostat, 2014، الفقرات 41 إلى 48).\nجدول ربط يوفق بين المجموعين، بندًا بندًا."
+    "text": "الإقليم والإقامة\n\n\n\n\n\nعلى التراب التونسي\n\n\nفي الخارج\n\n\n\n\nوحدة مقيمة\n\n\nالميزان والحساباتشاحنة تونسية تتزود بالوقود في صفاقس\n\n\nالحسابات فقطشركة طيران تونسية تتزود بالوقود في باريس\n\n\n\n\nوحدة غير مقيمة\n\n\nالميزان؛ وتصدير في الحساباتمشغل بحري غير مقيم يتزود بالوقود في رادس\n\n\nلا هذا ولا ذاكشركة طيران أجنبية تتزود بالوقود في ليون\n\n\n\n\nيتبع ميزان الطاقة والجرد الإقليم؛ وتتبع الحسابات الإقامة، كما تفعل الحسابات القومية (Eurostat, 2014، الفقرات 41 إلى 48).\nتميز موازين الطاقة وقود السفن والطائرات الدولية على حدة. وتسجل الحسابات الوقود المبيع لمشغلين غير مقيمين تصديرًا للمورد المقيم.\nجدول ربط يوفق بين المجموعين، بندًا بندًا."
   },
   {
     "objectID": "ar/slides/01-framework-and-sources/index.html#الانبعاثات-في-النظام",
@@ -8272,11 +8272,11 @@
     "text": "جرد غازات الاحتباس الحراري\n\nمصنف CRT لكل سنة، وورقة Data تضم كل القيم المبلغ عنها في صيغة طويلة.\nالانبعاثات حسب الفئة والوقود والغاز، واستهلاك الوقود بالتيراجول.\nفي 2022: 45.8 مليون طن مكافئ CO2 دون استخدام الأراضي، وبالوعة قدرها -10.8 مليون طن لاستخدام الأراضي.\nتتطابق Data مع الورقة المنشورة Summary2 لكل فئة، باستثناء صغير (أكسيد النيتروز في ‎1.B.2.b.ii‎ ابتداء من 2019)."
   },
   {
-    "objectID": "ar/slides/01-framework-and-sources/index.html#الانبعاثات-حسب-الغاز",
-    "href": "ar/slides/01-framework-and-sources/index.html#الانبعاثات-حسب-الغاز",
+    "objectID": "ar/slides/01-framework-and-sources/index.html#الانبعاثات-حسب-العملية",
+    "href": "ar/slides/01-framework-and-sources/index.html#الانبعاثات-حسب-العملية",
     "title": "حسابات الطاقة والانبعاثات",
-    "section": "الانبعاثات حسب الغاز",
-    "text": "الانبعاثات حسب الغاز"
+    "section": "الانبعاثات حسب العملية",
+    "text": "الانبعاثات حسب العملية\n\n\n\n\n\n\n\n\n\nيجمع الجرد العمليات المسببة للانبعاثات في قطاعات. في 2022، يمثل حرق الوقود ومناولته (الطاقة) 68 في المائة من الانبعاثات دون استخدام الأراضي."
   },
   {
     "objectID": "ar/slides/01-framework-and-sources/index.html#قراءة-ملفات-تتغير",
@@ -8864,7 +8864,7 @@
     "href": "ar/slides/09-pefa-workbook/index.html#من-يحسب-الإقليم-والإقامة",
     "title": "حسابات الطاقة، خطوة بخطوة",
     "section": "من يُحسب: الإقليم والإقامة",
-    "text": "من يُحسب: الإقليم والإقامة\n\n\n\n\n\nعلى التراب التونسي\n\n\nفي الخارج\n\n\n\n\nوحدة مقيمة\n\n\nالميزان والحساباتشاحنة تونسية تتزود بالوقود في صفاقس\n\n\nالحسابات فقطشركة طيران تونسية تتزود بالوقود في باريس\n\n\n\n\nوحدة غير مقيمة\n\n\nالميزان فقطسفينة أجنبية تتزود بالوقود في رادس\n\n\nلا هذا ولا ذاكشركة طيران أجنبية تتزود بالوقود في ليون\n\n\n\n\nللجدول قاعدة أخرى. لأن الحسابات تتكلم لغة الحسابات القومية، فهي تتبع الإقامة، بينما يتبع الميزان الإقليم (Eurostat, 2014).\nيبقي المصنف هذه النقطة بسيطة. فهو ينسب الوقود المبيع للنقل الدولي إلى النقل (49)، على افتراض أن الناقلين المقيمين هم من يشترونه."
+    "text": "من يُحسب: الإقليم والإقامة\n\n\n\n\n\nعلى التراب التونسي\n\n\nفي الخارج\n\n\n\n\nوحدة مقيمة\n\n\nالميزان والحساباتشاحنة تونسية تتزود بالوقود في صفاقس\n\n\nالحسابات فقطشركة طيران تونسية تتزود بالوقود في باريس\n\n\n\n\nوحدة غير مقيمة\n\n\nالميزان؛ وتصدير في الحساباتمشغل بحري غير مقيم يتزود بالوقود في رادس\n\n\nلا هذا ولا ذاكشركة طيران أجنبية تتزود بالوقود في ليون\n\n\n\n\nللجدول قاعدة أخرى. لأن الحسابات تتكلم لغة الحسابات القومية، فهي تتبع الإقامة، بينما يتبع الميزان الإقليم (Eurostat, 2014).\nتميز موازين الطاقة وقود السفن والطائرات الدولية على حدة. وتسجل الحسابات الوقود المبيع لمشغلين غير مقيمين تصديرًا للمورد المقيم.\nيبقي المصنف هذه النقطة بسيطة. فهو ينسب الوقود المبيع للنقل الدولي إلى النقل (49)، على افتراض أن الناقلين المقيمين هم من يشترونه."
   },
   {
     "objectID": "ar/slides/09-pefa-workbook/index.html#إلى-أين-نتجه",

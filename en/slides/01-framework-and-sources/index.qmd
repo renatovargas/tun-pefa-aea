@@ -32,6 +32,7 @@ imp_last = supply.filter(pl.col("year") == LAST, pl.col("source") == "IMP")["tj"
 imp_over = [y for y in YEARS if supply.filter(pl.col("year") == y, pl.col("source") == "IMP")["tj"].sum() > supply.filter(pl.col("year") == y, pl.col("source") == "PROD")["tj"].sum()]
 inv = read("ghg_inventory").filter(pl.col("year") == LAST)
 scope = dict(inv.group_by("scope").agg(pl.col("kt_co2_eq").sum()).iter_rows())
+sector = dict(inv.filter(pl.col("scope") == "inventory").group_by(pl.col("crt").str.slice(0, 1)).agg(pl.col("kt_co2_eq").sum()).iter_rows())
 ```
 
 ## What this presentation covers {.theme-content}
@@ -72,13 +73,13 @@ These questions need energy and emissions **organised like the national accounts
 
 ## What an account is {.concept}
 
-- An **account** is a table that records flows between economic units with one set of classifications and one rule: for every item, what is supplied equals what is used.
-- A business keeps accounts in money; the SEEA keeps the same kind of accounts in **joules** and in **tonnes**.
-- The columns are the units of the national accounts: industries, households, the rest of the world.
-- The rows are what flows: energy products, natural inputs, residuals, gases.
+- An **account** is a structured and internally consistent presentation of information on economic and environmental flows or stocks, organised according to accounting concepts, classifications and rules.
+- Economic accounts track economic activity in money. Environmental-economic accounts track flows or stocks in physical units, such as energy in **joules** and emissions in **tonnes**.
+- In a physical supply and use table, the columns tell us **who**: industries, households, the rest of the world and the environment, as applicable.
+- The rows tell us **what flows**: natural inputs, products and residuals, including energy, water and emissions.
 
 ::: {.why}
-Because the rows must balance and the columns are those of the national accounts, energy and emissions can be added up, checked and divided by output or value added.
+Because supply equals use in every row and the columns are those of the national accounts, energy and emissions can be added up, checked and divided by output or value added.
 :::
 
 ## Why accounts are worth the effort {.concept}
@@ -112,14 +113,23 @@ Where does energy come from, where does it go, and who is responsible for each f
 ```{mermaid}
 %%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
-  ENV1["Environment"] -- "natural inputs" --> IND["Resident industries"]
+  ENV1["Environment"] -- "natural inputs" --> IND["Industries"]
   ROW1["Rest of the world"] -- "imports" --> IND
-  IND -- "energy products" --> IND
   IND -- "energy products" --> HH["Households"]
   IND -- "exports" --> ROW2["Rest of the world"]
   IND -- "residuals" --> ENV2["Environment"]
   HH -- "residuals" --> ENV2
+  classDef env fill:#B5E6A2,stroke:#2E7D32,color:#191919
+  classDef eco fill:#A6C9EC,stroke:#204B92,color:#191919
+  classDef hh fill:#E4DFEC,stroke:#6A4CE2,color:#191919
+  classDef row fill:#E7E6E6,stroke:#666666,color:#191919
+  class ENV1,ENV2 env
+  class IND eco
+  class HH hh
+  class ROW1,ROW2 row
 ```
+
+Energy enters from the environment (green) and from abroad (grey). Industries (blue) transform it and pass it to other industries and to households (purple). In the end all of it returns to the environment as residuals.
 
 ## Energy is conserved {.concept}
 
@@ -155,28 +165,29 @@ For every row, **supply equals use**. The columns are the units of the national 
 - **Orange**: every use of energy returns as a residual to the environment, or stays in products such as bitumen.
 - A blank cell is a flow the framework rules out. Each filled cell is a number the compiler must find in the sources.
 
-## One set of columns, two units {.concept}
+## One set of columns, three units {.concept}
 
 ```{mermaid}
 %%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
-  SUT["Monetary supply and use tables<br/>value added of industry 23<br/>(million TND)"] --> IND{{"Same industry<br/>same residence"}}
-  PEFA["Energy accounts<br/>energy used by industry 23<br/>(TJ)"] --> IND
-  AEA["Emissions accounts<br/>emissions of industry 23<br/>(kt CO2 eq)"] --> IND
-  IND --> R["Energy intensity, emission intensity,<br/>input-output and scenario models"]
+  SUT["National accounts<br/>value added of<br/>building materials<br/>in million TND"] --> IND{{"Same industry<br/>same residence"}}
+  PEFA["Energy accounts<br/>energy used by<br/>building materials<br/>in TJ"] --> IND
+  AEA["Emissions accounts<br/>emissions of<br/>building materials<br/>in kt CO2 eq"] --> IND
+  IND --> R["Energy intensity<br/>emission intensity<br/>input-output models<br/>scenario models"]
 ```
 
-Because the energy and emissions accounts reuse the columns of the national accounts, their numbers can be divided by money values without any further correspondence.
+Because the energy and emissions accounts reuse the columns of the national accounts, their numbers can be divided by money values directly. No conversion factor links the three units; a ratio keeps both, such as TJ per million TND.
 
 ## Territory and residence {.concept}
 
 <table class="residence">
 <tr><th></th><th>On the Tunisian territory</th><th>Abroad</th></tr>
 <tr><th>Resident unit</th><td class="both"><b>Balance and accounts</b>A Tunisian truck refuelling in Sfax</td><td class="accounts"><b>Accounts only</b>A Tunisian airline refuelling in Paris</td></tr>
-<tr><th>Non-resident unit</th><td class="territory"><b>Balance only</b>A foreign ship refuelling in Radès</td><td class="none"><b>Neither</b>A foreign airline refuelling in Lyon</td></tr>
+<tr><th>Non-resident unit</th><td class="territory"><b>Balance; an export in the accounts</b>A non-resident shipping operator refuelling in Radès</td><td class="none"><b>Neither</b>A foreign airline refuelling in Lyon</td></tr>
 </table>
 
 - The energy balance and the inventory follow the **territory**; the accounts follow **residence**, as the national accounts do [@eurostat2014pefa, paras 41 to 48].
+- Energy balances identify international marine and aviation bunkers separately. The accounts record fuel sold to non-resident operators as an export of the resident supplier.
 - A **bridge table** reconciles the two totals, item by item.
 
 ## Emissions in the SEEA {.concept}
@@ -300,13 +311,15 @@ In `{python} LAST`: `{python} pj(prod_last)` PJ of energy products from domestic
 - In `{python} LAST`: **`{python} mt(scope["inventory"])` Mt CO2 eq** excluding land use, and a land-use sink of `{python} mt(scope["lulucf"])` Mt.
 - `Data` matches the published `Summary2` for every category, with one small exception (N2O of 1.B.2.b.ii from 2019).
 
-## Emissions by gas
+## Emissions by process
 
 ```{python}
 #| fig-width: 9
-#| fig-height: 3.8
-charts.emissions_by_gas(figsize=(9, 3.8))
+#| fig-height: 3.1
+charts.emissions_by_sector(figsize=(9, 3.1))
 ```
+
+The inventory groups emitting processes into sectors. In `{python} LAST`, the burning and handling of fuels (energy) accounts for `{python} num(100 * sector["1"] / scope["inventory"])` percent of emissions excluding land use.
 
 ## Reading files that change {.decision}
 

@@ -165,10 +165,11 @@ The columns are the units of the national accounts; the rows are the three kinds
 <table class="residence">
 <tr><th></th><th>On the Tunisian territory</th><th>Abroad</th></tr>
 <tr><th>Resident unit</th><td class="both"><b>Balance and accounts</b>A Tunisian truck filling up in Sfax</td><td class="accounts"><b>Accounts only</b>A Tunisian airline filling up in Paris</td></tr>
-<tr><th>Non-resident unit</th><td class="territory"><b>Balance only</b>A foreign ship filling up in Radès</td><td class="none"><b>Neither</b>A foreign airline filling up in Lyon</td></tr>
+<tr><th>Non-resident unit</th><td class="territory"><b>Balance; an export in the accounts</b>A non-resident shipping operator filling up in Radès</td><td class="none"><b>Neither</b>A foreign airline filling up in Lyon</td></tr>
 </table>
 
 - The table has one more rule. Because the accounts speak the language of the national accounts, they follow **residence**, while the balance follows the **territory** [@eurostat2014pefa].
+- Energy balances identify international marine and aviation bunkers separately. The accounts record fuel sold to non-resident operators as an export of the resident supplier.
 - The workbook keeps this simple. It assigns fuel sold to international transport (bunkers) to transport (49), on the assumption that resident carriers buy it.
 
 ## Where we are heading

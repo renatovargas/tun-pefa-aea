@@ -180,6 +180,26 @@ def emissions_by_gas(figsize=(7, 3.4)):
     return _done(fig)
 
 
+def emissions_by_sector(figsize=(7, 3.4)):
+    """Greenhouse gas emissions on the territory by sector of the inventory, all years (Mt CO2 eq).
+
+    Émissions de gaz à effet de serre sur le territoire par secteur de l'inventaire, toutes les années.
+    """
+    inv = read("ghg_inventory").filter(pl.col("scope") == "inventory").with_columns(sector=pl.col("crt").str.slice(0, 1))
+    years = _years(inv)
+    d = inv.group_by("year", "sector").agg(pl.col("kt_co2_eq").sum())
+    fig, ax = plt.subplots(figsize=figsize)
+    bottom = [0.0] * len(years)
+    for s in [s for s in SECTOR_COLORS if s in set(d["sector"])]:
+        values = [d.filter(pl.col("year") == y, pl.col("sector") == s)["kt_co2_eq"].sum() / 1000 for y in years]
+        ax.bar(years, values, bottom=bottom, color=SECTOR_COLORS[s], label=L("crt_categories", s), width=0.65, edgecolor="white", linewidth=0.8)
+        bottom = [x + v for x, v in zip(bottom, values)]
+    ax.set_ylabel(T("chart_mt_co2"))
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.12), ncols=4, fontsize=8)
+    ax.grid(axis="x", visible=False)
+    return _done(fig)
+
+
 def emissions_sankey(year: int, height: int = 520):
     """Emissions by inventory category and section of the emitter, one year (kt CO2 eq)."""
     f = read("aea_sankey").filter(pl.col("year") == year, pl.col("kt_co2_eq") > 0)

@@ -32,6 +32,7 @@ imp_last = supply.filter(pl.col("year") == LAST, pl.col("source") == "IMP")["tj"
 imp_over = [y for y in YEARS if supply.filter(pl.col("year") == y, pl.col("source") == "IMP")["tj"].sum() > supply.filter(pl.col("year") == y, pl.col("source") == "PROD")["tj"].sum()]
 inv = read("ghg_inventory").filter(pl.col("year") == LAST)
 scope = dict(inv.group_by("scope").agg(pl.col("kt_co2_eq").sum()).iter_rows())
+sector = dict(inv.filter(pl.col("scope") == "inventory").group_by(pl.col("crt").str.slice(0, 1)).agg(pl.col("kt_co2_eq").sum()).iter_rows())
 ```
 
 ## Contenu de cette présentation {.theme-content}
@@ -72,13 +73,13 @@ Ces questions demandent une énergie et des émissions **organisées comme les c
 
 ## Ce qu'est un compte {.concept}
 
-- Un **compte** est un tableau qui enregistre des flux entre unités économiques selon une seule série de nomenclatures et une seule règle : pour chaque élément, ce qui est fourni égale ce qui est employé.
-- Une entreprise tient ses comptes en monnaie ; le SCEE tient le même type de comptes en **joules** et en **tonnes**.
-- Les colonnes sont les unités des comptes nationaux : branches, ménages, reste du monde.
-- Les lignes sont ce qui circule : produits énergétiques, ressources naturelles, résidus, gaz.
+- Un **compte** est une présentation structurée et cohérente d'informations sur des flux ou des stocks économiques et environnementaux, organisée selon des concepts, des nomenclatures et des règles comptables.
+- Les comptes économiques suivent l'activité économique en monnaie. Les comptes économiques et environnementaux suivent des flux ou des stocks en unités physiques, par exemple l'énergie en **joules** et les émissions en **tonnes**.
+- Dans un tableau des ressources et des emplois physiques, les colonnes disent **qui** : branches, ménages, reste du monde et environnement, selon le cas.
+- Les lignes disent **ce qui circule** : ressources naturelles, produits et résidus, dont l'énergie, l'eau et les émissions.
 
 ::: {.why}
-Comme les lignes doivent s'équilibrer et que les colonnes sont celles des comptes nationaux, l'énergie et les émissions peuvent être additionnées, contrôlées et rapportées à la production ou à la valeur ajoutée.
+Comme les ressources égalent les emplois sur chaque ligne et que les colonnes sont celles des comptes nationaux, l'énergie et les émissions peuvent être additionnées, contrôlées et rapportées à la production ou à la valeur ajoutée.
 :::
 
 ## Pourquoi les comptes valent l'effort {.concept}
@@ -112,14 +113,23 @@ D'où vient l'énergie, où va-t-elle, et qui est responsable de chaque flux ?
 ```{mermaid}
 %%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
-  ENV1["Environnement"] -- "ressources naturelles" --> IND["Branches résidentes"]
+  ENV1["Environnement"] -- "ressources naturelles" --> IND["Branches"]
   ROW1["Reste du monde"] -- "importations" --> IND
-  IND -- "produits énergétiques" --> IND
   IND -- "produits énergétiques" --> HH["Ménages"]
   IND -- "exportations" --> ROW2["Reste du monde"]
   IND -- "résidus" --> ENV2["Environnement"]
   HH -- "résidus" --> ENV2
+  classDef env fill:#B5E6A2,stroke:#2E7D32,color:#191919
+  classDef eco fill:#A6C9EC,stroke:#204B92,color:#191919
+  classDef hh fill:#E4DFEC,stroke:#6A4CE2,color:#191919
+  classDef row fill:#E7E6E6,stroke:#666666,color:#191919
+  class ENV1,ENV2 env
+  class IND eco
+  class HH hh
+  class ROW1,ROW2 row
 ```
+
+L'énergie entre depuis l'environnement (vert) et depuis l'étranger (gris). Les branches (bleu) la transforment et la transmettent à d'autres branches et aux ménages (violet). À la fin, elle retourne entièrement à l'environnement sous forme de résidus.
 
 ## L'énergie se conserve {.concept}
 
@@ -155,28 +165,29 @@ Pour chaque ligne, **les ressources égalent les emplois**. Les colonnes sont le
 - **Orange** : tout emploi d'énergie revient à l'environnement sous forme de résidu, ou reste dans des produits comme le bitume.
 - Une case vide est un flux que le cadre exclut. Chaque case remplie est un nombre que le comptable doit trouver dans les sources.
 
-## Une seule série de colonnes, deux unités {.concept}
+## Une seule série de colonnes, trois unités {.concept}
 
 ```{mermaid}
 %%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E6ECF5", "primaryBorderColor": "#204B92", "primaryTextColor": "#191919", "lineColor": "#204B92", "fontFamily": "Arial, sans-serif", "fontSize": "15px"}, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
-  SUT["TRE en valeur<br/>valeur ajoutée de la branche 23<br/>(millions de TND)"] --> IND{{"Même branche<br/>même résidence"}}
-  PEFA["Comptes de l'énergie<br/>énergie utilisée par la branche 23<br/>(TJ)"] --> IND
-  AEA["Comptes des émissions<br/>émissions de la branche 23<br/>(kt éq. CO2)"] --> IND
-  IND --> R["Intensité énergétique, intensité d'émission,<br/>modèles entrées-sorties et scénarios"]
+  SUT["Comptes nationaux<br/>valeur ajoutée des<br/>matériaux de construction<br/>en millions de TND"] --> IND{{"Même branche<br/>même résidence"}}
+  PEFA["Comptes de l'énergie<br/>énergie utilisée par les<br/>matériaux de construction<br/>en TJ"] --> IND
+  AEA["Comptes des émissions<br/>émissions des<br/>matériaux de construction<br/>en kt éq. CO2"] --> IND
+  IND --> R["Intensité énergétique<br/>intensité d'émission<br/>modèles entrées-sorties<br/>modèles de scénarios"]
 ```
 
-Comme les comptes de l'énergie et des émissions reprennent les colonnes des comptes nationaux, leurs nombres peuvent être divisés par des valeurs monétaires sans autre correspondance.
+Comme les comptes de l'énergie et des émissions reprennent les colonnes des comptes nationaux, leurs nombres se divisent directement par des valeurs monétaires. Aucun facteur de conversion ne relie les trois unités ; un ratio garde les deux, par exemple des TJ par million de TND.
 
 ## Territoire et résidence {.concept}
 
 <table class="residence">
 <tr><th></th><th>Sur le territoire tunisien</th><th>À l'étranger</th></tr>
 <tr><th>Unité résidente</th><td class="both"><b>Bilan et comptes</b>Un camion tunisien qui fait le plein à Sfax</td><td class="accounts"><b>Comptes seulement</b>Une compagnie aérienne tunisienne qui fait le plein à Paris</td></tr>
-<tr><th>Unité non résidente</th><td class="territory"><b>Bilan seulement</b>Un navire étranger qui fait le plein à Radès</td><td class="none"><b>Ni l'un ni l'autre</b>Une compagnie aérienne étrangère qui fait le plein à Lyon</td></tr>
+<tr><th>Unité non résidente</th><td class="territory"><b>Bilan ; une exportation dans les comptes</b>Un armateur non résident qui fait le plein à Radès</td><td class="none"><b>Ni l'un ni l'autre</b>Une compagnie aérienne étrangère qui fait le plein à Lyon</td></tr>
 </table>
 
 - Le bilan énergétique et l'inventaire suivent le **territoire** ; les comptes suivent la **résidence**, comme les comptes nationaux [@eurostat2014pefa, § 41 à 48].
+- Les bilans énergétiques identifient à part les soutes maritimes et aériennes internationales. Les comptes enregistrent le carburant vendu à des opérateurs non résidents comme une exportation du fournisseur résident.
 - Un **tableau de passage** concilie les deux totaux, poste par poste.
 
 ## Les émissions dans le SCEE {.concept}
@@ -300,13 +311,15 @@ En `{python} LAST` : `{python} pj(prod_last)` PJ de produits énergétiques de l
 - En `{python} LAST` : **`{python} mt(scope["inventory"])` Mt éq. CO2** hors utilisation des terres, et un puits de `{python} mt(scope["lulucf"])` Mt pour l'utilisation des terres.
 - `Data` concorde avec la feuille publiée `Summary2` pour chaque catégorie, à une petite exception près (N2O de 1.B.2.b.ii à partir de 2019).
 
-## Émissions par gaz
+## Émissions par procédé
 
 ```{python}
 #| fig-width: 9
-#| fig-height: 3.8
-charts.emissions_by_gas(figsize=(9, 3.8))
+#| fig-height: 3.1
+charts.emissions_by_sector(figsize=(9, 3.1))
 ```
+
+L'inventaire regroupe les procédés émetteurs en secteurs. En `{python} LAST`, la combustion et la manutention des combustibles (énergie) représentent `{python} num(100 * sector["1"] / scope["inventory"])` pour cent des émissions hors utilisation des terres.
 
 ## Lire des fichiers qui changent {.decision}
 

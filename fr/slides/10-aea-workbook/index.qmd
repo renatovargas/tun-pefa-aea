@@ -150,11 +150,12 @@ Pour remplir le tableau, chaque catégorie de l'inventaire (orange) doit trouver
 
 <table class="residence">
 <tr><th></th><th>Sur le territoire tunisien</th><th>À l'étranger</th></tr>
-<tr><th>Unité résidente</th><td class="both"><b>Inventaire et comptes</b>Un camion tunisien qui roule à Sfax</td><td class="accounts"><b>Comptes seulement</b>Une compagnie aérienne tunisienne qui vole vers Paris</td></tr>
+<tr><th>Unité résidente</th><td class="both"><b>Inventaire et comptes</b>Un camion tunisien qui roule à Sfax</td><td class="accounts"><b>Comptes ; déclarée à part dans l'inventaire</b>Une compagnie aérienne tunisienne qui vole vers Paris</td></tr>
 <tr><th>Unité non résidente</th><td class="territory"><b>Inventaire seulement</b>Une compagnie aérienne étrangère qui vole de Tunis à Djerba</td><td class="none"><b>Ni l'un ni l'autre</b>Une compagnie aérienne étrangère qui vole vers Lyon</td></tr>
 </table>
 
 - Il y a une règle de plus. Comme les comptes parlent la langue de la comptabilité nationale, ils suivent la **résidence**, tandis que l'inventaire suit le **territoire** [@eurostat2015aea].
+- Les inventaires déclarent l'aviation internationale à part, comme poste pour mémoire hors du total national, le cas échéant.
 - Les deux totaux diffèrent donc des émissions des transporteurs tunisiens à l'étranger et des transporteurs étrangers en Tunisie.
 
 ## Là où nous allons
