@@ -150,11 +150,12 @@ To fill the table, each category of the inventory (orange) must find its emittin
 
 <table class="residence">
 <tr><th></th><th>On the Tunisian territory</th><th>Abroad</th></tr>
-<tr><th>Resident unit</th><td class="both"><b>Inventory and accounts</b>A Tunisian truck driving in Sfax</td><td class="accounts"><b>Accounts only</b>A Tunisian airline flying to Paris</td></tr>
+<tr><th>Resident unit</th><td class="both"><b>Inventory and accounts</b>A Tunisian truck driving in Sfax</td><td class="accounts"><b>Accounts; reported separately in the inventory</b>A Tunisian airline flying to Paris</td></tr>
 <tr><th>Non-resident unit</th><td class="territory"><b>Inventory only</b>A foreign airline flying from Tunis to Djerba</td><td class="none"><b>Neither</b>A foreign airline flying to Lyon</td></tr>
 </table>
 
 - There is one more rule. Because the accounts speak the language of the national accounts, they follow **residence**, while the inventory follows the **territory** [@eurostat2015aea].
+- Inventories report international aviation separately, as a memo item outside the national total, where applicable.
 - So the two totals differ by the emissions of Tunisian carriers abroad and of foreign carriers in Tunisia.
 
 ## Where we are heading
